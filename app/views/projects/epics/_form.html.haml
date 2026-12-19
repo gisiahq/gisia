@@ -10,7 +10,7 @@
         - @epic.errors.full_messages.each do |message|
           %li= message
 
-  = render layout: 'shared/forms/section', locals: { title: _('Details'), description: _('A clear title and description help others understand the epic.') } do
+  %div{ class: 'space-y-5 pt-2 pb-6 border-b border-gray-100' }
     %div
       = f.label :title, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'text-t', class: 'w-4 h-4 text-blue-500'
@@ -24,8 +24,8 @@
       = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Write your description here...'), min_height: 'min-h-64', initial_content: @epic.description || '', textarea_id: 'epic-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}"
 
   = render layout: 'shared/forms/section', locals: { title: _('Access'), description: _('Who can see this epic.') } do
-    %div{ class: 'flex items-start gap-2' }
-      = f.check_box :confidential, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+    %div{ class: 'flex items-center gap-2' }
+      = f.check_box :confidential, class: 'h-4 w-4 flex-shrink-0 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
       %div
         = f.label :confidential, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 cursor-pointer' do
           = icon 'eye-slash', class: 'w-4 h-4 text-amber-500'
