@@ -12,11 +12,11 @@
         Your Work
       %ul{class: 'space-y-0.5'}
         %li
-          = link_to dashboard_projects_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-medium #{current_page?(dashboard_projects_path) ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group" do
+          = link_to dashboard_projects_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal #{current_page?(dashboard_projects_path) ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group" do
             = icon 'briefcase', class: "w-4 h-4 #{current_page?(dashboard_projects_path) ? 'text-blue-600' : 'text-gray-600'} group-hover:text-blue-600"
             %span Projects
         %li
-          = link_to dashboard_groups_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-medium #{current_page?(dashboard_groups_path) ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group" do
+          = link_to dashboard_groups_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal #{current_page?(dashboard_groups_path) ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group" do
             = icon 'circles-three', class: "w-4 h-4 #{current_page?(dashboard_groups_path) ? 'text-blue-600' : 'text-gray-600'} group-hover:text-blue-600"
             %span Groups
 
