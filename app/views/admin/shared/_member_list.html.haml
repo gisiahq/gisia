@@ -1,0 +1,20 @@
+-# Member rows for admin project and group pages. Locals: title, members, total, empty_text.
+%section{class: 'min-w-0'}
+  %div{class: 'flex items-center justify-between pb-3 border-b border-gray-100'}
+    %h2{class: 'text-sm font-semibold text-gray-900'}= title
+    %span{class: 'text-xs text-gray-500 tabular-nums'}= total
+  - if members.any?
+    - members.each do |member|
+      %div{class: 'flex items-center gap-3 px-1 py-2.5 border-b border-gray-100'}
+        = render 'shared/user_avatar', user: member.user, size: 32, css_class: 'w-8 h-8 flex-shrink-0 rounded-full'
+        %div{class: 'flex-1 min-w-0'}
+          = link_to member.user.name.presence || member.user.username, admin_user_path(member.user), class: 'block text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate'
+          %p{class: 'text-xs text-gray-500 truncate'}= member.user.username
+        - role = Gitlab::Access.human_access(member.access_level_before_type_cast)
+        - if role.present?
+          %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-gray-100 text-gray-700'}= role
+    - if total > members.size
+      %p{class: 'pt-3 text-xs text-gray-500'}
+        = format(_('And %{count} more members...'), count: total - members.size)
+  - else
+    %p{class: 'py-6 text-sm text-gray-500'}= empty_text

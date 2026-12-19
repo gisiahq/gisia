@@ -1,0 +1,35 @@
+-# Stat card for admin pages, at the original card size and colours (pastel fill, coloured number).
+-# Locals: icon, color (tile colour classes; its text-* hue picks the card palette), label, value, path (optional link),
+-# layout: :stack (default; centred icon, label, number) or :row (label and number left, 48px icon tile right; dashboard).
+-# Class names are spelled out in full so Tailwind generates them.
+- palettes = { 'blue' => ['bg-blue-50 ring-blue-200', 'text-blue-600', 'bg-blue-100 text-blue-600'],
+               'violet' => ['bg-violet-50 ring-violet-200', 'text-violet-600', 'bg-violet-100 text-violet-600'],
+               'emerald' => ['bg-emerald-50 ring-emerald-200', 'text-emerald-600', 'bg-emerald-100 text-emerald-600'],
+               'green' => ['bg-green-50 ring-green-200', 'text-green-600', 'bg-green-100 text-green-600'],
+               'amber' => ['bg-amber-50 ring-amber-200', 'text-amber-600', 'bg-amber-100 text-amber-600'],
+               'yellow' => ['bg-yellow-50 ring-yellow-200', 'text-yellow-600', 'bg-yellow-100 text-yellow-600'],
+               'rose' => ['bg-rose-50 ring-rose-200', 'text-rose-600', 'bg-rose-100 text-rose-600'],
+               'cyan' => ['bg-cyan-50 ring-cyan-200', 'text-cyan-600', 'bg-cyan-100 text-cyan-600'],
+               'slate' => ['bg-slate-50 ring-slate-200', 'text-slate-600', 'bg-slate-100 text-slate-600'] }
+- card, number, tile = palettes.fetch(color[/text-([a-z]+)-/, 1], palettes['slate'])
+- classes = "block rounded-xl ring-1 ring-inset p-6 #{card}"
+- content = capture do
+  - if local_assigns[:layout] == :row
+    %div{class: 'flex items-center justify-between gap-4'}
+      %div{class: 'min-w-0'}
+        %h3{class: 'text-base font-medium text-gray-700 truncate'}= label
+        %p{class: "text-3xl font-medium tabular-nums mt-1 #{number}"}= value
+      %span{class: "flex items-center justify-center w-12 h-12 flex-shrink-0 rounded-xl #{tile}", 'aria-hidden': true}
+        = icon local_assigns[:icon], class: 'w-6 h-6'
+  - else
+    %div{class: 'text-center'}
+      %div{class: 'flex items-center justify-center mb-2'}
+        = icon local_assigns[:icon], class: "w-8 h-8 #{number}"
+      %h3{class: 'text-base font-medium text-gray-700'}= label
+      %p{class: "text-3xl font-medium tabular-nums mt-1 #{number}"}= value
+- if local_assigns[:path]
+  = link_to path, class: "#{classes} hover:brightness-[0.98] transition duration-150" do
+    = content
+- else
+  %div{class: classes}
+    = content

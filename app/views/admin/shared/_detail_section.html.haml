@@ -1,0 +1,13 @@
+-# Labelled facts under a section heading. Locals: title, rows ([[label, value], ...]; a value may be HTML),
+-# mono (labels whose value is shown in a monospace font), count (optional number shown right of the heading).
+- mono = Array(local_assigns[:mono])
+%section{class: 'min-w-0'}
+  %div{class: 'flex items-center justify-between pb-3 border-b border-gray-100'}
+    %h2{class: 'text-sm font-semibold text-gray-900'}= title
+    - unless local_assigns[:count].nil?
+      %span{class: 'text-xs text-gray-500 tabular-nums'}= count
+  %dl{class: 'divide-y divide-gray-100'}
+    - rows.each do |label, value|
+      %div{class: 'grid grid-cols-3 gap-4 py-2.5'}
+        %dt{class: 'text-sm text-gray-500'}= label
+        %dd{class: "col-span-2 min-w-0 text-sm text-gray-900 break-words #{'font-mono text-[13px]' if mono.include?(label)}"}= value

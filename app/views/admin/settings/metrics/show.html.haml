@@ -1,42 +1,30 @@
-- content_for :title, "Metrics"
+- content_for :title, _('Metrics')
+- content_for :breadcrumb do
+  - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Metrics'), path: '#' }]
+  = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-6'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-lg'}
-          = icon 'chart-line', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}
-            = _('Metrics')
-          %p{class: 'text-gray-600'}
-            = _('Configure usage statistics and telemetry settings')
+    = render layout: 'shared/page_header', locals: { icon: 'chart-line', gradient: 'from-green-400 to-emerald-600', title: _('Metrics'), subtitle: _('Configure usage statistics and telemetry settings') } do
+      - nil
 
-    - if notice
-      %div{class: 'mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm'}
-        = notice
+    %div{class: 'bg-white border border-gray-200 rounded-lg overflow-hidden', data: { controller: 'collapsible' }}
+      %div{class: 'flex items-center justify-between gap-4 px-4 py-3 cursor-pointer hover:bg-gray-50/60 transition-[background-color]', data: { action: 'click->collapsible#toggle', 'collapsible-target': 'header' }}
+        %div{class: 'min-w-0'}
+          %h2{class: 'text-sm font-semibold text-gray-900'}= _('Version Check')
+          %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Check if a newer version of Gisia is available.')
+        = icon 'caret-right', class: 'w-4 h-4 flex-shrink-0 text-gray-400 transition-transform duration-200', data: { 'collapsible-target': 'icon' }
 
-    %div{class: 'bg-white border border-gray-200 rounded-lg', 'data-controller': 'collapsible'}
-      %div{class: 'p-4 cursor-pointer', 'data-action': 'click->collapsible#toggle', 'data-collapsible-target': 'header'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h2{class: 'text-lg font-semibold text-gray-900'}
-              = _('Version Check')
-            %p{class: 'text-sm text-gray-600 mt-1'}
-              = _('Check if a newer version of Gisia is available.')
-          %div{class: 'ml-4'}
-            = icon 'caret-right', class: 'w-4 h-4 text-gray-500 transition-transform duration-200', 'data-collapsible-target': 'icon'
-
-      %div{class: 'p-6 hidden', 'data-collapsible-target': 'content'}
+      %div{class: 'px-4 py-4 hidden', data: { 'collapsible-target': 'content' }}
         = form_with model: @application_setting, url: admin_settings_metrics_path, method: :patch do |f|
-          %div{class: 'flex items-start gap-3'}
-            = f.check_box :version_check_enabled, class: 'mt-1 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
+          %div{class: 'flex items-start gap-2'}
+            = f.check_box :version_check_enabled, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
             %div
-              = f.label :version_check_enabled, _('Enable version check'), class: 'text-sm font-[450] text-gray-900'
-              %p{class: 'text-sm text-gray-500 mt-1'}
+              = f.label :version_check_enabled, _('Enable version check'), class: 'block text-sm font-[450] text-gray-900'
+              %p{class: 'text-xs text-gray-500 mt-0.5'}
                 = _('This Gisia instance periodically checks for newer versions. It will not upgrade automatically.')
-                = link_to _('Learn more'), 'https://gisia.dev/docs/admin/settings/metrics#version_check', target: '_blank', class: 'text-blue-600 hover:underline'
+                = link_to _('Learn more'), 'https://gisia.dev/docs/admin/settings/metrics#version_check', target: '_blank', rel: 'noopener noreferrer', class: 'text-blue-600 hover:text-blue-700 hover:underline underline-offset-2'
 
-          %div{class: 'pt-6 border-t border-gray-200 mt-6'}
-            = f.submit _('Save changes'), class: 'px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors'
+          %div{class: 'pt-4 mt-4 border-t border-gray-100'}
+            = f.submit _('Save changes'), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'

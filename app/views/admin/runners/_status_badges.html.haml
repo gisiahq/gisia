@@ -1,0 +1,18 @@
+-# Runner type, contact status and paused badges. Locals: runner.
+- badge = 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0'
+- if runner.instance_type?
+  %span{class: "#{badge} bg-purple-100 text-purple-700"}= _('Instance')
+- elsif runner.group_type?
+  %span{class: "#{badge} bg-blue-100 text-blue-700"}= _('Group')
+- elsif runner.project_type?
+  %span{class: "#{badge} bg-green-100 text-green-700"}= _('Project')
+- if runner.online?
+  %span{class: "#{badge} bg-green-100 text-green-700"}= _('Online')
+- elsif runner.stale?
+  %span{class: "#{badge} bg-yellow-100 text-yellow-700"}= _('Stale')
+- elsif runner.contacted_at.nil?
+  %span{class: "#{badge} bg-gray-100 text-gray-700"}= _('Never contacted')
+- else
+  %span{class: "#{badge} bg-red-100 text-red-700"}= _('Offline')
+- unless runner.active?
+  %span{class: "#{badge} bg-orange-100 text-orange-700"}= _('Paused')

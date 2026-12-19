@@ -1,0 +1,4 @@
+-# Search box for admin list filters. Locals: form, placeholder. Submits through the form's search controller.
+%label{class: 'flex items-center gap-1.5 flex-1 basis-full md:basis-auto min-w-0 h-9 px-3 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 focus-within:ring-2 focus-within:ring-blue-500 transition-colors duration-150'}
+  = icon 'magnifying-glass', class: 'w-3.5 h-3.5 text-gray-400 flex-shrink-0'
+  = form.search_field :search, value: params[:search], placeholder: placeholder, 'aria-label': placeholder, autocomplete: 'off', class: 'flex-1 min-w-0 p-0 border-0 bg-transparent text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0', data: { action: 'input->search#search' }

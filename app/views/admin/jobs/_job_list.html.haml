@@ -1,71 +1,60 @@
+- text_button = 'inline-flex items-center h-7 px-2 rounded-md text-xs font-normal text-gray-600 border-0 bg-transparent cursor-pointer hover:text-gray-900 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
+- danger_text_button = 'inline-flex items-center h-7 px-2 rounded-md text-xs font-normal text-red-600 border-0 bg-transparent cursor-pointer hover:text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 transition-colors duration-150'
+- filtered = params[:status].present? || params[:project].present?
 - if @jobs&.any?
-  %div{class: 'space-y-0 bg-white border border-gray-200 rounded-lg overflow-hidden'}
-    %div{class: 'bg-gray-100 px-6 py-3 border-b border-gray-200'}
-      %div{class: 'flex items-center justify-between'}
-        %div{class: 'flex items-center gap-3 flex-1 min-w-0'}
-          %div{class: 'flex-1 min-w-0'}
-            %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider'}= _('Job')
-        %div{class: 'flex items-center gap-3 flex-shrink-0'}
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Project')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-20'}= _('Commit')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-20'}= _('Runner')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-20'}= _('Duration')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Created')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Actions')
+  %div{class: '@container space-y-0 bg-white'}
     - @jobs.each do |job|
-      %div{class: 'px-6 py-4 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200 last:border-b-0'}
-        %div{class: 'flex items-center justify-between'}
-          %div{class: 'flex items-center gap-3 flex-1 min-w-0'}
-            = icon 'list-checks', class: 'w-4 h-4 text-blue-500 flex-shrink-0'
-            %div{class: 'flex-1 min-w-0'}
-              %div{class: 'flex items-center gap-2'}
-                = link_to job_path(job), class: 'font-medium text-gray-900 hover:text-blue-600 transition-colors truncate', data: { turbo: false } do
-                  = "##{job.id}"
-                - case job.status
-                - when 'pending'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700 flex-shrink-0'}= _('Pending')
-                - when 'running'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 flex-shrink-0'}= _('Running')
-                - when 'success'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 flex-shrink-0'}= _('Success')
-                - when 'failed'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 flex-shrink-0'}= _('Failed')
-                - when 'canceled'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 flex-shrink-0'}= _('Canceled')
-                - else
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 flex-shrink-0'}= job.status.humanize
-              %p{class: 'text-gray-500 text-xs truncate mt-0.5'}= job.name
-          %div{class: 'flex items-center gap-3 flex-shrink-0'}
-            %div{class: 'text-xs text-gray-900 w-24 truncate'}
-              = link_to job.project.name, admin_project_path(job.project), class: 'hover:text-blue-600', data: { turbo: false }
-            %div{class: 'text-xs text-gray-900 w-20'}
-              %div{class: 'truncate'}= job.pipeline.sha[0..7] if job.pipeline
-              %div{class: 'text-gray-500 truncate'}= job.ref
-            %div{class: 'text-xs text-gray-900 w-20 truncate'}
-              - if job.runner
-                = link_to "##{job.runner.id}", admin_runner_path(job.runner), class: 'hover:text-blue-600', data: { turbo: false }
-              - else
-                %span{class: 'text-gray-500'}= _('No runner')
-            %div{class: 'text-xs text-gray-900 w-20'}
-              - if job.duration
-                = "#{job.duration}s"
-              - elsif job.started_at
-                = "#{Time.current - job.started_at}s"
-              - else
-                %span{class: 'text-gray-500'} -
-            %div{class: 'text-xs text-gray-400 w-24'}
-              = format_datetime(job.created_at, current_user, format: :short)
-            %div{class: 'flex items-center gap-1 w-24'}
-              = link_to job_path(job), class: 'p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg text-xs', data: { turbo_frame: '_top' } do
-                = _('View')
-              - if job.pending? || job.running?
-                = link_to cancel_admin_job_path(job), class: 'p-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg text-xs', data: { turbo_method: :post, confirm: _('Are you sure you want to cancel this job?'), turbo_frame: '_top' } do
-                  = _('Cancel')
+      - duration = job.duration || (job.started_at && (Time.current - job.started_at))
+      - created_title = format_datetime(job.created_at, current_user)
+      %div{id: "job-#{job.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
+        %div{class: 'w-24 flex-shrink-0'}
+          = render 'shared/ci_status', status: job.status
+
+        %div{class: 'flex-1 min-w-0'}
+          %div{class: 'flex items-center gap-2 min-w-0'}
+            = link_to job.name, job_path(job), title: job.name, class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate', data: { turbo_frame: '_top' }
+            %span{class: 'text-xs text-gray-400 tabular-nums flex-shrink-0'}= "##{job.id}"
+          %p{class: 'flex items-center gap-1.5 text-gray-500 text-xs truncate mt-0.5'}
+            = link_to job.project.name, admin_project_path(job.project), class: 'hover:text-gray-900 hover:underline underline-offset-2 truncate', data: { turbo_frame: '_top' }
+            - if job.ref.present?
+              %span{class: 'text-gray-300'} ·
+              = icon 'git-branch', class: 'w-3 h-3 flex-shrink-0'
+              %span{class: 'truncate', title: job.ref}= job.ref
+            - if job.pipeline
+              %span{class: 'text-gray-300'} ·
+              = icon 'git-commit', class: 'w-3 h-3 flex-shrink-0'
+              %span{class: 'font-mono'}= job.pipeline.sha[0..7]
+
+        %span{class: 'hidden @4xl:flex items-center gap-1 w-24 flex-shrink-0 text-xs text-gray-500 truncate'}
+          - if job.runner
+            = icon 'computer-tower', class: 'w-3.5 h-3.5 flex-shrink-0 text-gray-400'
+            = link_to "##{job.runner.id}", admin_runner_path(job.runner), class: 'hover:text-gray-900 hover:underline underline-offset-2', title: job.runner.description.presence, data: { turbo_frame: '_top' }
+          - else
+            %span{class: 'text-gray-400'}= _('No runner')
+
+        %span{class: 'hidden @4xl:flex items-center gap-1 w-20 flex-shrink-0 text-xs text-gray-500 tabular-nums'}
+          - if duration
+            = icon 'timer', class: 'w-3.5 h-3.5 flex-shrink-0 text-gray-400'
+            = "#{duration.round}s"
+          - else
+            %span{class: 'text-gray-400'} -
+
+        %time{class: 'hidden @4xl:block w-32 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: job.created_at.iso8601, title: created_title}
+          = format(_('%{time} ago'), time: time_ago_in_words(job.created_at))
+
+        %div{class: 'flex items-center justify-end gap-0.5 w-28 flex-shrink-0'}
+          = link_to _('View'), job_path(job), class: text_button, data: { turbo_frame: '_top' }
+          - if job.pending? || job.running?
+            = button_to _('Cancel'), cancel_admin_job_path(job), method: :post, class: danger_text_button, form: { data: { turbo_confirm: _('Are you sure you want to cancel this job?'), turbo_frame: '_top' } }
 
   = render 'shared/pagination', collection: @jobs, url_params: { status: params[:status], project: params[:project] }, turbo_frame: 'jobs_content'
+- elsif filtered
+  %div{class: 'text-center py-16'}
+    %p{class: 'text-gray-500 mb-4'}= _('No matching jobs.')
+    = link_to _('Clear filters'), admin_jobs_path, class: 'text-sm font-medium text-blue-600 hover:text-blue-700', data: { turbo_frame: '_top' }
 - else
-  %div{class: 'bg-white border border-gray-200 rounded-lg p-16 text-center'}
-    %div{class: 'w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4'}
-      = icon 'list-checks', class: 'w-8 h-8 text-blue-500'
+  %div{class: 'text-center py-16'}
+    %div{class: 'w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center mx-auto mb-4'}
+      = icon 'play-circle', class: 'w-8 h-8 text-amber-500'
     %h3{class: 'text-lg font-medium text-gray-900 mb-2'}= _('No jobs found')
-    %p{class: 'text-gray-500 text-sm'}= _('Jobs will appear here when CI/CD pipelines are executed.')
+    %p{class: 'text-gray-500'}= _('Jobs will appear here when CI/CD pipelines are executed.')

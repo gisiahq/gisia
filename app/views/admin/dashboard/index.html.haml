@@ -1,67 +1,21 @@
+- content_for :title, _('Admin Dashboard')
 - content_for :breadcrumb do
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Dashboard'), path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-8'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-sky-500 flex items-center justify-center text-white text-xl font-bold shadow-lg'}
-          = icon 'gear', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}= _('Admin Dashboard')
-          %p{class: 'text-gray-600'}= _('System overview and administration')
+    = render layout: 'shared/page_header', locals: { icon: 'chart-bar', gradient: 'from-sky-400 to-indigo-600', title: _('Admin Dashboard'), subtitle: _('System overview and administration') } do
+      - nil
 
-    %div{class: 'mb-6'}
-      %h2{class: 'text-lg font-semibold text-gray-900 mb-6'}= _('System Statistics')
+    %div{class: 'pb-3 mb-4 border-b border-gray-100'}
+      %h2{class: 'text-sm font-semibold text-gray-900'}= _('System Statistics')
 
     %div{class: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8'}
-
-      %div{class: 'bg-blue-50 border border-blue-200 rounded-xl p-6 transition-all duration-200'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Users')
-            %p{class: 'text-3xl font-bold text-blue-600 mt-2'}= number_with_delimiter(@users_count)
-          %div{class: 'w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 shadow-sm'}
-            = icon 'users', class: 'w-6 h-6'
-
-      %div{class: 'bg-purple-50 border border-purple-200 rounded-xl p-6 transition-all duration-200'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Groups')
-            %p{class: 'text-3xl font-bold text-purple-600 mt-2'}= number_with_delimiter(@groups_count)
-          %div{class: 'w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600 shadow-sm'}
-            = icon 'buildings', class: 'w-6 h-6'
-
-      %div{class: 'bg-emerald-50 border border-emerald-200 rounded-xl p-6 transition-all duration-200'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Projects')
-            %p{class: 'text-3xl font-bold text-emerald-600 mt-2'}= number_with_delimiter(@projects_count)
-          %div{class: 'w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-sm'}
-            = icon 'briefcase', class: 'w-6 h-6'
-
-      %div{class: 'bg-amber-50 border border-amber-200 rounded-xl p-6 transition-all duration-200'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Runners')
-            %p{class: 'text-3xl font-bold text-amber-600 mt-2'}= number_with_delimiter(@runners_count)
-          %div{class: 'w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 shadow-sm'}
-            = icon 'computer-tower', class: 'w-6 h-6'
-
-      %div{class: 'bg-sky-50 border border-sky-200 rounded-xl p-6 transition-all duration-200'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Pipelines')
-            %p{class: 'text-3xl font-bold text-sky-600 mt-2'}= number_with_delimiter(@pipelines_count)
-          %div{class: 'w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center text-teal-600 shadow-sm'}
-            = icon 'arrow-clockwise', class: 'w-6 h-6'
-
-      %div{class: 'bg-rose-50 border border-rose-200 rounded-xl p-6 transition-all duration-200'}
-        %div{class: 'flex items-center justify-between'}
-          %div
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Jobs')
-            %p{class: 'text-3xl font-bold text-rose-600 mt-2'}= number_with_delimiter(@jobs_count)
-          %div{class: 'w-12 h-12 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600 shadow-sm'}
-            = icon 'lightning', class: 'w-6 h-6'
+      = render 'admin/shared/stat_tile', icon: 'users', color: 'bg-blue-50 text-blue-600 ring-blue-200', label: _('Users'), value: number_with_delimiter(@users_count), path: admin_users_path, layout: :row
+      = render 'admin/shared/stat_tile', icon: 'circles-three', color: 'bg-violet-50 text-violet-600 ring-violet-200', label: _('Groups'), value: number_with_delimiter(@groups_count), path: admin_groups_path, layout: :row
+      = render 'admin/shared/stat_tile', icon: 'briefcase', color: 'bg-emerald-50 text-emerald-600 ring-emerald-200', label: _('Projects'), value: number_with_delimiter(@projects_count), path: admin_projects_path, layout: :row
+      = render 'admin/shared/stat_tile', icon: 'computer-tower', color: 'bg-amber-50 text-amber-600 ring-amber-200', label: _('Runners'), value: number_with_delimiter(@runners_count), path: admin_runners_path, layout: :row
+      = render 'admin/shared/stat_tile', icon: 'tree-structure', color: 'bg-cyan-50 text-cyan-600 ring-cyan-200', label: _('Pipelines'), value: number_with_delimiter(@pipelines_count), layout: :row
+      = render 'admin/shared/stat_tile', icon: 'play-circle', color: 'bg-rose-50 text-rose-600 ring-rose-200', label: _('Jobs'), value: number_with_delimiter(@jobs_count), path: admin_jobs_path, layout: :row

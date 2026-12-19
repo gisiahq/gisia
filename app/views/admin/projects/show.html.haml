@@ -1,126 +1,41 @@
+- content_for :title, @project.name
 - content_for :breadcrumb do
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Projects'), path: admin_projects_path }, { label: @project.name, path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+- members_count = @project.members.count
+- muted = ->(text) { content_tag(:span, text, class: 'text-gray-400') }
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center justify-between mb-8'}
-        %div{class: 'flex items-center gap-4'}
-          %div{class: 'flex-shrink-0'}
-            = icon 'briefcase', class: 'w-12 h-12 text-gray-400'
-          %div
-            %h1{class: 'text-2xl font-bold text-gray-900'}= @project.name
-            %p{class: 'text-gray-600'}= @project.full_path
-        %div{class: 'flex items-center gap-3'}
-          = link_to edit_admin_project_path(@project), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200' do
-            = icon 'pencil', class: 'w-4 h-4'
-            = _('Edit Project')
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'grid grid-cols-1 md:grid-cols-4 gap-6 mb-8'}
-      %div{class: 'bg-blue-50 border border-blue-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'users', class: 'w-8 h-8 text-blue-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Members')
-          %p{class: 'text-3xl font-bold text-blue-600 mt-2'}= @project.members.count
+    = render layout: 'shared/page_header', locals: { icon: 'briefcase', gradient: 'from-sky-400 to-indigo-600', title: @project.name, subtitle: @project.full_path } do
+      = link_to edit_admin_project_path(@project), class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+        = icon 'pencil-simple', class: 'w-3.5 h-3.5'
+        = _('Edit Project')
 
-      %div{class: 'bg-emerald-50 border border-emerald-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'warning-circle', class: 'w-8 h-8 text-emerald-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Issues')
-          %p{class: 'text-3xl font-bold text-emerald-600 mt-2'}= @issues_count
+    %div{class: 'grid grid-cols-1 md:grid-cols-4 gap-6 mb-10'}
+      = render 'admin/shared/stat_tile', icon: 'users', color: 'bg-blue-50 text-blue-600 ring-blue-200', label: _('Members'), value: number_with_delimiter(members_count)
+      = render 'admin/shared/stat_tile', icon: 'note', color: 'bg-emerald-50 text-emerald-600 ring-emerald-200', label: _('Issues'), value: number_with_delimiter(@issues_count)
+      = render 'admin/shared/stat_tile', icon: 'git-merge', color: 'bg-cyan-50 text-cyan-600 ring-cyan-200', label: _('Merge Requests'), value: number_with_delimiter(@merge_requests_count)
+      = render 'admin/shared/stat_tile', icon: 'tree-structure', color: 'bg-amber-50 text-amber-600 ring-amber-200', label: _('Pipelines'), value: number_with_delimiter(@pipelines_count)
 
-      %div{class: 'bg-purple-50 border border-purple-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'git-merge', class: 'w-8 h-8 text-purple-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Merge Requests')
-          %p{class: 'text-3xl font-bold text-purple-600 mt-2'}= @merge_requests_count
+    %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-8'}
+      %div{class: 'space-y-8 min-w-0'}
+        = render 'admin/shared/detail_section', title: _('Project Information'), mono: [_('Path')],
+          rows: [[_('Project Name'), @project.name],
+                 [_('Path'), @project.full_path],
+                 [_('Description'), @project.description.presence || muted.call(_('No description'))],
+                 [_('Visibility'), render('admin/shared/visibility_badge', level: @project.namespace.visibility_level)],
+                 [_('Project ID'), @project.id],
+                 [_('Namespace'), @project.namespace.parent&.full_name],
+                 [_('Created'), format_datetime(@project.created_at, current_user)],
+                 [_('Last Updated'), format_datetime(@project.updated_at, current_user)]]
 
-      %div{class: 'bg-orange-50 border border-orange-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'tree-structure', class: 'w-8 h-8 text-orange-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Pipelines')
-          %p{class: 'text-3xl font-bold text-orange-600 mt-2'}= @pipelines_count
+        = render 'admin/shared/detail_section', title: _('Repository Info'), mono: [_('Default Branch'), _('HTTP Clone URL'), _('SSH Clone URL')],
+          rows: [[_('Default Branch'), @project.default_branch || 'main'],
+                 [_('Repository Size'), muted.call('N/A')],
+                 [_('HTTP Clone URL'), @project.http_url_to_repo],
+                 [_('SSH Clone URL'), @project.ssh_url_to_repo]]
 
-    %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-6'}
-      %div
-        %div{class: 'bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6'}
-          %h3{class: 'text-lg font-semibold text-gray-900 mb-4'}= _('Project Information')
-          %dl{class: 'space-y-4'}
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Project Name')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= @project.name
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Path')
-              %dd{class: 'mt-1 text-sm text-gray-900 font-mono'}= @project.full_path
-            - if @project.description.present?
-              %div
-                %dt{class: 'text-sm font-medium text-gray-500'}= _('Description')
-                %dd{class: 'mt-1 text-sm text-gray-900'}= @project.description
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Visibility')
-              %dd{class: 'mt-1'}
-                - case @project.namespace.visibility_level
-                - when Gitlab::VisibilityLevel::PUBLIC
-                  %span= _('Public')
-                - when Gitlab::VisibilityLevel::INTERNAL
-                  %span= _('Internal')
-                - when Gitlab::VisibilityLevel::PRIVATE
-                  %span= _('Private')
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Project ID')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= @project.id
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Namespace')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= @project.namespace.parent.full_name
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Created')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= format_datetime(@project.created_at, current_user)
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Last Updated')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= format_datetime(@project.updated_at, current_user)
-
-        %div{class: 'bg-white border border-gray-200 rounded-lg p-6'}
-          %div{class: 'flex items-center justify-between mb-4'}
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Repository Info')
-          %dl{class: 'space-y-4'}
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Default Branch')
-              %dd{class: 'mt-1 text-sm text-gray-900 font-mono'}= @project.default_branch || 'main'
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Repository Size')
-              %dd{class: 'mt-1 text-sm text-gray-900'} N/A
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('HTTP Clone URL')
-              %dd{class: 'mt-1 text-sm text-gray-900 font-mono break-all'}= @project.http_url_to_repo
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('SSH Clone URL')
-              %dd{class: 'mt-1 text-sm text-gray-900 font-mono break-all'}= @project.ssh_url_to_repo
-
-      %div
-        %div{class: 'bg-white border border-gray-200 rounded-lg p-6'}
-          %div{class: 'flex items-center justify-between mb-4'}
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Project Members')
-            %span{class: 'text-sm text-gray-500'}= @project.members.count
-          - if @project_members.any?
-            %div{class: 'space-y-3'}
-              - @project_members.each do |member|
-                %div{class: 'flex items-center justify-between p-3 bg-gray-50 rounded-lg'}
-                  %div{class: 'flex items-center gap-3'}
-                    %div{class: 'w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center'}
-                      = icon 'user', class: 'w-4 h-4 text-blue-600'
-                    %div
-                      %div{class: 'text-sm font-medium text-gray-900'}= member.user.name
-                      %div{class: 'text-xs text-gray-500'}= member.user.username
-            - if @project.members.count > @project_members.count
-              %div{class: 'text-center pt-3'}
-                %span{class: 'text-sm text-gray-500'}
-                  = format(_('And %{count} more members...'), count: @project.members.count - @project_members.count)
-          - else
-            %div{class: 'text-center py-6'}
-              %p{class: 'text-gray-500 text-sm'}= _('No members in this project')
+      = render 'admin/shared/member_list', title: _('Project Members'), members: @project_members, total: members_count, empty_text: _('No members in this project')

@@ -1,0 +1,10 @@
+-# Static filter dropdown (searchable-select controller) for admin lists.
+-# Locals: form, name (param), selected, options ([[label, value], ...], first entry is "all").
+- current_label = (options.find { |_label, value| value.present? && value == selected.to_s } || options.first).first
+%div{class: 'relative flex-1 md:flex-none', data: { controller: 'searchable-select', 'searchable-select-url-value': '', 'searchable-select-selected-value': selected, 'searchable-select-options-value': JSON.generate(options) }}
+  = form.hidden_field name, { data: { 'searchable-select-target': 'hiddenInput' } }
+  %input{type: 'text', readonly: true, value: current_label, 'aria-label': options.first.first, class: 'block w-full md:w-40 h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', data: { 'searchable-select-target': 'input', action: 'click->searchable-select#toggle' }}
+  = icon 'caret-down', class: 'pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400'
+  %div{class: 'absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg overflow-hidden text-sm text-gray-700 z-10 hidden', data: { 'searchable-select-target': 'dropdown' }}
+    %div{data: { 'searchable-select-target': 'options' }}
+      = _('Loading...')

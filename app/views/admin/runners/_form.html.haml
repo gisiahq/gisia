@@ -1,0 +1,73 @@
+-# Admin runner form. Locals: runner, url, method, submit_label, cancel_path, new_record.
+- field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
+- checkbox = 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+
+= form_with model: runner, url: url, method: method, local: true do |f|
+  - if runner.errors.any?
+    %div{class: 'rounded-md ring-1 ring-inset ring-red-200 bg-red-50 p-3 mb-2'}
+      %h3{class: 'text-sm font-semibold text-red-800 mb-1'}= _('Please correct the following errors:')
+      %ul{class: 'list-disc list-inside text-red-700 text-sm space-y-0.5'}
+        - runner.errors.full_messages.each do |message|
+          %li= message
+
+  = render layout: 'shared/forms/section', locals: { title: _('Basic Configuration'), description: _('Which jobs the runner picks up and how it is described.') } do
+    %div
+      = f.label :tags, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-0.5' do
+        = icon 'tag', class: 'w-4 h-4 text-blue-500'
+        = _('Tags')
+      %p{class: 'text-xs text-gray-500 mb-1.5'}
+        = _('Add tags to specify jobs that the runner can run.')
+        - if new_record
+          = link_to _('Learn more'), '/help/ci/runners/configure_runners#control-jobs-that-a-runner-can-run', target: '_blank', rel: 'noopener noreferrer', class: 'text-blue-600 hover:text-blue-700 hover:underline underline-offset-2'
+      = f.text_field :tags, value: runner.tags.pluck(:name).join(", "), class: field
+      %p{class: 'text-xs text-gray-500 mt-1'}
+        = _('Separate multiple tags with a comma. For example,')
+        %code{class: 'px-1 rounded bg-gray-100 text-gray-700'} macos, shared
+
+    %div{class: 'flex items-start gap-2'}
+      = f.check_box :run_untagged, class: checkbox
+      %div
+        = f.label :run_untagged, _('Run untagged jobs'), class: 'block text-sm font-[450] text-gray-900'
+        %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Use the runner for jobs without tags in addition to tagged jobs.')
+
+    %div
+      = f.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
+        = icon 'note', class: 'w-4 h-4 text-purple-500'
+        = _('Runner description')
+      = f.text_field :description, class: field
+
+  = render layout: 'shared/forms/section', locals: { title: _('Advanced Configuration'), optional: new_record, description: _('Notes for administrators, pausing, protection and job timeout.') } do
+    %div
+      = f.label :maintenance_note, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-0.5' do
+        = icon 'wrench', class: 'w-4 h-4 text-gray-500'
+        = _('Maintenance note')
+      %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Only administrators can view this.')
+      = f.text_area :maintenance_note, rows: 3, class: 'block w-full px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
+      %p{class: 'text-xs text-gray-500 mt-1'}= _('Add notes such as the runner owner or what it should be used for.')
+
+    %div{class: 'flex items-start gap-2'}
+      = f.check_box :paused, { class: checkbox }.merge(new_record ? {} : { checked: !runner.active? })
+      %div
+        = f.label :paused, _('Paused'), class: 'block text-sm font-[450] text-gray-900'
+        %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Stop the runner from accepting new jobs.')
+
+    %div{class: 'flex items-start gap-2'}
+      = f.check_box :protected, class: checkbox
+      %div
+        = f.label :protected, _('Protected'), class: 'block text-sm font-[450] text-gray-900'
+        %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Use the runner on pipelines for protected branches only.')
+
+    %div
+      = f.label :maximum_timeout, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-0.5' do
+        = icon 'timer', class: 'w-4 h-4 text-orange-500'
+        = _('Maximum job timeout')
+      %p{class: 'text-xs text-gray-500 mb-1.5'}
+        = _('Maximum amount of time the runner can run before it terminates.')
+        - if new_record
+          = _('If a project has a shorter job timeout period, the job timeout period of the instance runner is used instead.')
+      = f.number_field :maximum_timeout, class: field
+      %p{class: 'text-xs text-gray-500 mt-1'}= _('Enter the job timeout in seconds. Must be a minimum of 600 seconds.')
+
+  = render layout: 'shared/forms/actions' do
+    = f.submit submit_label, class: 'inline-flex items-center gap-1 h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+    = link_to _('Cancel'), cancel_path, class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'

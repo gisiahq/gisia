@@ -1,36 +1,25 @@
-%div{ id: 'user-header', class: 'flex items-center justify-between mb-8' }
-  %div{class: 'flex items-center gap-4'}
-    %div{class: 'h-16 w-16 rounded-full bg-green-500 flex items-center justify-center text-white text-xl font-bold'}
-      = user.username.first.upcase
-    %div
-      %h1{class: 'text-2xl font-bold text-gray-900'}= user.username
-      %p{class: 'text-gray-600'}= user.email
-      %div{class: 'flex items-center gap-2 mt-2'}
+- primary_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+- danger_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-red-600 text-sm font-medium ring-1 ring-inset ring-red-200 border-0 cursor-pointer hover:bg-red-50 hover:text-red-700 active:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-150'
+%div{ id: 'user-header', class: 'flex items-start justify-between gap-4 pt-2 pb-5' }
+  %div{class: 'flex items-center gap-3 min-w-0'}
+    = render 'shared/user_avatar', user: user, size: 40, css_class: 'w-10 h-10 flex-shrink-0 rounded-full'
+    %div{class: 'min-w-0'}
+      %div{class: 'flex items-center gap-2 min-w-0'}
+        %h1{class: 'text-xl font-semibold text-gray-900 truncate'}= user.username
         - if user.admin?
-          %span{class: 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-500 text-white'}= _('Admin')
-        - case user.state
-        - when 'active'
-          %span{class: 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700'}
-            = icon 'check-circle', class: 'w-3 h-3'
-            = _('Active')
-        - when 'banned'
-          %span{class: 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700'}
-            = icon 'prohibit', class: 'w-3 h-3'
-            = _('Banned')
-        - else
-          %span{class: 'inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700'}
-            = icon 'prohibit', class: 'w-3 h-3'
-            = _('Blocked')
+          %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-amber-100 text-amber-700'}= _('Admin')
+        = render 'status_badge', user: user, id: nil
+      %p{class: 'text-sm text-gray-500 truncate'}= user.email
 
-  %div{class: 'flex items-center gap-3'}
-    = link_to edit_admin_user_path(user), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200' do
-      = icon 'pencil', class: 'w-4 h-4'
+  %div{class: 'flex items-center gap-2 flex-shrink-0'}
+    = link_to edit_admin_user_path(user), class: primary_button do
+      = icon 'pencil-simple', class: 'w-3.5 h-3.5'
       = _('Edit')
     - if user.blocked?
-      = button_to unblock_admin_user_path(user), form: { class: 'inline-block' }, class: 'inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-all duration-200' do
-        = icon 'user-check', class: 'w-4 h-4'
+      = button_to unblock_admin_user_path(user), form: { class: 'inline-block' }, class: primary_button do
+        = icon 'user-check', class: 'w-3.5 h-3.5'
         = _('Unblock')
     - else
-      = button_to block_admin_user_path(user), form: { class: 'inline-block', data: { turbo_confirm: _('Are you sure you want to block this user?') } }, class: 'inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-lg hover:bg-red-700 transition-all duration-200' do
-        = icon 'prohibit', class: 'w-4 h-4'
+      = button_to block_admin_user_path(user), form: { class: 'inline-block', data: { turbo_confirm: _('Are you sure you want to block this user?') } }, class: danger_button do
+        = icon 'prohibit', class: 'w-3.5 h-3.5'
         = _('Block')

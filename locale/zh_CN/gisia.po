@@ -3212,3 +3212,85 @@ msgstr[0] "有 %{count} 个错误导致 Webhook 无法保存："
 
 msgid "Order"
 msgstr "排序"
+
+msgid "Active %{time} ago"
+msgstr "%{time}前活跃"
+
+msgid "All groups"
+msgstr "所有群组"
+
+msgid "All jobs"
+msgstr "所有作业"
+
+msgid "All runners"
+msgstr "所有 Runner"
+
+msgid "All users"
+msgstr "所有用户"
+
+msgid "Create an instance runner to generate a command that registers the runner with all its configurations."
+msgstr "创建实例 Runner，生成一条带有全部配置的注册命令。"
+
+msgid "If a project has a shorter job timeout period, the job timeout period of the instance runner is used instead."
+msgstr "如果项目的作业超时时间更短，则改用实例 Runner 的作业超时时间。"
+
+msgid "Joined %{date}"
+msgstr "%{date} 加入"
+
+msgid "Manage user accounts and administrators"
+msgstr "管理用户账户和管理员"
+
+msgid "%{count} group"
+msgid_plural "%{count} groups"
+msgstr[0] "%{count} 个群组"
+
+msgid "%{count} job"
+msgid_plural "%{count} jobs"
+msgstr[0] "%{count} 个作业"
+
+msgid "%{count} member"
+msgid_plural "%{count} members"
+msgstr[0] "%{count} 位成员"
+
+msgid "%{count} project"
+msgid_plural "%{count} projects"
+msgstr[0] "%{count} 个项目"
+
+msgid "No matching groups."
+msgstr "没有匹配的群组。"
+
+msgid "No matching jobs."
+msgstr "没有匹配的作业。"
+
+msgid "No matching projects."
+msgstr "没有匹配的项目。"
+
+msgid "No matching runners."
+msgstr "没有匹配的 Runner。"
+
+msgid "No matching users."
+msgstr "没有匹配的用户。"
+
+msgid "Notes for administrators, pausing, protection and job timeout."
+msgstr "管理员备注、暂停、保护和作业超时。"
+
+msgid "The account name, sign-in email and display name."
+msgstr "账户名、登录邮箱和显示名称。"
+
+msgid "The group and everything in it are removed. This action cannot be undone."
+msgstr "群组及其中的所有内容都会被删除。此操作无法撤销。"
+
+msgid "The password the user signs in with."
+msgstr "用户登录时使用的密码。"
+
+msgid "The username cannot be changed."
+msgstr "用户名无法更改。"
+
+msgid "This Gisia instance periodically checks for newer versions. It will not upgrade automatically."
+msgstr "此 Gisia 实例会定期检查新版本，但不会自动升级。"
+
+msgid "This runner has not run any jobs yet."
+msgstr "此 Runner 尚未运行任何作业。"
+
+msgid "What the user can do on this instance."
+msgstr "用户在此实例上可以执行的操作。"

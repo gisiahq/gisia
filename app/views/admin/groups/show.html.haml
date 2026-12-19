@@ -1,124 +1,51 @@
+- content_for :title, @group.name
 - content_for :breadcrumb do
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Groups'), path: admin_groups_path }, { label: @group.name, path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+- members_count = @group.members.count
+- projects_count = @group.namespace.descendant_projects.count
+- tile_colors = ['bg-blue-50 text-blue-600 ring-blue-200', 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'bg-amber-50 text-amber-600 ring-amber-200', 'bg-rose-50 text-rose-600 ring-rose-200', 'bg-violet-50 text-violet-600 ring-violet-200', 'bg-cyan-50 text-cyan-600 ring-cyan-200', 'bg-slate-100 text-slate-600 ring-slate-300']
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center justify-between mb-8'}
-        %div{class: 'flex items-center gap-4'}
-          %div{class: 'flex-shrink-0'}
-            = icon 'buildings', class: 'w-12 h-12 text-gray-400'
-          %div
-            %h1{class: 'text-2xl font-bold text-gray-900'}= @group.name
-            %p{class: 'text-gray-600'}= @group.namespace.path
-        %div{class: 'flex items-center gap-3'}
-          = link_to edit_admin_group_path(@group), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200' do
-            = icon 'pencil', class: 'w-4 h-4'
-            = _('Edit Group')
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'grid grid-cols-1 md:grid-cols-3 gap-6 mb-8'}
-      %div{class: 'bg-blue-50 border border-blue-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'users', class: 'w-8 h-8 text-blue-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Members')
-          %p{class: 'text-3xl font-bold text-blue-600 mt-2'}= @group.members.count
+    = render layout: 'shared/page_header', locals: { icon: 'circles-three', gradient: 'from-sky-400 to-indigo-600', title: @group.name, subtitle: @group.namespace.full_path } do
+      = link_to edit_admin_group_path(@group), class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+        = icon 'pencil-simple', class: 'w-3.5 h-3.5'
+        = _('Edit Group')
 
-      %div{class: 'bg-emerald-50 border border-emerald-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'briefcase', class: 'w-8 h-8 text-emerald-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Projects')
-          %p{class: 'text-3xl font-bold text-emerald-600 mt-2'}= @group.namespace.descendant_projects.count
+    %div{class: 'grid grid-cols-1 md:grid-cols-2 gap-6 mb-10'}
+      = render 'admin/shared/stat_tile', icon: 'users', color: 'bg-blue-50 text-blue-600 ring-blue-200', label: _('Members'), value: number_with_delimiter(members_count)
+      = render 'admin/shared/stat_tile', icon: 'briefcase', color: 'bg-emerald-50 text-emerald-600 ring-emerald-200', label: _('Projects'), value: number_with_delimiter(projects_count)
 
-      %div{class: 'bg-purple-50 border border-purple-200 rounded-xl p-6'}
-        %div{class: 'text-center'}
-          %div{class: 'flex items-center justify-center mb-2'}
-            = icon 'eye', class: 'w-8 h-8 text-purple-600'
-          %h3{class: 'text-lg font-semibold text-gray-900'}= _('Visibility')
-          %div{class: 'mt-2'}
-            - case @group.namespace.visibility_level
-            - when Gitlab::VisibilityLevel::PUBLIC
-              %span{class: 'inline-flex items-center px-2 py-1 rounded text-sm font-medium bg-green-100 text-green-700'}= _('Public')
-            - when Gitlab::VisibilityLevel::INTERNAL
-              %span{class: 'inline-flex items-center px-2 py-1 rounded text-sm font-medium bg-yellow-100 text-yellow-700'}= _('Internal')
-            - when Gitlab::VisibilityLevel::PRIVATE
-              %span{class: 'inline-flex items-center px-2 py-1 rounded text-sm font-medium bg-gray-100 text-gray-700'}= _('Private')
+    %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-8'}
+      %div{class: 'space-y-8 min-w-0'}
+        = render 'admin/shared/detail_section', title: _('Group Information'), mono: [_('Path')],
+          rows: [[_('Group Name'), @group.name],
+                 [_('Path'), @group.namespace.full_path],
+                 [_('Description'), @group.description.presence || content_tag(:span, _('No description'), class: 'text-gray-400')],
+                 [_('Visibility'), render('admin/shared/visibility_badge', level: @group.namespace.visibility_level)],
+                 [_('Group ID'), @group.id],
+                 [_('Created'), format_datetime(@group.created_at, current_user)],
+                 [_('Last Updated'), format_datetime(@group.updated_at, current_user)]]
 
-    %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-6'}
-      %div
-        %div{class: 'bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6'}
-          %h3{class: 'text-lg font-semibold text-gray-900 mb-4'}= _('Group Information')
-          %dl{class: 'space-y-4'}
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Group Name')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= @group.name
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Path')
-              %dd{class: 'mt-1 text-sm text-gray-900 font-mono'}= @group.namespace.path
-            - if @group.description.present?
-              %div
-                %dt{class: 'text-sm font-medium text-gray-500'}= _('Description')
-                %dd{class: 'mt-1 text-sm text-gray-900'}= @group.description
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Group ID')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= @group.id
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Created')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= format_datetime(@group.created_at, current_user)
-            %div
-              %dt{class: 'text-sm font-medium text-gray-500'}= _('Last Updated')
-              %dd{class: 'mt-1 text-sm text-gray-900'}= format_datetime(@group.updated_at, current_user)
-
-        %div{class: 'bg-white border border-gray-200 rounded-lg p-6'}
-          %div{class: 'flex items-center justify-between mb-4'}
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Projects')
-            %span{class: 'text-sm text-gray-500'}= @group.namespace.descendant_projects.count
+        %section{class: 'min-w-0'}
+          %div{class: 'flex items-center justify-between pb-3 border-b border-gray-100'}
+            %h2{class: 'text-sm font-semibold text-gray-900'}= _('Projects')
+            %span{class: 'text-xs text-gray-500 tabular-nums'}= projects_count
           - if @projects.any?
-            %div{class: 'space-y-3'}
-              - @projects.each do |project|
-                %div{class: 'flex items-center justify-between p-3 bg-gray-50 rounded-lg'}
-                  %div
-                    %div{class: 'text-sm font-medium text-gray-900'}
-                      = link_to project.name, admin_project_path(project), class: 'hover:text-blue-600'
-                    %div{class: 'text-xs text-gray-500 font-mono'}= project.full_path
-                  %div
-                    - case project.namespace.visibility_level
-                    - when Gitlab::VisibilityLevel::PUBLIC
-                      %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700'}= _('Public')
-                    - when Gitlab::VisibilityLevel::INTERNAL
-                      %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-700'}= _('Internal')
-                    - when Gitlab::VisibilityLevel::PRIVATE
-                      %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700'}= _('Private')
-            - if @group.namespace.descendant_projects.count > @projects.count
-              %div{class: 'text-center pt-3'}
-                %span{class: 'text-sm text-gray-500'}
-                  = format(_('And %{count} more projects...'), count: @group.namespace.descendant_projects.count - @projects.count)
+            - @projects.each do |project|
+              %div{class: 'flex items-center gap-3 px-1 py-2.5 border-b border-gray-100'}
+                %span{class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset text-sm font-semibold #{tile_colors[project.id % tile_colors.size]}", 'aria-hidden': true}= project.name[0].upcase
+                %div{class: 'flex-1 min-w-0'}
+                  = link_to project.name, admin_project_path(project), class: 'block text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate'
+                  %p{class: 'text-xs text-gray-500 font-mono truncate'}= project.full_path
+                = render 'admin/shared/visibility_badge', level: project.namespace.visibility_level
+            - if projects_count > @projects.size
+              %p{class: 'pt-3 text-xs text-gray-500'}
+                = format(_('And %{count} more projects...'), count: projects_count - @projects.size)
           - else
-            %div{class: 'text-center py-6'}
-              %p{class: 'text-gray-500 text-sm'}= _('No projects in this group')
+            %p{class: 'py-6 text-sm text-gray-500'}= _('No projects in this group')
 
-      %div
-        %div{class: 'bg-white border border-gray-200 rounded-lg p-6'}
-          %div{class: 'flex items-center justify-between mb-4'}
-            %h3{class: 'text-lg font-semibold text-gray-900'}= _('Group Members')
-            %span{class: 'text-sm text-gray-500'}= @group.members.count
-          - if @members.any?
-            %div{class: 'space-y-3'}
-              - @members.each do |member|
-                %div{class: 'flex items-center justify-between p-3 bg-gray-50 rounded-lg'}
-                  %div{class: 'flex items-center gap-3'}
-                    %div{class: 'w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center'}
-                      = icon 'user', class: 'w-4 h-4 text-blue-600'
-                    %div
-                      %div{class: 'text-sm font-medium text-gray-900'}= member.user.name
-                      %div{class: 'text-xs text-gray-500'}= member.user.username
-            - if @group.members.count > @members.count
-              %div{class: 'text-center pt-3'}
-                %span{class: 'text-sm text-gray-500'}
-                  = format(_('And %{count} more members...'), count: @group.members.count - @members.count)
-          - else
-            %div{class: 'text-center py-6'}
-              %p{class: 'text-gray-500 text-sm'}= _('No members in this group')
+      = render 'admin/shared/member_list', title: _('Group Members'), members: @members, total: members_count, empty_text: _('No members in this group')

@@ -1,0 +1,73 @@
+-# Admin user form. Locals: user, submit_label, cancel_path.
+- persisted = user.persisted?
+- field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
+- disabled_field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 bg-gray-50 text-sm text-gray-500 cursor-not-allowed'
+- label = 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5'
+- error = 'text-xs text-red-600 mt-1'
+
+= form_with model: [:admin, user], local: true do |f|
+  - if user.errors.any? && (user.errors.attribute_names - %i[username email name password password_confirmation]).any?
+    %div{class: 'rounded-md ring-1 ring-inset ring-red-200 bg-red-50 p-3 mb-2'}
+      %h3{class: 'text-sm font-semibold text-red-800 mb-1'}= _('Please correct the following errors:')
+      %ul{class: 'list-disc list-inside text-red-700 text-sm space-y-0.5'}
+        - user.errors.full_messages.each do |message|
+          %li= message
+
+  = render layout: 'shared/forms/section', locals: { title: _('Basic Information'), description: _('The account name, sign-in email and display name.') } do
+    %div{class: 'grid grid-cols-1 md:grid-cols-2 gap-5'}
+      %div
+        = f.label :username, class: label do
+          = icon 'at', class: 'w-4 h-4 text-green-500'
+          = _('Username')
+        - if persisted
+          = f.text_field :username, disabled: true, class: disabled_field
+          %p{class: 'text-xs text-gray-500 mt-1'}= _('The username cannot be changed.')
+        - else
+          = f.text_field :username, class: field, placeholder: 'johndoe'
+          - if user.errors[:username].any?
+            %p{class: error}= user.errors[:username].first
+
+      %div
+        = f.label :email, class: label do
+          = icon 'envelope', class: 'w-4 h-4 text-blue-500'
+          = _('Email')
+        = f.email_field :email, class: field, placeholder: 'john@example.com'
+        - if user.errors[:email].any?
+          %p{class: error}= user.errors[:email].first
+
+    %div
+      = f.label :name, class: label do
+        = icon 'user', class: 'w-4 h-4 text-purple-500'
+        = _('Full Name')
+      = f.text_field :name, class: field, placeholder: 'John Doe'
+      - if user.errors[:name].any?
+        %p{class: error}= user.errors[:name].first
+
+  = render layout: 'shared/forms/section', locals: { title: _('Password'), description: persisted ? _('Leave password fields blank to keep the current password') : _('The password the user signs in with.') } do
+    %div{class: 'grid grid-cols-1 md:grid-cols-2 gap-5'}
+      %div
+        = f.label :password, class: label do
+          = icon 'lock', class: 'w-4 h-4 text-indigo-500'
+          = _('Password')
+        = f.password_field :password, class: field, autocomplete: 'new-password', placeholder: (persisted ? _('Leave blank to keep current password') : nil)
+        - if user.errors[:password].any?
+          %p{class: error}= user.errors[:password].first
+
+      %div
+        = f.label :password_confirmation, class: label do
+          = icon 'lock', class: 'w-4 h-4 text-indigo-500'
+          = _('Password confirmation')
+        = f.password_field :password_confirmation, class: field, autocomplete: 'new-password', placeholder: (persisted ? _('Confirm new password') : nil)
+        - if user.errors[:password_confirmation].any?
+          %p{class: error}= user.errors[:password_confirmation].first
+
+  = render layout: 'shared/forms/section', locals: { title: _('Permissions & Status'), description: _('What the user can do on this instance.') } do
+    %div{class: 'flex items-start gap-2'}
+      = f.check_box :admin, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+      %div
+        = f.label :admin, _('Administrator'), class: 'block text-sm font-[450] text-gray-900'
+        %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Grants full access to the admin area')
+
+  = render layout: 'shared/forms/actions' do
+    = f.submit submit_label, class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+    = link_to _('Cancel'), cancel_path, class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'

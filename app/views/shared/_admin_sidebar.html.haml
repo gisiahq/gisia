@@ -1,3 +1,10 @@
+- admin_nav = { _('Overview') => [[_('Dashboard'), admin_root_path, 'chart-bar', ['admin/dashboard']],
+                                    [_('Users'), admin_users_path, 'users', ['admin/users']],
+                                    [_('Projects'), admin_projects_path, 'briefcase', ['admin/projects']],
+                                    [_('Groups'), admin_groups_path, 'circles-three', ['admin/groups']]],
+                _('CI/CD') => [[_('Runners'), admin_runners_path, 'computer-tower', ['admin/runners']],
+                               [_('Jobs'), admin_jobs_path, 'play-circle', ['admin/jobs']]],
+                _('Settings') => [[_('Metrics'), admin_settings_metrics_path, 'chart-line', ['admin/settings/metrics']]] }
 %div{class: 'fixed top-0 left-0 w-64 bg-white border-r border-gray-200 h-screen flex flex-col'}
   %div{class: 'flex items-center justify-between px-6 py-3'}
     = link_to root_path, class: 'flex items-center gap-2 font-semibold text-gray-800 hover:text-blue-600' do
@@ -7,47 +14,15 @@
       = render 'shared/user_avatar', user: current_user, size: 32, css_class: 'w-full h-full rounded-full object-cover'
 
   %div{class: 'flex-1 overflow-y-auto px-4 py-6 sidebar-scroll'}
-    %div{class: 'mb-6'}
-      %h2{class: 'text-xs font-semibold text-gray-500 uppercase mb-2 px-2'}
-        = _('Overview')
-      %ul{class: 'space-y-0.5'}
-        %li
-          = link_to admin_root_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal #{current_page?(admin_root_path) ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'chart-bar', class: "w-4 h-4 #{current_page?(admin_root_path) ? 'text-blue-600' : 'text-gray-600'} group-hover:text-blue-600"
-            %span= _('Dashboard')
-        %li
-          = link_to admin_users_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal text-gray-800 rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'users', class: 'w-4 h-4 text-gray-600 group-hover:text-blue-600'
-            %span= _('Users')
-        %li
-          = link_to admin_projects_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal text-gray-800 rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'briefcase', class: 'w-4 h-4 text-gray-600 group-hover:text-blue-600'
-            %span= _('Projects')
-        %li
-          = link_to admin_groups_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal text-gray-800 rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'circles-three', class: 'w-4 h-4 text-gray-600 group-hover:text-blue-600'
-            %span= _('Groups')
-
-    %div{class: 'mb-6'}
-      %h2{class: 'text-xs font-semibold text-gray-500 uppercase mb-2 px-2'}
-        CI/CD
-      %ul{class: 'space-y-0.5'}
-        %li
-          = link_to admin_runners_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal text-gray-800 rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'computer-tower', class: 'w-4 h-4 text-gray-600 group-hover:text-blue-600'
-            %span= _('Runners')
-        %li
-          = link_to admin_jobs_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal text-gray-800 rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'play-circle', class: 'w-4 h-4 text-gray-600 group-hover:text-blue-600'
-            %span= _('Jobs')
-
-    %div{class: 'mb-6'}
-      %h2{class: 'text-xs font-semibold text-gray-500 uppercase mb-2 px-2'}
-        = _('Settings')
-      %ul{class: 'space-y-0.5'}
-        %li
-          = link_to admin_settings_metrics_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal #{current_page?(admin_settings_metrics_path) ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group" do
-            = icon 'chart-line', class: "w-4 h-4 #{current_page?(admin_settings_metrics_path) ? 'text-blue-600' : 'text-gray-600'} group-hover:text-blue-600"
-            %span= _('Metrics')
+    - admin_nav.each do |heading, items|
+      %div{class: 'mb-6'}
+        %h2{class: 'text-xs font-semibold text-gray-500 uppercase mb-2 px-2'}= heading
+        %ul{class: 'space-y-0.5'}
+          - items.each do |label, path, icon_name, controllers|
+            - active = controllers.include?(controller_path)
+            %li
+              = link_to path, class: "flex items-center gap-3 px-3 py-2 text-sm font-normal #{active ? 'text-blue-700 bg-blue-50' : 'text-gray-800'} rounded hover:bg-gray-50 hover:text-blue-700 group", 'aria-current': (active ? 'page' : nil) do
+                = icon icon_name, class: "w-4 h-4 #{active ? 'text-blue-600' : 'text-gray-600'} group-hover:text-blue-600"
+                %span= label
 
   = render 'shared/sidebar_footer'

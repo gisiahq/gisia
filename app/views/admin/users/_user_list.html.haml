@@ -1,61 +1,56 @@
+- text_button = 'inline-flex items-center h-7 px-2 rounded-md text-xs font-normal text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
+- badge = 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0'
+- filtered = params[:search].present? || params[:status].present?
 - if @users&.any?
-  %div{class: 'space-y-0 bg-white border border-gray-200 rounded-lg overflow-hidden'}
-    %div{class: 'bg-gray-100 px-6 py-3 border-b border-gray-200'}
-      %div{class: 'flex items-center justify-between'}
-        %div{class: 'flex items-center gap-3 flex-1 min-w-0'}
-          %div{class: 'flex-1 min-w-0'}
-            %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider'}= _('Name')
-        %div{class: 'flex items-center gap-3 flex-shrink-0'}
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-16'}= _('Projects')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-16'}= _('Groups')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Created')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Activity')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Actions')
+  %div{class: '@container space-y-0 bg-white'}
     - @users.each do |user|
-      %div{class: 'px-6 py-4 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200 last:border-b-0'}
-        %div{class: 'flex items-center justify-between'}
-          %div{class: 'flex items-center gap-3 flex-1 min-w-0'}
-            %div{class: 'flex-shrink-0 h-10 w-10'}
-              %div{class: 'h-10 w-10 rounded-full bg-green-500 flex items-center justify-center text-white font-medium'}
-                = user.username&.first&.upcase || '?'
-            %div{class: 'flex-1 min-w-0'}
-              %div{class: 'flex items-center gap-2'}
-                = link_to admin_user_path(user), class: 'font-medium text-gray-900 hover:text-blue-600 transition-colors truncate', data: { turbo: false } do
-                  = user.username
-                - if user.admin?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-amber-500 text-white flex-shrink-0'}= _('Admin')
-                - if user == current_user
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700 flex-shrink-0'}= _("It's you")
-                - case user.state
-                - when 'active'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 flex-shrink-0'}= _('Active')
-                - when 'blocked'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 flex-shrink-0'}= _('Blocked')
-                - when 'banned'
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 flex-shrink-0'}= _('Banned')
-                - else
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 flex-shrink-0'}= user.state.humanize
-                - if user.confirmed_at.nil?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700 flex-shrink-0'}= _('Pending')
-              %p{class: 'text-gray-500 text-xs truncate mt-0.5'}= user.email
-          %div{class: 'flex items-center gap-3 flex-shrink-0'}
-            %div{class: 'text-xs text-gray-900 w-16 text-center'}
-              = user.projects.count
-            %div{class: 'text-xs text-gray-900 w-16 text-center'}
-              = user.groups.count
-            %div{class: 'text-xs text-gray-400 w-24'}
-              = user.created_at&.strftime('%b %d, %Y')
-            %div{class: 'text-xs text-gray-400 w-24'}
-              = user.updated_at&.strftime('%b %d, %Y') || _('Never')
-            %div{class: 'flex items-center gap-1 w-24'}
-              = link_to admin_user_path(user), class: 'p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg text-xs', data: { turbo_frame: '_top' } do
-                = _('View')
-              = link_to edit_admin_user_path(user), class: 'p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg text-xs', data: { turbo_frame: '_top' } do
-                = _('Edit')
+      - created_title = format_datetime(user.created_at, current_user)
+      - activity_title = format_datetime(user.updated_at, current_user)
+      %div{id: "user-#{user.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
+        = render 'shared/user_avatar', user: user, size: 32, css_class: 'w-8 h-8 flex-shrink-0 rounded-full'
+
+        %div{class: 'flex-1 min-w-0'}
+          %div{class: 'flex items-center gap-1.5 min-w-0'}
+            = link_to user.username, admin_user_path(user), class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate mr-0.5', data: { turbo_frame: '_top' }
+            - if user.admin?
+              %span{class: "#{badge} bg-amber-100 text-amber-700"}= _('Admin')
+            - if user == current_user
+              %span{class: "#{badge} bg-purple-100 text-purple-700"}= _("It's you")
+            - case user.state
+            - when 'active'
+              %span{class: "#{badge} bg-green-100 text-green-700"}= _('Active')
+            - when 'blocked'
+              %span{class: "#{badge} bg-red-100 text-red-700"}= _('Blocked')
+            - when 'banned'
+              %span{class: "#{badge} bg-gray-100 text-gray-700"}= _('Banned')
+            - else
+              %span{class: "#{badge} bg-gray-100 text-gray-700"}= user.state.humanize
+            - if user.confirmed_at.nil?
+              %span{class: "#{badge} bg-yellow-100 text-yellow-700"}= _('Pending')
+          %p{class: 'text-gray-500 text-xs truncate mt-0.5', title: user.email}
+            = user.name.presence || user.email
+            - if user.name.present?
+              %span{class: 'text-gray-400'} ·
+              = user.email
+
+        %span{class: 'hidden @4xl:block w-24 flex-shrink-0 text-xs text-gray-500 tabular-nums truncate'}= n_('%{count} project', '%{count} projects', user.projects.count) % { count: user.projects.count }
+        %span{class: 'hidden @4xl:block w-24 flex-shrink-0 text-xs text-gray-500 tabular-nums truncate'}= n_('%{count} group', '%{count} groups', user.groups.count) % { count: user.groups.count }
+        %time{class: 'hidden @4xl:block w-32 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: user.created_at&.iso8601, title: created_title}
+          = format(_('Joined %{date}'), date: user.created_at&.strftime('%b %d, %Y'))
+        %time{class: 'hidden @4xl:block w-32 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: user.updated_at&.iso8601, title: activity_title}
+          = user.updated_at ? format(_('Active %{time} ago'), time: time_ago_in_words(user.updated_at)) : _('Never')
+
+        %div{class: 'flex items-center justify-end gap-0.5 w-24 flex-shrink-0'}
+          = link_to _('View'), admin_user_path(user), class: text_button, data: { turbo_frame: '_top' }
+          = link_to _('Edit'), edit_admin_user_path(user), class: text_button, data: { turbo_frame: '_top' }
   = render 'shared/pagination', collection: @users, url_params: { search: params[:search], status: params[:status] }, turbo_frame: 'users_content'
+- elsif filtered
+  %div{class: 'text-center py-16'}
+    %p{class: 'text-gray-500 mb-4'}= _('No matching users.')
+    = link_to _('Clear filters'), admin_users_path, class: 'text-sm font-medium text-blue-600 hover:text-blue-700', data: { turbo_frame: '_top' }
 - else
-  %div{class: 'bg-white border border-gray-200 rounded-lg p-16 text-center'}
-    %div{class: 'w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center mx-auto mb-4'}
-      = icon 'users', class: 'w-8 h-8 text-indigo-500'
+  %div{class: 'text-center py-16'}
+    %div{class: 'w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4'}
+      = icon 'users', class: 'w-8 h-8 text-blue-400'
     %h3{class: 'text-lg font-medium text-gray-900 mb-2'}= _('No users found')
-    %p{class: 'text-gray-500 text-sm'}= _('Users will appear here when they are created.')
+    %p{class: 'text-gray-500'}= _('Users will appear here when they are created.')

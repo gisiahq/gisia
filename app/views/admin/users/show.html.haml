@@ -1,59 +1,45 @@
+- content_for :title, @user.username
 - content_for :breadcrumb do
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Users'), path: admin_users_path }, { label: @user.username, path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+- projects = @user.projects.limit(5).to_a
+- projects_count = @user.projects.count
 
-    %div{class: 'py-6'}
-      = render 'header', user: @user
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'grid grid-cols-1 md:grid-cols-2 gap-6 mb-8'}
-      %div{class: 'bg-gray-50 border border-gray-200 rounded-xl p-6'}
-        %h3{class: 'text-lg font-semibold text-gray-900 mb-4'}= _('Account Details')
-        %dl{class: 'space-y-3'}
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Username')
-            %dd{class: 'text-sm text-gray-900'}= @user.username
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Email')
-            %dd{class: 'text-sm text-gray-900'}= @user.email
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Name')
-            %dd{class: 'text-sm text-gray-900'}= @user.name || _('Not set')
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Created')
-            %dd{class: 'text-sm text-gray-900'}= format_datetime(@user.created_at, current_user)
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Last activity')
-            %dd{class: 'text-sm text-gray-900'}= format_datetime(@user.updated_at, current_user) || _('Never')
+    = render 'header', user: @user
 
-      %div{class: 'bg-gray-50 border border-gray-200 rounded-xl p-6'}
-        %h3{class: 'text-lg font-semibold text-gray-900 mb-4'}= _('Statistics')
-        %dl{class: 'space-y-3'}
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Projects')
-            %dd{class: 'text-sm text-gray-900'}= @user.projects.count
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Groups')
-            %dd{class: 'text-sm text-gray-900'} 0
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Admin')
-            %dd{class: 'text-sm text-gray-900'}= @user.admin? ? _('Yes') : _('No')
-          %div
-            %dt{class: 'text-sm font-medium text-gray-500'}= _('Confirmed')
-            %dd{class: 'text-sm text-gray-900'}= @user.confirmed_at.present? ? _('Yes') : _('No')
+    %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-8 mb-10'}
+      = render 'admin/shared/detail_section', title: _('Account Details'),
+        rows: [[_('Username'), @user.username],
+               [_('Email'), @user.email],
+               [_('Name'), @user.name.presence || content_tag(:span, _('Not set'), class: 'text-gray-400')],
+               [_('Created'), format_datetime(@user.created_at, current_user)],
+               [_('Last activity'), format_datetime(@user.updated_at, current_user) || _('Never')]]
 
-    %div{class: 'bg-gray-50 border border-gray-200 rounded-xl p-6'}
-      %h3{class: 'text-lg font-semibold text-gray-900 mb-4'}= _('Recent Projects')
-      - if @user.projects.any?
-        %div{class: 'space-y-3'}
-          - @user.projects.limit(5).each do |project|
-            %div{class: 'flex items-center justify-between py-2'}
-              %div
-                %div{class: 'text-sm font-medium text-gray-900'}= project.name
-                %div{class: 'text-xs text-gray-500'}= project.description
-              %div{class: 'text-xs text-gray-500'}
+      = render 'admin/shared/detail_section', title: _('Statistics'),
+        rows: [[_('Projects'), projects_count],
+               [_('Groups'), @user.groups.count],
+               [_('Admin'), @user.admin? ? _('Yes') : _('No')],
+               [_('Confirmed'), @user.confirmed_at.present? ? _('Yes') : _('No')]]
+
+    %section
+      %div{class: 'flex items-center justify-between pb-3 border-b border-gray-100'}
+        %h2{class: 'text-sm font-semibold text-gray-900'}= _('Recent Projects')
+        %span{class: 'text-xs text-gray-500 tabular-nums'}= projects_count
+      - if projects.any?
+        - tile_colors = ['bg-blue-50 text-blue-600 ring-blue-200', 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'bg-amber-50 text-amber-600 ring-amber-200', 'bg-rose-50 text-rose-600 ring-rose-200', 'bg-violet-50 text-violet-600 ring-violet-200', 'bg-cyan-50 text-cyan-600 ring-cyan-200', 'bg-slate-100 text-slate-600 ring-slate-300']
+        %div{class: '@container'}
+          - projects.each do |project|
+            %div{class: 'flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
+              %span{class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset text-sm font-semibold #{tile_colors[project.id % tile_colors.size]}", 'aria-hidden': true}= project.name[0].upcase
+              %div{class: 'flex-1 min-w-0'}
+                = link_to project.name, admin_project_path(project), class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate'
+                - if project.description.present?
+                  %p{class: 'text-gray-500 text-xs truncate mt-0.5', title: project.description}= project.description
+              %time{class: 'hidden @2xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate text-right', datetime: project.updated_at.iso8601, title: format_datetime(project.updated_at, current_user)}
                 = format(_('Updated %{time} ago'), time: time_ago_in_words(project.updated_at))
       - else
-        %p{class: 'text-gray-500'}= _('No projects found.')
+        %p{class: 'py-6 text-sm text-gray-500'}= _('No projects found.')

@@ -1,34 +1,22 @@
+- content_for :title, _('Runners')
 - content_for :breadcrumb do
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Runners'), path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center justify-between mb-8'}
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}= _('Runners')
-          %p{class: 'text-gray-600'}= _('Manage instance, group, and project runners')
-        %div{class: 'flex items-center gap-3'}
-          = link_to new_admin_runner_path, class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200' do
-            = icon 'plus', class: 'w-4 h-4'
-            = _('New instance runner')
+    = render layout: 'shared/page_header', locals: { icon: 'computer-tower', gradient: 'from-amber-400 to-orange-600', title: _('Runners'), subtitle: _('Manage instance, group, and project runners') } do
+      - nil
 
-    %div{class: 'mb-6'}
-      = form_with url: admin_runners_path, method: :get, local: false, class: 'flex items-center gap-4 mb-6', data: { turbo_frame: 'runners_content' } do |form|
-        %div{class: 'relative', data: { controller: 'searchable-select', 'searchable-select-url-value': '', 'searchable-select-selected-value': params[:status], 'searchable-select-options-value': JSON.generate([[_('All statuses'), ''], [_('Active'), 'active'], [_('Paused'), 'paused'], [_('Online'), 'online'], [_('Offline'), 'offline']]) }}
-          = form.hidden_field :status, { data: { 'searchable-select-target': 'hiddenInput' } }
-          - current_status_text = case params[:status]
-          - when 'active' then _('Active')
-          - when 'paused' then _('Paused')
-          - when 'online' then _('Online')
-          - when 'offline' then _('Offline')
-          - else _('All statuses')
-          %input{type: 'text', readonly: true, value: current_status_text, class: 'px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer w-40', data: { 'searchable-select-target': 'input', action: 'click->searchable-select#toggle' }}
-          %div{class: 'absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg z-10 hidden', data: { 'searchable-select-target': 'dropdown' }}
-            %div{data: { 'searchable-select-target': 'options' }}
-              = _('Loading...')
+    %div{class: 'flex items-center justify-between pb-3 mb-4 border-b border-gray-100'}
+      %h2{class: 'text-sm font-semibold text-gray-900'}= _('All runners')
+      = link_to new_admin_runner_path, class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+        = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+        = _('New instance runner')
+
+    = form_with url: admin_runners_path, method: :get, local: false, class: 'flex flex-wrap md:flex-nowrap items-center gap-2 mb-2', data: { turbo_frame: 'runners_content' } do |form|
+      = render 'admin/shared/filter_select', form: form, name: :status, selected: params[:status], options: [[_('All statuses'), ''], [_('Active'), 'active'], [_('Paused'), 'paused'], [_('Online'), 'online'], [_('Offline'), 'offline']]
 
     = turbo_frame_tag 'runners_content' do
       = render 'list'

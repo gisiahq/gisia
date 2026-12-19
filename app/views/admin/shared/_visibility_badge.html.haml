@@ -1,0 +1,10 @@
+-# Visibility badge. Locals: level (Gitlab::VisibilityLevel value), compact (hide the label below @lg).
+- label_class = local_assigns[:compact] ? 'hidden @lg:inline' : ''
+- icon_class = local_assigns[:compact] ? 'w-2.5 h-2.5 @lg:mr-0.5' : 'w-2.5 h-2.5 mr-0.5'
+- styles = { Gitlab::VisibilityLevel::PRIVATE => ['lock', 'bg-gray-100 text-gray-700', _('Private')],
+             Gitlab::VisibilityLevel::INTERNAL => ['users', 'bg-yellow-100 text-yellow-700', _('Internal')],
+             Gitlab::VisibilityLevel::PUBLIC => ['globe', 'bg-green-100 text-green-700', _('Public')] }
+- if (style = styles[level])
+  %span{class: "inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 #{style[1]}", title: style[2]}
+    = icon style[0], class: icon_class
+    %span{class: label_class}= style[2]
