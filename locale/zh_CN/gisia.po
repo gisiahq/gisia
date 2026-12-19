@@ -2771,3 +2771,39 @@ msgstr "公开"
 
 msgid "VisibilityLevel|Unknown"
 msgstr "未知"
+
+msgid "Are you sure you want to delete this label?"
+msgstr "确定要删除此标记吗？"
+
+msgid "Available runners"
+msgstr "可用的 Runner"
+
+msgid "Create your first label to get started."
+msgstr "创建第一个标记以开始使用。"
+
+msgid "Delete runner"
+msgstr "删除 Runner"
+
+msgid "Edit member"
+msgstr "编辑成员"
+
+msgid "Group labels"
+msgstr "群组标记"
+
+msgid "Group members"
+msgstr "群组成员"
+
+msgid "New member"
+msgstr "新成员"
+
+msgid "No labels yet"
+msgstr "暂无标记"
+
+msgid "Order: %{rank}"
+msgstr "顺序：%{rank}"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "The runner stops picking up jobs and cannot be restored."
+msgstr "Runner 将停止接收作业，且无法恢复。"
