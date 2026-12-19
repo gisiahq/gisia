@@ -2894,3 +2894,321 @@ msgstr "项目所在位置以及谁可以看到它。"
 
 msgid "Which jobs the runner picks up and how it is described."
 msgstr "Runner 接收哪些作业以及如何描述它。"
+
+msgid "%{count} error prohibited this issue from being saved:"
+msgid_plural "%{count} errors prohibited this issue from being saved:"
+msgstr[0] "有 %{count} 个错误导致议题无法保存："
+
+msgid "A clear title and description help others understand the issue."
+msgstr "清晰的标题和描述可以帮助他人理解议题。"
+
+msgid "Activities"
+msgstr "动态"
+
+msgid "Clear filters"
+msgstr "清除筛选"
+
+msgid "Create Issue"
+msgstr "创建议题"
+
+msgid "Describe a task, bug or feature request"
+msgstr "描述一个任务、缺陷或功能需求"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Limit visibility to project members with at least the Reporter role."
+msgstr "仅对至少拥有报告者角色的项目成员可见。"
+
+msgid "Link an item"
+msgstr "关联条目"
+
+msgid "Linked items"
+msgstr "关联条目"
+
+msgid "No matching issues."
+msgstr "没有匹配的议题。"
+
+msgid "Remove link"
+msgstr "移除关联"
+
+msgid "Search or filter issues"
+msgstr "搜索或筛选议题"
+
+msgid "Track tasks, bugs, and feature requests"
+msgstr "跟踪任务、缺陷和功能需求"
+
+msgid "Update Issue"
+msgstr "更新议题"
+
+msgid "Update the issue details"
+msgstr "更新议题详情"
+
+msgid "Who can see this issue."
+msgstr "谁可以看到此议题。"
+
+msgid "Write your description here..."
+msgstr "在此填写描述……"
+
+msgid "e.g., Fix login page crash on empty password"
+msgstr "例如：修复空密码时登录页面崩溃"
+
+msgid "updated %{time} ago by"
+msgstr "%{time}前更新，更新者"
+
+msgid "%{path} on %{ref}"
+msgstr "%{ref} 上的 %{path}"
+
+msgid "Content preview"
+msgstr "内容预览"
+
+msgid "File not found"
+msgstr "未找到文件"
+
+msgid "Edit stage"
+msgstr "编辑阶段"
+
+msgid "No issues"
+msgstr "暂无议题"
+
+msgid "Move issues across stages as work progresses"
+msgstr "随着工作推进在各阶段之间移动议题"
+
+msgid "Add stage"
+msgstr "添加阶段"
+
+msgid "Lines of development in this repository"
+msgstr "此仓库中的开发分支"
+
+msgid "Validate your CI/CD configuration"
+msgstr "校验你的 CI/CD 配置"
+
+msgid "Copy commit SHA"
+msgstr "复制提交 SHA"
+
+msgid "History of %{ref}"
+msgstr "%{ref} 的历史"
+
+msgid "You can get started by cloning the repository or start adding files to your project."
+msgstr "你可以克隆仓库，或开始向项目添加文件。"
+
+msgid "A clear title and description help others understand the epic."
+msgstr "清晰的标题和描述有助于他人理解此史诗。"
+
+msgid "e.g., Redesign the onboarding flow"
+msgstr "例如：重新设计新用户引导流程"
+
+msgid "Who can see this epic."
+msgstr "谁可以看到此史诗。"
+
+msgid "Update Epic"
+msgstr "更新史诗"
+
+msgid "Create Epic"
+msgstr "创建史诗"
+
+msgid "Edit Epic %{reference}"
+msgstr "编辑史诗 %{reference}"
+
+msgid "Update the epic details"
+msgstr "更新史诗详情"
+
+msgid "Group related issues into larger features and initiatives"
+msgstr "将相关议题归入更大的功能和计划"
+
+msgid "New epic"
+msgstr "新建史诗"
+
+msgid "Search or filter epics..."
+msgstr "搜索或筛选史诗..."
+
+msgid "Search or filter epics"
+msgstr "搜索或筛选史诗"
+
+msgid "No matching epics."
+msgstr "没有匹配的史诗。"
+
+msgid "Organize large features and initiatives"
+msgstr "组织大型功能和计划"
+
+msgid "Track high-level work that spans multiple issues and teams."
+msgstr "跟踪跨越多个议题和团队的高层级工作。"
+
+msgid "CI/CD jobs for %{project}"
+msgstr "%{project} 的 CI/CD 作业"
+
+msgid "Pipeline #%{id}"
+msgstr "流水线 #%{id}"
+
+msgid "Merge the changes from the source branch into the target branch."
+msgstr "将源分支的变更合并到目标分支。"
+
+msgid "Explain what changes and why, so reviewers have the context they need."
+msgstr "说明改了什么以及原因，让评审者了解所需的背景。"
+
+msgid "Update the merge request details"
+msgstr "更新合并请求详情"
+
+msgid "Propose, review and merge code changes"
+msgstr "提出、评审并合并代码变更"
+
+msgid "Search or filter merge requests..."
+msgstr "搜索或筛选合并请求..."
+
+msgid "Search or filter merge requests"
+msgstr "搜索或筛选合并请求"
+
+msgid "No matching merge requests."
+msgstr "没有匹配的合并请求。"
+
+msgid "Create your first merge request to start collaborating and reviewing code changes."
+msgstr "创建你的第一个合并请求，开始协作并评审代码变更。"
+
+msgid "Propose changes from one branch to another"
+msgstr "提出从一个分支到另一个分支的变更"
+
+msgid "No jobs yet"
+msgstr "暂无作业"
+
+msgid "Jobs will appear here once the pipeline starts running."
+msgstr "流水线开始运行后，作业将显示在这里。"
+
+msgid "Merge Request"
+msgstr "合并请求"
+
+msgid "No pipelines yet"
+msgstr "暂无流水线"
+
+msgid "Pipelines will appear here once you start running CI/CD workflows for this project."
+msgstr "为此项目运行 CI/CD 工作流后，流水线将显示在这里。"
+
+msgid "CI/CD pipelines for %{project}"
+msgstr "%{project} 的 CI/CD 流水线"
+
+msgid "Start a new pipeline for a branch or tag"
+msgstr "为分支或标签启动新的流水线"
+
+msgid "Ref"
+msgstr "引用"
+
+msgid "The branch or tag to run the pipeline on."
+msgstr "运行流水线的分支或标签。"
+
+msgid "Project labels"
+msgstr "项目标签"
+
+msgid "Create a new project label"
+msgstr "创建新的项目标签"
+
+msgid "Choose who joins the project, their role, and when access ends."
+msgstr "选择加入项目的成员、其角色以及访问的截止时间。"
+
+msgid "When enabled, all commits from a merge request will be squashed into a single commit on merge."
+msgstr "启用后，合并时会将合并请求的所有提交压缩为一个提交。"
+
+msgid "When enabled, the source branch will be automatically deleted after a merge request is merged."
+msgstr "启用后，合并请求合并后将自动删除源分支。"
+
+msgid "When a new pipeline is created on a branch, older pipelines on the same branch will be cancelled."
+msgstr "在分支上创建新流水线时，将取消同一分支上较早的流水线。"
+
+msgid "Path to the CI/CD configuration file. Leave empty to use the default '.gitlab-ci.yml'."
+msgstr "CI/CD 配置文件的路径。留空则使用默认的 '.gitlab-ci.yml'。"
+
+msgid "Select the default branch from existing branches or leave empty for instance default."
+msgstr "从现有分支中选择默认分支，或留空以使用实例默认值。"
+
+msgid "Repository has no branches yet. Enter a branch name or leave empty for instance default."
+msgstr "仓库还没有分支。请输入分支名称，或留空以使用实例默认值。"
+
+msgid "Create a runner dedicated to this project. It only picks up jobs from this project."
+msgstr "创建此项目专用的 Runner，它只会领取此项目的作业。"
+
+msgid "Connect a runner to Gisia and start executing CI/CD pipelines. Complete the setup by following these simple steps."
+msgstr "将 Runner 连接到 Gisia 并开始执行 CI/CD 流水线。按照以下简单步骤完成设置。"
+
+msgid "Execute the registration command inside the container to link it to your Gisia instance."
+msgstr "在容器内执行注册命令，将其关联到你的 Gisia 实例。"
+
+msgid "secure. This token will only be displayed once. Once the runner is registered, it cannot be retrieved again from the UI."
+msgstr "。此令牌只会显示一次，Runner 注册后将无法再从界面中获取。"
+
+msgid "When masked, value must be at least 8 characters and only contain letters, digits, and @:._+=/-~"
+msgstr "启用遮盖时，值至少需要 8 个字符，且只能包含字母、数字和 @:._+=/-~"
+
+msgid "Edit webhook"
+msgstr "编辑 Webhook"
+
+msgid "New webhook"
+msgstr "新建 Webhook"
+
+msgid "The URL that receives a POST request when the selected events happen."
+msgstr "当所选事件发生时接收 POST 请求的 URL。"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Name (optional)"
+msgstr "名称（可选）"
+
+msgid "Webhook name"
+msgstr "Webhook 名称"
+
+msgid "Webhook description"
+msgstr "Webhook 描述"
+
+msgid "Trigger"
+msgstr "触发"
+
+msgid "Events that send a request to this webhook."
+msgstr "会向此 Webhook 发送请求的事件。"
+
+msgid "Branch Push events"
+msgstr "分支推送事件"
+
+msgid "Tag push events"
+msgstr "标签推送事件"
+
+msgid "No webhooks yet"
+msgstr "暂无 Webhook"
+
+msgid "Create your first webhook to get started."
+msgstr "创建你的第一个 Webhook 以开始使用。"
+
+msgid "Webhooks Settings"
+msgstr "Webhook 设置"
+
+msgid "Project webhooks"
+msgstr "项目 Webhook"
+
+msgid "Named points in the repository history"
+msgstr "仓库历史中的命名节点"
+
+msgid "Search branches..."
+msgstr "搜索分支..."
+
+msgid "Child items"
+msgstr "子项"
+
+msgid "All Statuses"
+msgstr "所有状态"
+
+msgid "Branch/Tag"
+msgstr "分支/标签"
+
+msgid "All Refs"
+msgstr "所有引用"
+
+msgid "Project members"
+msgstr "项目成员"
+
+msgid "%{count} error prohibited this epic from being saved:"
+msgid_plural "%{count} errors prohibited this epic from being saved:"
+msgstr[0] "有 %{count} 个错误导致史诗无法保存："
+
+msgid "%{count} error prohibited this webhook from being saved:"
+msgid_plural "%{count} errors prohibited this webhook from being saved:"
+msgstr[0] "有 %{count} 个错误导致 Webhook 无法保存："
+
+msgid "Order"
+msgstr "排序"
