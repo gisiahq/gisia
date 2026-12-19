@@ -6,6 +6,24 @@
 @source not "../../../log";
 @source not "../../../tmp";
 
+/* Inter (SIL Open Font License 1.1, see app/assets/fonts/inter/LICENSE.txt).
+   Self-hosted variable font so every weight (100–900) renders as designed. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/inter/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/inter/InterVariable-Italic.woff2") format("woff2");
+}
+
 @theme {
   --font-inter: "Inter", sans-serif, "Apple Color Emoji";
   --color-mint-500: oklch(0.72 0.11 178);

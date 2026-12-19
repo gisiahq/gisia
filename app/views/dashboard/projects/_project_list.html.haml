@@ -1,5 +1,6 @@
 - pinnable = local_assigns[:pinnable]
 - filters = local_assigns[:filters] || {}
+- tile_colors = ['bg-blue-50 text-blue-600 ring-blue-200', 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'bg-amber-50 text-amber-600 ring-amber-200', 'bg-rose-50 text-rose-600 ring-rose-200', 'bg-violet-50 text-violet-600 ring-violet-200', 'bg-cyan-50 text-cyan-600 ring-cyan-200', 'bg-slate-100 text-slate-600 ring-slate-300']
 - if projects.any?
   - groups_by_namespace = Group.where(namespace_id: projects.map { |p| p.namespace.parent_id }).index_by(&:namespace_id)
   %div{class: '@container space-y-0 bg-white'}
@@ -9,21 +10,21 @@
       - updated_text = _('Updated %{time} ago') % { time: time_ago_in_words(project.updated_at) }
       - updated_title = format_datetime(project.updated_at, current_user)
       %div{id: "project-#{project.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
-        = icon 'folder', class: 'w-4 h-4 text-blue-500 flex-shrink-0'
+        %span{class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset text-sm font-semibold #{tile_colors[project.id % tile_colors.size]}", 'aria-hidden': true}= project.name[0].upcase
 
         %div{class: 'flex-1 min-w-0'}
           %div{class: 'flex items-center gap-2 min-w-0'}
-            = link_to project.name, project.web_url, target: '_blank', title: project.name, class: 'font-medium text-gray-900 hover:text-blue-600 transition-colors truncate'
+            = link_to project.name, project.web_url, target: '_blank', title: project.name, class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate'
             - if pinnable
               = render 'dashboard/pins/button', namespace_id: project.namespace_id, pinned: project.pin_id.present?, page: projects.current_page, filters: filters
           - if project.description.present?
-            %p{class: 'hidden @4xl:block text-gray-500 text-xs truncate mt-0.5'}= project.description
+            %p{class: 'hidden @4xl:block text-gray-500 text-xs truncate mt-0.5', title: project.description}= project.description
           %p{class: '@4xl:hidden text-gray-500 text-xs truncate mt-0.5'}
             = parent_name
             ·
             %time{datetime: project.updated_at.iso8601, title: updated_title}= updated_text
 
-        %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-sm text-gray-500 truncate', title: parent_title}= parent_name
+        %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 truncate', title: parent_title}= parent_name
 
         %div{class: 'flex-shrink-0 @4xl:w-24'}
           - if project.private?

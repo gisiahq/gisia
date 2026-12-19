@@ -8,18 +8,18 @@
   %div{class: 'w-full max-w-6xl mx-auto'}
 
     %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-6'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-sm'}
-          = icon 'briefcase', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}= _('Projects')
-          %p{class: 'text-gray-600'}= _('Manage and collaborate on your projects')
+      %div{class: 'flex items-center gap-3'}
+        %div{class: 'w-10 h-10 flex-shrink-0 rounded-lg ring-1 ring-inset ring-blue-200 bg-blue-50 text-blue-600 flex items-center justify-center'}
+          = icon 'briefcase', class: 'w-5 h-5'
+        %div{class: 'min-w-0'}
+          %h1{class: 'text-xl font-semibold text-gray-900'}= _('Projects')
+          %p{class: 'text-sm text-gray-500'}= _('Manage and collaborate on your projects')
 
     = turbo_frame_tag "show_project" do
-      %div{class: 'flex items-center justify-between mb-6'}
-        %h2{class: 'text-lg font-semibold text-gray-900'}= _('Your Projects')
-        = link_to new_dashboard_project_path, class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200', data: { turbo_frame: "project_form", turbo_action: "advance" } do
-          = icon 'plus', class: 'w-4 h-4'
+      %div{class: 'flex items-center justify-between pb-3 mb-4 border-b border-gray-100'}
+        %h2{class: 'text-sm font-semibold text-gray-900'}= _('Your Projects')
+        = link_to new_dashboard_project_path, class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-blue-50 text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-100 hover:text-blue-700 active:bg-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150', data: { turbo_frame: "project_form", turbo_action: "advance" } do
+          = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
           = _('New Project')
 
       = form_with url: dashboard_projects_path, scope: :q, method: :get, class: 'flex flex-wrap md:flex-nowrap items-center gap-3 mb-4', data: { controller: 'search project-filters', 'search-delay-value': 500, turbo_frame: '_top', turbo_stream: true } do |form|
