@@ -24,7 +24,7 @@
             = hidden_field_tag 'shared_runners_enabled', '0'
             = check_box_tag 'shared_runners_enabled', '1', @namespace_settings.nil? || @namespace_settings.shared_runners_enabled, class: checkbox
           %div
-            = label_tag 'shared_runners_enabled', _('Enable instance runners for this project'), class: 'block text-sm text-gray-900'
+            = label_tag 'shared_runners_enabled', _('Enable instance runners for this project'), class: 'block text-sm font-[450] text-gray-900'
             - if ancestor_disabled
               %p{ class: 'text-xs text-gray-500 mt-0.5' }= _('Instance runners are disabled by a parent group and cannot be enabled here.')
             - else
@@ -33,7 +33,7 @@
           = hidden_field_tag 'group_runners_enabled', '0'
           = check_box_tag 'group_runners_enabled', '1', @ci_cd_settings.group_runners_enabled, class: checkbox
           %div
-            = label_tag 'group_runners_enabled', _('Enable group runners for this project'), class: 'block text-sm text-gray-900'
+            = label_tag 'group_runners_enabled', _('Enable group runners for this project'), class: 'block text-sm font-[450] text-gray-900'
             %p{ class: 'text-xs text-gray-500 mt-0.5' }= _('Use runners provided by an ancestor group to run jobs.')
         = f.submit _('Save changes'), class: "#{primary_button} px-2.5 mt-3 ml-6"
 

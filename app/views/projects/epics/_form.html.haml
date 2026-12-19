@@ -12,13 +12,13 @@
 
   = render layout: 'shared/forms/section', locals: { title: _('Details'), description: _('A clear title and description help others understand the epic.') } do
     %div
-      = f.label :title, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = f.label :title, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'text-t', class: 'w-4 h-4 text-blue-500'
         = _('Title')
       = f.text_field :title, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., Redesign the onboarding flow'), required: true
 
     %div
-      = f.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5', for: 'epic-description-editor' do
+      = f.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5', for: 'epic-description-editor' do
         = icon 'note', class: 'w-4 h-4 text-purple-500'
         = _('Description')
       = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Write your description here...'), min_height: 'min-h-64', initial_content: @epic.description || '', textarea_id: 'epic-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}"
@@ -27,7 +27,7 @@
     %div{ class: 'flex items-start gap-2' }
       = f.check_box :confidential, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
       %div
-        = f.label :confidential, class: 'flex items-center gap-1.5 text-sm text-gray-900 cursor-pointer' do
+        = f.label :confidential, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 cursor-pointer' do
           = icon 'eye-slash', class: 'w-4 h-4 text-amber-500'
           = _('Confidential')
         %p{ class: 'text-xs text-gray-500 mt-0.5' }= _('Limit visibility to project members with at least the Reporter role.')

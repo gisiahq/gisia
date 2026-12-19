@@ -56,6 +56,14 @@
 }
 
 @layer components {
+  /* Collapsible cards: open state is styled from CSS, the controller only toggles .hidden on the content. */
+  [data-controller~="collapsible"]:has([data-collapsible-target="content"]:not(.hidden)) [data-collapsible-target="header"] {
+    @apply border-b border-gray-100;
+  }
+  [data-controller~="collapsible"]:has([data-collapsible-target="content"]:not(.hidden)) [data-collapsible-target="icon"] {
+    @apply rotate-90;
+  }
+
   .btn{
      @apply inline-block bg-emerald-600 text-white py-2 px-4 rounded-md hover:bg-emerald-700;
      @apply no-underline;

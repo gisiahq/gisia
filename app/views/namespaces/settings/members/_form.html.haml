@@ -7,7 +7,7 @@
 = form_with(model: member, url: url, method: method, local: false, scope: :member, class: 'pt-2') do |form|
   = render layout: 'shared/forms/section', locals: { title: editing ? _('Edit member') : _('New member'), description: _('Choose who joins the group, their role, and when access ends.') } do
     %div
-      = form.label :user_id, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :user_id, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'user', class: 'w-4 h-4 text-blue-500'
         = _('User')
       - if editing
@@ -19,16 +19,16 @@
         = form.select :user_id, @users.map { |u| ["#{u.name} (@#{u.username})", u.id] }, { prompt: _('Select a user') }, class: "#{field} pr-8 cursor-pointer"
 
     %div
-      = form.label :access_level, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :access_level, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'shield-check', class: 'w-4 h-4 text-indigo-500'
         = _('Role')
       = form.select :access_level, assignable_access_levels.map { |k, _| [Gitlab::Access.human_access(_), k] }, {}, class: "#{field} pr-8 cursor-pointer"
 
     %div
-      = form.label :expires_at, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :expires_at, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'calendar-blank', class: 'w-4 h-4 text-orange-500'
         = _('Expiration date')
-        %span{class: 'text-gray-400'}= _('(optional)')
+        %span{class: 'font-normal text-gray-400'}= _('(optional)')
       = form.date_field :expires_at, class: field
 
   = render layout: 'shared/forms/actions' do

@@ -9,25 +9,25 @@
 
     %div{class: 'space-y-4'}
       %div
-        = form.label :key, class: 'block text-sm text-gray-900 mb-1.5' do
+        = form.label :key, class: 'block text-sm font-[450] text-gray-900 mb-1.5' do
           = icon 'key', class: 'inline w-4 h-4 mr-1'
           Key
         = form.text_field :key, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: 'VARIABLE_NAME'
 
       %div
-        = form.label :value, class: 'block text-sm text-gray-900 mb-1.5' do
+        = form.label :value, class: 'block text-sm font-[450] text-gray-900 mb-1.5' do
           = icon 'code', class: 'inline w-4 h-4 mr-1'
           Value
         = form.text_area :value, rows: 3, class: 'block w-full min-h-20 px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: 'Variable value'
 
       %div
-        = form.label :environment_scope, class: 'block text-sm text-gray-900 mb-1.5' do
+        = form.label :environment_scope, class: 'block text-sm font-[450] text-gray-900 mb-1.5' do
           = icon 'globe', class: 'inline w-4 h-4 mr-1'
           Environment scope
         = form.text_field :environment_scope, value: '*', class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: '*'
 
       %div
-        = form.label :description, class: 'block text-sm text-gray-900 mb-1.5' do
+        = form.label :description, class: 'block text-sm font-[450] text-gray-900 mb-1.5' do
           = icon 'file-text', class: 'inline w-4 h-4 mr-1'
           Description
         = form.text_field :description, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: 'Optional description'
@@ -35,7 +35,7 @@
       %div{class: 'space-y-3'}
         %div{class: 'flex items-center'}
           = form.check_box :protected, class: 'rounded border-gray-300 text-blue-600 focus:ring-blue-500'
-          = form.label :protected, class: 'ml-2 text-sm text-gray-700' do
+          = form.label :protected, class: 'ml-2 text-sm font-[450] text-gray-700' do
             = icon 'shield', class: 'inline w-4 h-4 mr-1'
             Protected
             %span{class: 'text-xs text-gray-500'}
@@ -43,7 +43,7 @@
 
         %div{class: 'flex items-center'}
           = form.check_box :masked, class: 'rounded border-gray-300 text-blue-600 focus:ring-blue-500'
-          = form.label :masked, class: 'ml-2 text-sm text-gray-700' do
+          = form.label :masked, class: 'ml-2 text-sm font-[450] text-gray-700' do
             = icon 'eye-slash', class: 'inline w-4 h-4 mr-1'
             Masked
             %span{class: 'text-xs text-gray-500'}

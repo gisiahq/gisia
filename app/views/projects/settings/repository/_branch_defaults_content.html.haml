@@ -1,7 +1,7 @@
-%div{class: 'px-4 pb-4 pt-3 border-t border-gray-100 hidden', 'data-collapsible-target': 'content'}
+%div{class: 'px-4 pb-4 pt-3 hidden', 'data-collapsible-target': 'content'}
   = form_with model: @namespace_settings, url: namespace_project_settings_repository_path(@project.namespace.parent.full_path, @project.namespace.path), method: :patch, html: { class: 'space-y-4' } do |f|
     %div{class: 'space-y-2'}
-      = f.label :default_branch_name, _('Default branch name'), class: 'block text-sm text-gray-900'
+      = f.label :default_branch_name, _('Default branch name'), class: 'block text-sm font-[450] text-gray-900'
       %p{class: 'text-xs text-gray-500 mb-2'}
         = _('Select the default branch from existing branches or leave empty for instance default.')
 

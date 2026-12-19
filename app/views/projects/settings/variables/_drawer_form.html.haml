@@ -9,19 +9,19 @@
     %div{class: 'flex-1 overflow-y-auto px-6 py-4 space-y-6 sidebar-scroll'}
       %div{class: 'space-y-4'}
         %div
-          = form.label :key, _('Key'), class: 'block text-sm text-gray-900 mb-1.5'
+          = form.label :key, _('Key'), class: 'block text-sm font-[450] text-gray-900 mb-1.5'
           = form.text_field :key, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: 'VARIABLE_NAME'
 
         %div
-          = form.label :value, _('Value'), class: 'block text-sm text-gray-900 mb-1.5'
+          = form.label :value, _('Value'), class: 'block text-sm font-[450] text-gray-900 mb-1.5'
           = form.text_area :value, rows: 4, class: 'block w-full min-h-20 px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('Variable value')
           %p{class: 'text-xs text-gray-500 mt-1'}
             = _('When masked, value must be at least 8 characters and only contain letters, digits, and @:._+=/-~')
 
         %div
-          = form.label :description, class: 'block text-sm text-gray-900 mb-1.5' do
+          = form.label :description, class: 'block text-sm font-[450] text-gray-900 mb-1.5' do
             = _('Description')
-            %span{class: 'text-gray-400'}= _('(optional)')
+            %span{class: 'font-normal text-gray-400'}= _('(optional)')
           = form.text_field :description, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _("The description of the variable's value or usage")
 
       %div{class: 'border-t border-gray-100 pt-4'}
@@ -32,14 +32,14 @@
           %div{class: 'flex items-start gap-3'}
             = form.check_box :protected, class: 'mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
             %div
-              = form.label :protected, _('Protect variable'), class: 'text-sm text-gray-700'
+              = form.label :protected, _('Protect variable'), class: 'text-sm font-[450] text-gray-700'
               %p{class: 'text-xs text-gray-500'}
                 = _('Export variable to pipelines running on protected branches and tags only')
 
           %div{class: 'flex items-start gap-3'}
             = form.check_box :masked, class: 'mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
             %div
-              = form.label :masked, _('Masked'), class: 'text-sm text-gray-700'
+              = form.label :masked, _('Masked'), class: 'text-sm font-[450] text-gray-700'
               %p{class: 'text-xs text-gray-500'}
                 = _('Variable will be masked in job logs')
 

@@ -21,7 +21,7 @@
       = render layout: 'shared/forms/section', locals: { title: _('Basic Configuration'), description: _('Which jobs the runner picks up and how it is described.') } do
 
         %div
-          = f.label :tags, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-0.5' do
+          = f.label :tags, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-0.5' do
             = icon 'tag', class: 'w-4 h-4 text-blue-500'
             = _('Tags')
           %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Add tags to specify jobs that the runner can run.')
@@ -33,11 +33,11 @@
         %div{class: 'flex items-start gap-2'}
           = f.check_box :run_untagged, class: checkbox
           %div
-            = f.label :run_untagged, _('Run untagged jobs'), class: 'block text-sm text-gray-900'
+            = f.label :run_untagged, _('Run untagged jobs'), class: 'block text-sm font-[450] text-gray-900'
             %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Use the runner for jobs without tags in addition to tagged jobs.')
 
         %div
-          = f.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+          = f.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
             = icon 'note', class: 'w-4 h-4 text-purple-500'
             = _('Runner description')
           = f.text_field :description, class: field
@@ -47,11 +47,11 @@
         %div{class: 'flex items-start gap-2'}
           = f.check_box :paused, class: checkbox
           %div
-            = f.label :paused, _('Paused'), class: 'block text-sm text-gray-900'
+            = f.label :paused, _('Paused'), class: 'block text-sm font-[450] text-gray-900'
             %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Stop the runner from accepting new jobs.')
 
         %div
-          = f.label :maximum_timeout, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-0.5' do
+          = f.label :maximum_timeout, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-0.5' do
             = icon 'timer', class: 'w-4 h-4 text-orange-500'
             = _('Maximum job timeout')
           %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Maximum amount of time the runner can run before it terminates.')

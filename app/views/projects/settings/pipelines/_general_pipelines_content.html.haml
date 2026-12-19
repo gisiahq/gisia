@@ -10,34 +10,34 @@
           %div{class: 'flex items-center space-x-3'}
             = ps.check_box :auto_cancel_pending_pipelines, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
             %div
-              = ps.label :auto_cancel_pending_pipelines, _('Auto-cancel pending pipelines'), class: 'text-sm text-gray-700'
+              = ps.label :auto_cancel_pending_pipelines, _('Auto-cancel pending pipelines'), class: 'text-sm font-[450] text-gray-700'
               %p{class: 'text-xs text-gray-500 mt-1'}
                 = _('When a new pipeline is created on a branch, older pipelines on the same branch will be cancelled.')
 
           %div{class: 'space-y-2'}
-            = ps.label :ci_config_path, _('CI/CD configuration file'), class: 'block text-sm text-gray-900'
+            = ps.label :ci_config_path, _('CI/CD configuration file'), class: 'block text-sm font-[450] text-gray-900'
             = ps.text_field :ci_config_path, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: '.gitlab-ci.yml'
             %p{class: 'text-xs text-gray-500 mt-1'}
               = _("Path to the CI/CD configuration file. Leave empty to use the default '.gitlab-ci.yml'.")
 
           %div{class: 'space-y-3'}
-            = ps.label :build_allow_git_fetch, _('Git strategy'), class: 'block text-sm text-gray-900'
+            = ps.label :build_allow_git_fetch, _('Git strategy'), class: 'block text-sm font-[450] text-gray-900'
             %div{class: 'space-y-2'}
               %div{class: 'flex items-center space-x-3'}
                 = ps.radio_button :build_allow_git_fetch, false, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500'
                 %div
-                  = ps.label :build_allow_git_fetch_false, _('Git clone'), class: 'text-sm text-gray-700'
+                  = ps.label :build_allow_git_fetch_false, _('Git clone'), class: 'text-sm font-[450] text-gray-700'
                   %p{class: 'text-xs text-gray-500 mt-1'}
                     = _('Clone the repository from scratch for every job.')
               %div{class: 'flex items-center space-x-3'}
                 = ps.radio_button :build_allow_git_fetch, true, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500'
                 %div
-                  = ps.label :build_allow_git_fetch_true, _('Git fetch'), class: 'text-sm text-gray-700'
+                  = ps.label :build_allow_git_fetch_true, _('Git fetch'), class: 'text-sm font-[450] text-gray-700'
                   %p{class: 'text-xs text-gray-500 mt-1'}
                     = _('Re-use the project workspace and fetch changes.')
 
           %div{class: 'space-y-2'}
-            = ps.label :build_timeout, _('Timeout'), class: 'block text-sm text-gray-900'
+            = ps.label :build_timeout, _('Timeout'), class: 'block text-sm font-[450] text-gray-900'
             %div{class: 'flex items-center space-x-2'}
               = ps.number_field :build_timeout, class: 'block w-32 h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', min: 60
               %span{class: 'text-sm text-gray-600'}= _('seconds')

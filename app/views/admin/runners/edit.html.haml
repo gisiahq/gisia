@@ -18,7 +18,7 @@
         %h3{class: 'text-lg font-semibold text-gray-900 mb-6'}= _('Basic Configuration')
 
         %div{class: 'mb-6'}
-          = f.label :tags, _('Tags'), class: 'block text-sm text-gray-700 mb-2'
+          = f.label :tags, _('Tags'), class: 'block text-sm font-[450] text-gray-700 mb-2'
           %p{class: 'text-sm text-gray-500 mb-2'}
             = _('Add tags to specify jobs that the runner can run.')
           = f.text_field :tags, value: @runner.tags.pluck(:name).join(", "), class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
@@ -28,34 +28,34 @@
 
         %div{class: 'flex items-center mb-4'}
           = f.check_box :run_untagged, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
-          = f.label :run_untagged, _('Run untagged jobs'), class: 'ml-2 block text-sm text-gray-900'
+          = f.label :run_untagged, _('Run untagged jobs'), class: 'ml-2 block text-sm font-[450] text-gray-900'
           %p{class: 'ml-6 text-xs text-gray-500'}= _('Use the runner for jobs without tags in addition to tagged jobs.')
 
         %div{class: 'mb-4'}
-          = f.label :description, _('Runner description'), class: 'block text-sm text-gray-700 mb-2'
+          = f.label :description, _('Runner description'), class: 'block text-sm font-[450] text-gray-700 mb-2'
           = f.text_field :description, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
 
       %div{class: 'bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6'}
         %h3{class: 'text-lg font-semibold text-gray-900 mb-6'}= _('Advanced Configuration')
 
         %div{class: 'mb-4'}
-          = f.label :maintenance_note, _('Maintenance note'), class: 'block text-sm text-gray-700 mb-2'
+          = f.label :maintenance_note, _('Maintenance note'), class: 'block text-sm font-[450] text-gray-700 mb-2'
           %p{class: 'text-sm text-gray-500 mb-2'}= _('Only administrators can view this.')
           = f.text_area :maintenance_note, rows: 4, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
           %p{class: 'text-xs text-gray-500 mt-1'}= _('Add notes such as the runner owner or what it should be used for.')
 
         %div{class: 'flex items-center mb-4'}
           = f.check_box :paused, checked: !@runner.active?, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
-          = f.label :paused, _('Paused'), class: 'ml-2 block text-sm text-gray-900'
+          = f.label :paused, _('Paused'), class: 'ml-2 block text-sm font-[450] text-gray-900'
           %p{class: 'ml-6 text-xs text-gray-500'}= _('Stop the runner from accepting new jobs.')
 
         %div{class: 'flex items-center mb-4'}
           = f.check_box :protected, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
-          = f.label :protected, _('Protected'), class: 'ml-2 block text-sm text-gray-900'
+          = f.label :protected, _('Protected'), class: 'ml-2 block text-sm font-[450] text-gray-900'
           %p{class: 'ml-6 text-xs text-gray-500'}= _('Use the runner on pipelines for protected branches only.')
 
         %div{class: 'mb-4'}
-          = f.label :maximum_timeout, _('Maximum job timeout'), class: 'block text-sm text-gray-700 mb-2'
+          = f.label :maximum_timeout, _('Maximum job timeout'), class: 'block text-sm font-[450] text-gray-700 mb-2'
           %p{class: 'text-sm text-gray-500 mb-2'}
             = _('Maximum amount of time the runner can run before it terminates.')
           = f.number_field :maximum_timeout, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'

@@ -25,7 +25,7 @@
           = hidden_field_tag 'namespace_setting[shared_runners_enabled]', '0'
           = check_box_tag 'namespace_setting[shared_runners_enabled]', '1', !ancestor_disabled && @namespace.namespace_settings&.shared_runners_enabled, disabled: ancestor_disabled, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:opacity-50'
           %div
-            = label_tag 'namespace_setting[shared_runners_enabled]', _('Enable instance runners for all projects in this group'), class: 'block text-sm text-gray-900'
+            = label_tag 'namespace_setting[shared_runners_enabled]', _('Enable instance runners for all projects in this group'), class: 'block text-sm font-[450] text-gray-900'
             - if ancestor_disabled
               %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Instance runners are disabled by a parent group and cannot be enabled here.')
             - else

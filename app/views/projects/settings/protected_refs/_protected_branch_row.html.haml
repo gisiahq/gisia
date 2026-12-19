@@ -3,8 +3,8 @@
     %div{class: 'flex items-center gap-3'}
       = icon 'git-branch', class: 'w-4 h-4 text-gray-500'
       %div
-        %div{class: 'font-medium text-gray-900'}= protected_ref.name
-        %div{class: 'text-sm text-gray-500'}
+        %div{class: 'text-sm font-[450] text-gray-900'}= protected_ref.name
+        %div{class: 'text-xs text-gray-500 mt-0.5'}
           = protected_ref.access_level.humanize
           - permissions = []
           - permissions << _('Push') if protected_ref.allow_push?

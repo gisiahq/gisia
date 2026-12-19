@@ -11,20 +11,20 @@
 
   %div{class: 'space-y-5 pb-6 border-b border-gray-100'}
     %div
-      = form.label :title, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :title, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'text-t', class: 'w-4 h-4 text-blue-500'
         = _('Title')
       = form.text_field :title, class: field, placeholder: _('Label title')
 
     %div
-      = form.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'note', class: 'w-4 h-4 text-purple-500'
         = _('Description')
-        %span{class: 'text-gray-400'}= _('(optional)')
+        %span{class: 'font-normal text-gray-400'}= _('(optional)')
       = form.text_area :description, rows: 3, class: 'block w-full px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('Label description')
 
     %div{'data-controller': 'color-picker'}
-      = form.label :color, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :color, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'palette', class: 'w-4 h-4 text-pink-500'
         = _('Color')
       %div{class: 'flex items-center gap-2'}
@@ -37,10 +37,10 @@
           %button{type: 'button', class: 'w-5 h-5 rounded-full ring-1 ring-inset ring-black/10 hover:ring-2 hover:ring-black/30 transition-all cursor-pointer', style: "background-color: #{color};", title: color, data: { action: 'click->color-picker#selectColor', color_value: color }}
 
     %div
-      = form.label :rank, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = form.label :rank, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'sort-ascending', class: 'w-4 h-4 text-orange-500'
         = _('Order')
-        %span{class: 'text-gray-400'}= _('(optional)')
+        %span{class: 'font-normal text-gray-400'}= _('(optional)')
       = form.number_field :rank, class: field, placeholder: '0'
       %p{class: 'text-xs text-gray-500 mt-1'}
         = _('Lower values appear first in label lists')

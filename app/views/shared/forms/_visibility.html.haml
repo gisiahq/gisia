@@ -2,7 +2,7 @@
 - descriptions = local_assigns[:subject] == 'group' ? { Gitlab::VisibilityLevel::PRIVATE => _('Only members of this group can see it.'), Gitlab::VisibilityLevel::INTERNAL => _('Any signed-in user can see it.'), Gitlab::VisibilityLevel::PUBLIC => _('Anyone can see it without signing in.') } : { Gitlab::VisibilityLevel::PRIVATE => _('Only members of this project can see it.'), Gitlab::VisibilityLevel::INTERNAL => _('Any signed-in user can see it.'), Gitlab::VisibilityLevel::PUBLIC => _('Anyone can see it without signing in.') }
 - options = [[Gitlab::VisibilityLevel::PRIVATE, 'lock', _('Private')], [Gitlab::VisibilityLevel::INTERNAL, 'users', _('Internal')], [Gitlab::VisibilityLevel::PUBLIC, 'globe', _('Public')]]
 %fieldset
-  %legend{class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5'}
+  %legend{class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5'}
     = icon 'eye', class: 'w-4 h-4 text-indigo-500'
     = _('Visibility Level')
   %div{class: 'grid grid-cols-1 md:grid-cols-3 gap-2'}
@@ -11,5 +11,5 @@
         = nf.radio_button :visibility_level, level, checked: selected == level, class: 'sr-only'
         = icon icon_name, class: 'w-4 h-4 mt-0.5 flex-shrink-0 text-gray-400 group-has-[:checked]:text-blue-600'
         %span{class: 'min-w-0'}
-          %span{class: 'block text-sm font-medium text-gray-900'}= name
+          %span{class: 'block text-sm text-gray-900'}= name
           %span{class: 'block text-xs text-gray-500 mt-0.5'}= descriptions[level]

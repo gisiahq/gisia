@@ -1,5 +1,5 @@
-%div{class: 'bg-white border border-gray-200 rounded-lg', 'data-controller': 'collapsible'}
-  %div{class: 'px-4 py-3 cursor-pointer rounded-lg hover:bg-gray-50/60 transition-colors', 'data-action': 'click->collapsible#toggle', 'data-collapsible-target': 'header'}
+%div{class: 'bg-white border border-gray-200 rounded-lg overflow-hidden', 'data-controller': 'collapsible'}
+  %div{class: 'px-4 py-3 cursor-pointer hover:bg-gray-50/60 transition-[background-color]', 'data-action': 'click->collapsible#toggle', 'data-collapsible-target': 'header'}
     %div{class: 'flex items-center justify-between'}
       %div
         %h2{class: 'text-sm font-semibold text-gray-900'}
@@ -9,6 +9,6 @@
       %div{class: 'ml-4'}
         = icon 'caret-right', class: 'w-4 h-4 text-gray-400 transition-transform duration-200', 'data-collapsible-target': 'icon'
 
-  %div{class: 'px-4 pb-4 pt-3 border-t border-gray-100 hidden', 'data-collapsible-target': 'content'}
+  %div{class: 'px-4 pb-4 pt-3 hidden', 'data-collapsible-target': 'content'}
     = turbo_frame_tag 'protected_tags_frame' do
       = render 'projects/settings/protected_refs/protected_tags_content'

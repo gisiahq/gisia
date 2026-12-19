@@ -1,6 +1,6 @@
 - url = webhook.new_record? ? webhooks_path(project) : namespace_project_settings_webhook_path(project.namespace.parent.full_path, project.namespace.path, webhook)
 - field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
-- label_class = 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5'
+- label_class = 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5'
 
 = form_with(model: webhook, url: url, local: false, class: 'pt-2') do |form|
   - if webhook.errors.any?
@@ -22,14 +22,14 @@
       = form.label :name, class: label_class do
         = icon 'text-t', class: 'w-4 h-4 text-indigo-500'
         = _('Name')
-        %span{class: 'text-gray-400'}= _('(optional)')
+        %span{class: 'font-normal text-gray-400'}= _('(optional)')
       = form.text_field :name, class: field, placeholder: _('Webhook name')
 
     %div
       = form.label :description, class: label_class do
         = icon 'note', class: 'w-4 h-4 text-purple-500'
         = _('Description')
-        %span{class: 'text-gray-400'}= _('(optional)')
+        %span{class: 'font-normal text-gray-400'}= _('(optional)')
       = form.text_area :description, rows: 3, class: 'block w-full px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('Webhook description')
 
   = render layout: 'shared/forms/section', locals: { title: _('Trigger'), description: _('Events that send a request to this webhook.') } do

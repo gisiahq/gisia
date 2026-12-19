@@ -1,5 +1,4 @@
 - url = namespace_project_path(@project.namespace.parent.full_path, @project.path)
-- path_prefix = "#{root_url.sub(%r{\Ahttps?://}, '')}#{@project.namespace.parent.full_path}/"
 
 = form_with model: @project, url: url, data: {turbo: false} do |f|
 
@@ -13,28 +12,26 @@
 
   = render layout: 'shared/forms/section', locals: { title: _('General'), description: _('The name, URL path and description of the project.') } do
     %div
-      = f.label :name, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = f.label :name, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'folder', class: 'w-4 h-4 text-blue-500'
         = _('Project Name')
       = f.text_field :name, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., My Awesome Project')
 
     %div
-      = f.label :path, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = f.label :path, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'link', class: 'w-4 h-4 text-green-500'
         = _('Project Path')
-      %div{class: 'flex items-center h-9 rounded-md bg-white ring-1 ring-inset ring-gray-200 hover:ring-gray-300 focus-within:ring-2 focus-within:ring-blue-500 transition-colors duration-150 overflow-hidden'}
-        %span{class: 'pl-3 text-sm text-gray-400 whitespace-nowrap select-none truncate max-w-[50%]', title: path_prefix}= path_prefix
-        = f.text_field :path, class: 'flex-1 min-w-0 h-full py-0 pl-0.5 pr-3 border-0 bg-transparent text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0', placeholder: _('e.g., my-awesome-project')
+      = f.text_field :path, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., my-awesome-project')
 
     %div
-      = f.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = f.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'note', class: 'w-4 h-4 text-purple-500'
         = _('Description')
       = f.text_area :description, class: 'block w-full px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', rows: 3, placeholder: _('Brief description of your project')
 
   = render layout: 'shared/forms/section', locals: { title: _('Issues'), description: _('How labels behave on issues.') } do
     %div
-      = f.label :workflows, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = f.label :workflows, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'flow-arrow', class: 'w-4 h-4 text-teal-500'
         = _('Workflow Labels')
       = f.text_field :workflows, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., development, staging')
@@ -42,7 +39,7 @@
 
   = render layout: 'shared/forms/section', locals: { title: _('Access'), description: _('Where the project lives and who can see it.') } do
     %div
-      = f.label :namespace_parent_id, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+      = f.label :namespace_parent_id, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' do
         = icon 'users', class: 'w-4 h-4 text-orange-500'
         = _('Namespace')
       = f.collection_select :namespace_parent_id, @available_namespaces, :id, :name_with_type, { prompt: _('Select a Namespace'), selected: @project.namespace&.parent_id }, { class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150 pr-8 cursor-pointer' }

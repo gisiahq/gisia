@@ -66,6 +66,7 @@ module ApplicationHelper
   def sidebar_item_active?(section, item)
     item_config = sidebar_item_config["#{section}_#{item}".to_sym]
     return false unless item_config
+    return false if Array(item_config.dig(:except, controller_path)).include?(action_name)
 
     controller_matches?(item_config[:controller]) ||
       (item_config[:route_check] && current_page?(send(item_config[:route_check])))
@@ -97,6 +98,7 @@ module ApplicationHelper
       },
       repository_repository: {
         controller: ['projects', 'projects/tree', 'projects/blob'],
+        except: { 'projects' => %w[edit update] },
         route_check: :namespace_project_path_check
       },
       repository_merge_requests: {
