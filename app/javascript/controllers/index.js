@@ -3,6 +3,7 @@ import { application } from "./application"
 import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
 import SearchController from "./search_controller"
 import SearchableSelectController from "./searchable_select_controller"
+import ProjectFiltersController from "./project_filters_controller"
 import CollapsibleController from "./collapsible_controller"
 import VariableDrawerController from "./variable_drawer_controller"
 import BranchSelectController from "./projects/settings/branch_select_controller"
@@ -38,6 +39,7 @@ import SearchTokenController from "./search_token_controller"
 // Register controllers manually to ensure they're loaded
 application.register("search", SearchController)
 application.register("searchable-select", SearchableSelectController)
+application.register("project-filters", ProjectFiltersController)
 application.register("collapsible", CollapsibleController)
 application.register("variable-drawer", VariableDrawerController)
 application.register("branch-select", BranchSelectController)

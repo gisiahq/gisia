@@ -38,10 +38,10 @@ class Dashboard::PinsController < Dashboard::ApplicationController
   def render_list
     case @namespace
     when Namespaces::ProjectNamespace
-      @collection = order_pinned_first(current_user.projects).page(pin_params[:page]).per(20)
+      @collection = filtered_projects(current_user.authorized_projects).page(pin_params[:page]).per(20)
       @stream_target = 'project_list'
       @stream_partial = 'dashboard/projects/project_list'
-      @stream_locals = { projects: @collection, pinnable: true }
+      @stream_locals = { projects: @collection, pinnable: true, filters: project_filter_params }
     when Namespaces::GroupNamespace
       @collection = order_pinned_first(current_user.authorized_groups).page(pin_params[:page]).per(20)
       @stream_target = 'group_list'

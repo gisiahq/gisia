@@ -26,6 +26,10 @@ class Namespace < ApplicationRecord
   URL_MAX_LENGTH = 255
   NUMBER_OF_ANCESTORS_ALLOWED = 20
 
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[visibility_level]
+  end
+
   belongs_to :parent, class_name: 'Namespace', optional: true
   has_many :children, class_name: 'Namespaces::GroupNamespace', foreign_key: :parent_id
   has_many :all_children, class_name: 'Namespace', foreign_key: :parent_id

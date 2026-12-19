@@ -1,0 +1,3 @@
+%div{id: 'project_list'}
+  = render 'dashboard/projects/project_list', projects: projects, pinnable: true, filters: filters
+= render 'shared/pagination', collection: projects, url_params: { q: filters.presence }.compact, turbo_frame: '_top'

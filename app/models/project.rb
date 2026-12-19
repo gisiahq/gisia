@@ -124,8 +124,20 @@ class Project < ApplicationRecord
     format_with_prefix: :runners_token_prefix,
     require_prefix_for_validation: true
 
+  ransacker :lower_name do
+    Arel::Nodes::NamedFunction.new('LOWER', [arel_table[:name]])
+  end
+
   def self.ransackable_attributes(_auth_object = nil)
-    %w[name]
+    %w[name description]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[namespace]
+  end
+
+  def self.ransortable_attributes(_auth_object = nil)
+    %w[lower_name updated_at]
   end
 
   scope :search, ->(query) { where("projects.name ILIKE ?", "%#{query}%") }

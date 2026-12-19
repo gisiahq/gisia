@@ -17,4 +17,20 @@ class Dashboard::ApplicationController < ApplicationController
       )
       .order(Arel.sql("pin_id ASC NULLS LAST, #{table}.namespace_id DESC"))
   end
+
+  def project_filter_params
+    @project_filter_params ||= params
+      .permit(q: %i[name_or_description_i_cont namespace_visibility_level_eq s])
+      .fetch(:q, nil).to_h.compact_blank
+  end
+
+  def filtered_projects(relation)
+    search = relation.ransack(project_filter_params)
+    search.sorts = 'updated_at desc' if search.sorts.empty?
+
+    projects = search.result.preload(namespace: { parent: :route })
+
+    # Ransack's sort is already on the relation; keep pinned projects ahead of it.
+    order_pinned_first(projects).reorder(Arel.sql('pin_id ASC NULLS LAST'), *projects.order_values)
+  end
 end

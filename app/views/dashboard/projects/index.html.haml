@@ -1,4 +1,5 @@
 - content_for :title, _('Projects')
+- turbo_exempts_page_from_cache
 - content_for :breadcrumb do
   - nodes = [{ label: _('Your work'), path: '/' }, { label: _('Projects'), path: dashboard_projects_path }]
   = render 'shared/breadcrumb', nodes: nodes
@@ -21,7 +22,12 @@
           = icon 'plus', class: 'w-4 h-4'
           = _('New Project')
 
-      %div{id: 'project_list'}
-        = render 'dashboard/projects/project_list', projects: @projects, pinnable: true
-      = render 'shared/pagination', collection: @projects, url_params: {}, turbo_frame: 'show_project'
+      = form_with url: dashboard_projects_path, scope: :q, method: :get, class: 'flex flex-wrap md:flex-nowrap items-center gap-3 mb-4', data: { controller: 'search project-filters', 'search-delay-value': 500, turbo_frame: '_top', turbo_stream: true } do |form|
+        %label{class: 'flex items-center gap-2 flex-1 basis-full md:basis-auto min-w-0 px-3 py-2 border border-gray-200 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent'}
+          = icon 'magnifying-glass', class: 'w-4 h-4 text-gray-400 flex-shrink-0'
+          = form.search_field :name_or_description_i_cont, value: @filters['name_or_description_i_cont'], placeholder: _('Search projects...'), 'aria-label': _('Search projects'), autocomplete: 'off', class: 'flex-1 min-w-0 p-0 border-0 bg-transparent text-sm text-gray-900 focus:outline-none focus:ring-0', data: { action: 'input->search#search' }
+        = form.select :namespace_visibility_level_eq, Gitlab::VisibilityLevel.options, { include_blank: _('All visibility'), selected: @filters['namespace_visibility_level_eq'] }, 'aria-label': _('Visibility'), class: 'flex-1 md:flex-none px-3 py-2 pr-8 border border-gray-200 rounded-lg bg-white text-sm text-gray-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500', data: { action: 'change->project-filters#submit' }
+        = form.select :s, options_for_select([[_('Last updated'), ''], [_('Name A–Z'), 'lower_name asc'], [_('Oldest first'), 'updated_at asc']], @filters['s']), {}, 'aria-label': _('Sort'), class: 'flex-1 md:flex-none px-3 py-2 pr-8 border border-gray-200 rounded-lg bg-white text-sm text-gray-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500', data: { action: 'change->project-filters#submit' }
 
+      %div{id: 'project_results'}
+        = render 'dashboard/projects/results', projects: @projects, filters: @filters
