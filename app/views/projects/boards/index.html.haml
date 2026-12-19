@@ -1,16 +1,19 @@
 - content_for :title, _('Board')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Board', path: namespace_project_boards_path(@project.namespace.parent.full_path, @project.path) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Board'), path: namespace_project_boards_path(@project.namespace.parent.full_path, @project.path) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white', style: 'height: calc(100vh - 50px)' }
+%div{ class: 'w-full bg-white flex flex-col', style: 'height: calc(100vh - 50px)' }
+  %div{ class: 'px-14 pt-2 flex-shrink-0' }
+    = render layout: 'shared/page_header', locals: { icon: 'kanban', gradient: 'from-emerald-400 to-teal-600', title: _('Board'), subtitle: _('Move issues across stages as work progresses') } do
+      - nil
   - if @stages_with_issues&.any?
-    %div{ class: 'px-6 py-4 overflow-x-auto', style: 'height: calc(100% - 64px)' }
-      %div{ class: 'flex gap-6 h-full', data: { controller: 'board-drag' } }
+    %div{ class: 'flex-1 min-h-0 px-14 pb-4 overflow-x-auto' }
+      %div{ class: 'flex gap-3 h-full', data: { controller: 'board-drag' } }
         - @stages_with_issues.each do |stage_data|
           - stage = stage_data[:stage]
           - issues = stage_data[:issues]
           = render 'projects/boards/stage_column', stage: stage, issues: issues, project: @project
         - if current_user
-          = button_to board_stages_path(@board), method: :post, id: 'add-stage-button', class: 'flex-shrink-0 w-12 h-12 bg-slate-50 border-2 border-dashed border-slate-300 rounded-lg hover:border-slate-400 text-slate-600 transition-colors flex items-center justify-center', remote: true do
-            = icon 'plus', class: 'w-5 h-5'
+          = button_to board_stages_path(@board), method: :post, id: 'add-stage-button', title: _('Add stage'), 'aria-label': _('Add stage'), class: 'flex-shrink-0 w-10 h-10 bg-white rounded-lg border border-dashed border-gray-300 hover:border-gray-400 text-gray-500 hover:text-gray-900 cursor-pointer transition-colors flex items-center justify-center', remote: true do
+            = icon 'plus', class: 'w-4 h-4'

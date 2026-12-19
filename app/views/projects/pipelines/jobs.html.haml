@@ -1,6 +1,6 @@
 - content_for :title, "#{_('Jobs')} - #{_('Pipeline')} ##{@pipeline.id}"
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Pipelines', path: pipelines_path(@project) }, { label: "##{@pipeline.id}", path: pipeline_jobs_path(@pipeline)}]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Pipelines'), path: pipelines_path(@project) }, { label: "##{@pipeline.id}", path: pipeline_jobs_path(@pipeline)}]
   = render 'shared/breadcrumb', nodes: nodes
 
 
@@ -9,14 +9,14 @@
     %div{ class: 'mb-4 space-y-2' }
       - @pipeline.messages.each do |message|
         - if message.error?
-          %div{ class: 'flex items-start gap-3 px-4 py-3 bg-rose-50 border border-rose-200 rounded-lg' }
+          %div{ class: 'flex items-start gap-3 px-4 py-3 bg-rose-50 ring-1 ring-inset ring-rose-200 rounded-md' }
             = icon 'warning-circle', class: 'w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5'
             %div{ class: 'flex flex-col gap-1' }
               - if @pipeline.failure_reason.present?
                 %span{ class: 'text-xs font-medium text-rose-500 uppercase tracking-wide' }= @pipeline.failure_reason.humanize
               %p{ class: 'text-sm text-rose-700' }= message.content
         - else
-          %div{ class: 'flex items-start gap-3 px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg' }
+          %div{ class: 'flex items-start gap-3 px-4 py-3 bg-amber-50 ring-1 ring-inset ring-amber-200 rounded-md' }
             = icon 'warning', class: 'w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5'
             %p{ class: 'text-sm text-amber-700' }= message.content
   = render 'jobs'

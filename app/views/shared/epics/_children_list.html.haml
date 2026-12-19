@@ -1,28 +1,27 @@
 - child_epics = epic.children.where(type: 'Epic').includes(:author)
 - child_issues = epic.children.where(type: 'Issue').includes(:author)
 - total_count = child_epics.count + child_issues.count
+- status_badge = ->(child) { child.closed? ? ['bg-blue-100 text-blue-700', _('Closed')] : ['bg-emerald-100 text-emerald-700', _('Open')] }
 
 - if total_count > 0
-  %div{ class: 'mt-6 mb-6' }
-    %h2{ class: 'text-lg font-semibold text-slate-900 mb-3' }
-      Child items
-      %span{ class: 'text-slate-500 font-normal' }= "(#{total_count})"
+  %section{ class: 'mt-8' }
+    %div{ class: 'flex items-center gap-1.5 pb-2 mb-3 border-b border-gray-100' }
+      %h2{ class: 'text-sm font-semibold text-gray-900' }= _('Child items')
+      %span{ class: 'px-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-normal tabular-nums' }= total_count
 
-    %div{ class: 'border border-slate-200 rounded-lg divide-y divide-slate-200' }
+    %div{ class: 'rounded-lg ring-1 ring-inset ring-gray-200 divide-y divide-gray-100' }
       - child_epics.each do |child|
-        %div{ class: 'flex items-center gap-3 px-3 py-2' }
-          = icon 'notepad', class: 'w-4 h-4 text-slate-400 flex-shrink-0'
-          = link_to child.title, namespace_project_epic_path(child.project.namespace.parent.full_path, child.project.path, child), class: 'text-sm text-slate-700 hover:text-blue-600 hover:underline truncate flex-1', target: '_blank'
-          - if child.closed?
-            %span{ class: 'text-xs text-slate-500' } Closed
-          - else
-            %span{ class: 'text-xs text-slate-500' } Open
+        - badge_class, badge_text = status_badge.call(child)
+        %div{ class: 'flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50/50 transition-colors' }
+          = icon 'shield-chevron', class: 'w-4 h-4 text-violet-500 flex-shrink-0'
+          = link_to child.title, namespace_project_epic_path(child.project.namespace.parent.full_path, child.project.path, child), class: 'text-sm text-gray-700 hover:text-gray-900 hover:underline truncate flex-1', target: '_blank'
+          %span{ class: 'text-xs text-gray-400 tabular-nums' }= child.to_reference
+          %span{ class: "inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal #{badge_class}" }= badge_text
 
       - child_issues.each do |child|
-        %div{ class: 'flex items-center gap-3 px-3 py-2' }
-          = icon 'note', class: 'w-4 h-4 text-slate-400 flex-shrink-0'
-          = link_to child.title, namespace_project_issue_path(child.project.namespace.parent.full_path, child.project.path, child), class: 'text-sm text-slate-700 hover:text-blue-600 hover:underline truncate flex-1', target: '_blank'
-          - if child.closed?
-            %span{ class: 'text-xs text-slate-500' } Closed
-          - else
-            %span{ class: 'text-xs text-slate-500' } Open
+        - badge_class, badge_text = status_badge.call(child)
+        %div{ class: 'flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50/50 transition-colors' }
+          = icon 'note', class: 'w-4 h-4 text-emerald-500 flex-shrink-0'
+          = link_to child.title, namespace_project_issue_path(child.project.namespace.parent.full_path, child.project.path, child), class: 'text-sm text-gray-700 hover:text-gray-900 hover:underline truncate flex-1', target: '_blank'
+          %span{ class: 'text-xs text-gray-400 tabular-nums' }= child.to_reference
+          %span{ class: "inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal #{badge_class}" }= badge_text

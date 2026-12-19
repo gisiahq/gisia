@@ -1,6 +1,6 @@
 - can_edit = local_assigns.fetch(:can_edit) { current_user.present? }
 
-%div{ class: 'bg-white border border-slate-200 rounded-lg p-4', data: { controller: 'user-select-dropdown', 'user-select-dropdown-url-value': search_url, 'user-select-dropdown-selected-value': selected_user_ids, 'user-select-dropdown-field-type-value': field_type, 'user-select-dropdown-resource-id-value': resource.id, 'user-select-dropdown-resource-type-value': resource_type } }
+%div{ class: 'bg-white rounded-lg ring-1 ring-inset ring-gray-200 p-4', data: { controller: 'user-select-dropdown', 'user-select-dropdown-url-value': search_url, 'user-select-dropdown-selected-value': selected_user_ids, 'user-select-dropdown-field-type-value': field_type, 'user-select-dropdown-resource-id-value': resource.id, 'user-select-dropdown-resource-type-value': resource_type } }
 
   / Hidden form for updating resource with selected users
   = form_with url: update_url, local: false, method: :patch, data: { turbo_frame: "#{resource_type}-#{field_type}", 'user-select-dropdown-target': 'form' }, class: 'hidden' do |f|
@@ -15,11 +15,11 @@
     = hidden_field_tag :selected_ids, '', name: 'selected_ids'
 
   / Card header with title and edit button
-  %div{ class: 'mb-3 flex items-center justify-between' }
-    %h3{ class: 'text-sm font-semibold text-slate-900' }= title
+  %div{ class: 'mb-2 flex items-center justify-between' }
+    %h3{ class: 'text-sm font-semibold text-gray-900' }= title
     - if can_edit
       %div{ class: 'relative' }
-        %button{ class: 'inline-flex items-center px-2 py-1 text-xs text-blue-600 hover:text-blue-800 hover:bg-blue-50 font-medium rounded transition-colors', data: { action: 'click->user-select-dropdown#toggleDropdown' } }
+        %button{ class: 'inline-flex items-center h-6 px-1.5 text-xs font-normal text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors duration-150', data: { action: 'click->user-select-dropdown#toggleDropdown' } }
           Edit
         = render 'shared/assignees/user_search_droplist', field_type: field_type
 

@@ -1,5 +1,5 @@
-%div{ class: 'absolute top-8 right-0 w-80 bg-white border border-slate-300 rounded-lg z-20 hidden max-h-64 overflow-y-auto', data: { 'label-select-dropdown-target': 'dropdown' } }
-  %div{ class: 'p-2 border-b border-slate-200' }
-    %input{ type: 'text', placeholder: 'Search labels...', class: 'w-full px-2 py-1 text-sm border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500', data: { action: 'input->label-select-dropdown#search', 'label-select-dropdown-target': 'searchInput' } }
+%div{ class: 'absolute top-8 right-0 w-80 bg-white border border-gray-200 rounded-lg z-20 hidden max-h-64 overflow-y-auto', data: { 'label-select-dropdown-target': 'dropdown' } }
+  %div{ class: 'p-2 border-b border-gray-100' }
+    %input{ type: 'text', placeholder: 'Search labels...', class: 'w-full h-8 px-2.5 text-sm border-0 rounded-md ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500', data: { action: 'input->label-select-dropdown#search', 'label-select-dropdown-target': 'searchInput' } }
   = turbo_frame_tag "label-dropdown-options", data: { 'label-select-dropdown-target': 'options' } do
     = render 'shared/labels/label_dropdown_options', labels: []

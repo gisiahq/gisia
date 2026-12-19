@@ -257,19 +257,19 @@ export default class extends Controller {
   buildPill({ labelText, valueText, pending, removeAction, index }) {
     const el = document.createElement('span')
     el.className = pending
-      ? 'search-token-pill inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200'
-      : 'search-token-pill inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-600 border border-blue-100'
+      ? 'search-token-pill inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200'
+      : 'search-token-pill inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-100'
 
     const label = document.createElement('b')
-    label.className = 'font-semibold'
+    label.className = 'font-medium'
     label.textContent = `${labelText}:`
     el.appendChild(label)
     el.appendChild(document.createTextNode(` ${valueText} `))
 
     const remove = document.createElement('span')
     remove.className = pending
-      ? 'cursor-pointer text-amber-700 hover:text-red-600 font-bold'
-      : 'cursor-pointer text-blue-600 hover:text-red-600 font-bold'
+      ? 'cursor-pointer text-amber-500 hover:text-amber-800'
+      : 'cursor-pointer text-blue-400 hover:text-blue-800'
     remove.textContent = '×'
     remove.setAttribute('data-action', `click->search-token#${removeAction}`)
     if (index !== undefined) remove.setAttribute('data-index', index)

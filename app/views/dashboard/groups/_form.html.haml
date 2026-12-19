@@ -15,13 +15,13 @@
 
   = render layout: 'shared/forms/section', locals: { title: _('General'), description: _('The name, URL path and description of the group.') } do
     %div
-      = f.label :name, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+      = f.label :name, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
         = icon 'circles-three', class: 'w-4 h-4 text-purple-500'
         = _('Group Name')
       = f.text_field :name, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., Development Team')
 
     %div
-      = f.label :path, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+      = f.label :path, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
         = icon 'link', class: 'w-4 h-4 text-green-500'
         = _('Group Path')
       - if path_prefix
@@ -32,7 +32,7 @@
         = f.text_field :path, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., development-team')
 
     %div
-      = f.label :description, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+      = f.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
         = icon 'note', class: 'w-4 h-4 text-blue-500'
         = _('Description')
       = f.text_area :description, class: 'block w-full px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', rows: 3, placeholder: _('Brief description of your group')

@@ -1,5 +1,5 @@
 %turbo-frame{id: "protected_branch_row_#{protected_ref.id}"}
-  %div{class: 'flex items-center justify-between p-4 bg-gray-50 rounded-lg'}
+  %div{class: 'flex items-center justify-between px-3 py-2.5 rounded-md ring-1 ring-inset ring-gray-200 hover:bg-slate-50/50 transition-colors'}
     %div{class: 'flex items-center gap-3'}
       = icon 'git-branch', class: 'w-4 h-4 text-gray-500'
       %div
@@ -13,5 +13,5 @@
           - if permissions.any?
             · #{permissions.join(', ')}
     %div{class: 'flex gap-2'}
-      = link_to _('Edit'), edit_namespace_project_settings_protected_branch_path(project.namespace.parent.full_path, project.namespace.path, protected_ref), class: 'px-3 py-1 text-xs font-medium text-blue-600 bg-blue-50 rounded-md hover:bg-blue-100 transition-colors'
-      = link_to _('Delete'), namespace_project_settings_protected_branch_path(project.namespace.parent.full_path, project.namespace.path, protected_ref), data: { turbo_method: :delete, turbo_confirm: _('Remove protection from %{name}?') % { name: protected_ref.name } }, class: 'px-3 py-1 text-xs font-medium text-red-600 bg-red-50 rounded-md hover:bg-red-100 transition-colors'
+      = link_to _('Edit'), edit_namespace_project_settings_protected_branch_path(project.namespace.parent.full_path, project.namespace.path, protected_ref), class: 'inline-flex items-center h-6 px-2 rounded-md bg-white text-gray-600 text-xs font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 transition-colors duration-150'
+      = link_to _('Delete'), namespace_project_settings_protected_branch_path(project.namespace.parent.full_path, project.namespace.path, protected_ref), data: { turbo_method: :delete, turbo_confirm: _('Remove protection from %{name}?') % { name: protected_ref.name } }, class: 'inline-flex items-center h-6 px-2 rounded-md bg-white text-red-600 text-xs font-normal ring-1 ring-inset ring-red-200 hover:bg-red-50 hover:text-red-700 transition-colors duration-150'

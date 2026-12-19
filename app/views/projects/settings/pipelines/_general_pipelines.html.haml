@@ -1,13 +1,13 @@
 %div{class: 'bg-white border border-gray-200 rounded-lg', 'data-controller': 'collapsible'}
-  %div{class: 'p-4 cursor-pointer', 'data-action': 'click->collapsible#toggle', 'data-collapsible-target': 'header'}
+  %div{class: 'px-4 py-3 cursor-pointer rounded-lg hover:bg-gray-50/60 transition-colors', 'data-action': 'click->collapsible#toggle', 'data-collapsible-target': 'header'}
     %div{class: 'flex items-center justify-between'}
       %div
-        %h2{class: 'text-lg font-semibold text-gray-900'}
+        %h2{class: 'text-sm font-semibold text-gray-900'}
           = _('General pipelines')
-        %p{class: 'text-sm text-gray-600 mt-1'}
+        %p{class: 'text-xs text-gray-500 mt-0.5'}
           = _('Configure general pipeline settings and behavior.')
       %div{class: 'ml-4'}
-        = icon 'caret-right', class: 'w-4 h-4 text-gray-500 transition-transform duration-200', 'data-collapsible-target': 'icon'
+        = icon 'caret-right', class: 'w-4 h-4 text-gray-400 transition-transform duration-200', 'data-collapsible-target': 'icon'
 
   = turbo_frame_tag 'general_pipelines_content' do
     = render 'projects/settings/pipelines/general_pipelines_content'

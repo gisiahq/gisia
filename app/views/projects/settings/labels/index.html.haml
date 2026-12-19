@@ -1,23 +1,18 @@
-- content_for :title, "Labels Settings"
+- content_for :title, _('Labels Settings')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Settings', path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: 'Labels', path: labels_path(@project) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Settings'), path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: _('Labels'), path: labels_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center justify-between mb-6'}
-        %div{class: 'flex items-center gap-4'}
-          %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white text-xl font-bold'}
-            = icon 'tag', class: 'w-8 h-8'
-          %div
-            %h1{class: 'text-2xl font-bold text-gray-900'}
-              = _('Labels')
-            %p{class: 'text-gray-600'}
-              = _('Create and manage project labels')
-        = button_to new_label_path(@project), method: :post, class: 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium text-sm border-none cursor-pointer' do
-          = icon 'plus', class: 'w-4 h-4 inline-block mr-2'
-          = _('New Label')
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full' }
+    = render layout: 'shared/page_header', locals: { icon: 'tag', gradient: 'from-purple-500 to-pink-600', title: _('Labels'), subtitle: _('Create and manage project labels') } do
+      - nil
+
+    %div{ class: 'flex items-center justify-between pb-3 mb-2 border-b border-gray-100' }
+      %h2{ class: 'text-sm font-semibold text-gray-900' }= _('Project labels')
+      = button_to new_label_path(@project), method: :post, class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+        = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+        = _('New Label')
 
     = turbo_frame_tag 'labels-content' do
       = render 'list'

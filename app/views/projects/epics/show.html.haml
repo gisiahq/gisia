@@ -1,85 +1,90 @@
 - content_for :title, @epic.title
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Epics', path: namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: @epic.title, path: namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Epics'), path: namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: @epic.to_reference, path: namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    .epic-details
-      .epic-header.border-b.border-gray-200.pb-4.mb-6
-        .flex.justify-between
-          .flex-1
-            .epic-title-container
-              %h1.text-2xl.font-bold.text-gray-900.mb-2
-                = @epic.title
-              - if @epic.confidential?
-                %span.badge.badge-warning.mb-2 Confidential
-            .epic-meta.text-sm.text-gray-500
-              = "opened by"
-              %span.text-gray-700= @epic.author.name
-              = time_ago_in_words(@epic.created_at)
-              ago
-              - if @epic.updated_by && @epic.updated_by != @epic.author
-                %span.ml-4
-                  Updated by
-                  %span.text-gray-700= @epic.updated_by.name
-                  = time_ago_in_words(@epic.updated_at)
-                  ago
-          .epic-actions.flex.gap-1.5.items-end
-            = link_to edit_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), class: "inline-flex items-center px-2 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 focus:outline-none focus:ring-1 focus:ring-blue-500" do
-              = icon("pencil", class: "w-3 h-3 mr-1")
-              Edit
-            - if @epic.opened?
-              = button_to close_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), method: :patch, class: "inline-flex items-center px-2 py-1 text-xs font-medium text-red-700 bg-white border border-red-300 rounded hover:bg-red-50 focus:outline-none focus:ring-1 focus:ring-red-500" do
-                = icon("x", class: "w-3 h-3 mr-1")
-                Close
-            - elsif @epic.closed?
-              = button_to reopen_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), method: :patch, class: "inline-flex items-center px-2 py-1 text-xs font-medium text-green-700 bg-white border border-green-300 rounded hover:bg-green-50 focus:outline-none focus:ring-1 focus:ring-green-500" do
-                = icon("arrow-clockwise", class: "w-3 h-3 mr-1")
-                Reopen
+- ns_path = @project.namespace.parent.full_path
+- neutral_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 border-0 cursor-pointer hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
+- card = 'bg-white rounded-lg ring-1 ring-inset ring-gray-200 p-4'
 
-      .epic-content
-        .flex.gap-4
-          .epic-main.flex-1
-            - if @epic.description_html.present?
-              .epic-description.prose.max-w-none.markdown
-                = @epic.description_html.html_safe
-            - else
-              .no-description.text-gray-500.italic
-                No description provided.
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full epic-details' }
+    %div{ class: 'epic-header flex items-start justify-between gap-4 pt-2 pb-5 mb-6 border-b border-gray-100' }
+      %div{ class: 'min-w-0 epic-title-container' }
+        %h1{ class: 'text-xl font-semibold text-gray-900 break-words' }= @epic.title
+        %div{ class: 'epic-meta flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-sm text-gray-500' }
+          - if @epic.closed?
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-blue-100 text-blue-700' }
+              = icon 'check-circle', class: 'w-3 h-3'
+              = _('Closed')
+          - else
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-emerald-100 text-emerald-700' }
+              = icon 'circle-dashed', class: 'w-3 h-3'
+              = _('Open')
+          - if @epic.confidential?
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-yellow-100 text-yellow-700' }
+              = icon 'eye-slash', class: 'w-3 h-3'
+              = _('Confidential')
+          %span{ class: 'tabular-nums' }= @epic.to_reference
+          %span ·
+          %span
+            = _('opened %{time} ago by') % { time: time_ago_in_words(@epic.created_at) }
+            %span{ class: 'text-gray-700' }= @epic.author.name
+          - if @epic.updated_by && @epic.updated_by != @epic.author
+            %span ·
+            %span
+              = _('updated %{time} ago by') % { time: time_ago_in_words(@epic.updated_at) }
+              %span{ class: 'text-gray-700' }= @epic.updated_by.name
+      %div{ class: 'epic-actions flex items-center gap-2 flex-shrink-0' }
+        = link_to edit_namespace_project_epic_path(ns_path, @project.namespace.path, @epic), class: neutral_button do
+          = icon 'pencil-simple', class: 'w-3.5 h-3.5'
+          = _('Edit')
+        - if @epic.opened?
+          = button_to close_namespace_project_epic_path(ns_path, @project.namespace.path, @epic), method: :patch, class: neutral_button do
+            = icon 'check-circle', class: 'w-3.5 h-3.5'
+            = _('Close')
+        - elsif @epic.closed?
+          = button_to reopen_namespace_project_epic_path(ns_path, @project.namespace.path, @epic), method: :patch, class: neutral_button do
+            = icon 'arrow-counter-clockwise', class: 'w-3.5 h-3.5'
+            = _('Reopen')
 
-            = render 'shared/epics/children_list', epic: @epic
+    %div{ class: 'epic-content flex flex-col lg:flex-row gap-8' }
+      %div{ class: 'epic-main flex-1 min-w-0' }
+        - if @epic.description_html.present?
+          .epic-description.prose.prose-sm.max-w-none.markdown.break-words
+            = @epic.description_html.html_safe
+        - else
+          %p{ class: 'no-description text-sm text-gray-500 italic' }= _('No description provided.')
 
-            = render 'shared/activities/timeline', activities: @activities, noteable: @epic
+        = render 'shared/epics/children_list', epic: @epic
 
-          .epic-sidebar.w-64.space-y-6
-            .bg-slate-50.p-3.rounded-lg.border.border-slate-200
-              .sidebar-section.mb-3
-                %h4.text-xs.font-semibold.text-slate-900.mb-1.5.tracking-wide Status
-                - if @epic.closed?
-                  .inline-flex.items-center.px-2.py-1.text-xs.font-medium.text-red-800.bg-red-100.rounded-full
-                    = icon("x", class: "w-3 h-3 mr-1")
-                    Closed
-                  - if @epic.closed_by
-                    .text-xs.text-slate-600.mt-1
-                      Closed by
-                      %span.text-slate-700= @epic.closed_by.name
-                      - if @epic.closed_at
-                        = time_ago_in_words(@epic.closed_at)
-                        ago
-                - else
-                  .inline-flex.items-center.px-2.py-1.text-xs.font-medium.text-green-800.bg-green-100.rounded-full
-                    = icon("check-circle", class: "w-3 h-3 mr-1")
-                    Open
+        = render 'shared/activities/timeline', activities: @activities, noteable: @epic
 
-              - if @epic.due_date
-                .sidebar-section.mb-3
-                  %h4.text-xs.font-semibold.text-slate-900.mb-1.5.tracking-wide Due date
-                  .text-sm.text-slate-700
-                    = @epic.due_date.strftime("%B %d, %Y")
+      %div{ class: 'epic-sidebar w-full lg:w-72 flex-shrink-0 space-y-3' }
+        %div{ class: card }
+          %h3{ class: 'text-sm font-semibold text-gray-900 mb-2' }= _('Status')
+          - if @epic.closed?
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-blue-100 text-blue-700' }
+              = icon 'check-circle', class: 'w-3 h-3'
+              = _('Closed')
+            - if @epic.closed_by
+              %p{ class: 'text-xs text-gray-500 mt-2' }
+                = _('Closed by')
+                %span{ class: 'text-gray-700' }= @epic.closed_by.name
+                - if @epic.closed_at
+                  = _('%{time} ago') % { time: time_ago_in_words(@epic.closed_at) }
+          - else
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-emerald-100 text-emerald-700' }
+              = icon 'circle-dashed', class: 'w-3 h-3'
+              = _('Open')
+          - if @epic.due_date
+            %p{ class: 'flex items-center gap-1.5 text-xs text-gray-500 mt-2' }
+              = icon 'calendar-blank', class: 'w-3.5 h-3.5'
+              = _('Due date')
+              %span{ class: "text-gray-700 #{'text-red-600' if @epic.due_date < Date.current && @epic.opened?}" }= @epic.due_date.strftime("%B %d, %Y")
 
-            = render 'shared/assignees/user_selection_card', resource: @epic, resource_type: 'epic', users: @epic.assignees, field_type: 'assignees', title: 'Assignees', selected_user_ids: @epic.assignee_ids.join(','), avatar_color: 'from-blue-400 to-blue-500', empty_icon: 'user-plus', empty_message: 'No assignees', search_url: search_users_namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path), update_url: namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), can_edit: current_user&.can?(:update_issue, @epic)
+        = render 'shared/assignees/user_selection_card', resource: @epic, resource_type: 'epic', users: @epic.assignees, field_type: 'assignees', title: 'Assignees', selected_user_ids: @epic.assignee_ids.join(','), avatar_color: 'from-blue-400 to-blue-500', empty_icon: 'user-plus', empty_message: 'No assignees', search_url: search_users_namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path), update_url: namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), can_edit: current_user&.can?(:update_issue, @epic)
 
-            = render 'shared/labels/label_selection_card', resource: @epic, resource_type: 'epic', labels: @epic.labels, selected_label_ids: @epic.label_ids.join(','), search_url: search_labels_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), update_url: link_labels_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), unlink_url: unlink_label_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), can_edit: current_user&.can?(:update_issue, @epic)
+        = render 'shared/labels/label_selection_card', resource: @epic, resource_type: 'epic', labels: @epic.labels, selected_label_ids: @epic.label_ids.join(','), search_url: search_labels_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), update_url: link_labels_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), unlink_url: unlink_label_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), can_edit: current_user&.can?(:update_issue, @epic)
 
-            = render 'shared/epics/epic_selection_card', resource: @epic, resource_type: 'epic', parent: @epic.parent, title: 'Parent Epic', selected_id: @epic.parent_id, search_url: search_epics_namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path), update_url: namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), can_edit: current_user&.can?(:update_issue, @epic)
+        = render 'shared/epics/epic_selection_card', resource: @epic, resource_type: 'epic', parent: @epic.parent, title: 'Parent Epic', selected_id: @epic.parent_id, search_url: search_epics_namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path), update_url: namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic), can_edit: current_user&.can?(:update_issue, @epic)

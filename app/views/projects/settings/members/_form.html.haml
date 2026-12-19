@@ -2,26 +2,35 @@
 - member = editing ? @member : Member.new
 - url = editing ? update_member_path(@project, @member) : settings_members_path(@project)
 - method = editing ? :patch : :post
+- field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
 
-= form_with(model: member, url: url, method: method, local: false, class: 'space-y-6') do |form|
-  %div
-    = form.label :user_id, 'User', class: 'block text-sm font-medium text-gray-900 mb-2'
-    - if editing
-      %div{class: 'flex items-center gap-3 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg'}
-        = render 'shared/user_avatar', user: @member.user, size: 32, css_class: 'w-8 h-8 rounded-full'
-        %span{class: 'text-sm text-gray-700'}
-          = "#{@member.user.name} (@#{@member.user.username})"
-    - else
-      = form.select :user_id, @users.map { |u| ["#{u.name} (@#{u.username})", u.id] }, { prompt: 'Select a user' }, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+= form_with(model: member, url: url, method: method, local: false, class: 'pt-2') do |form|
+  = render layout: 'shared/forms/section', locals: { title: editing ? _('Edit member') : _('New member'), description: _('Choose who joins the project, their role, and when access ends.') } do
+    %div
+      = form.label :user_id, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+        = icon 'user', class: 'w-4 h-4 text-blue-500'
+        = _('User')
+      - if editing
+        %div{class: 'flex items-center gap-2 h-9 px-3 rounded-md ring-1 ring-inset ring-gray-200 bg-gray-50'}
+          = render 'shared/user_avatar', user: @member.user, size: 20, css_class: 'w-5 h-5 rounded-full'
+          %span{class: 'text-sm text-gray-700 truncate'}
+            = "#{@member.user.name} (@#{@member.user.username})"
+      - else
+        = form.select :user_id, @users.map { |u| ["#{u.name} (@#{u.username})", u.id] }, { prompt: _('Select a user') }, class: "#{field} pr-8 cursor-pointer"
 
-  %div
-    = form.label :access_level, 'Role', class: 'block text-sm font-medium text-gray-900 mb-2'
-    = form.select :access_level, Gitlab::Access.sym_options_with_owner.map { |k, _| [Gitlab::Access.human_access(_), k] }, {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+    %div
+      = form.label :access_level, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+        = icon 'shield-check', class: 'w-4 h-4 text-indigo-500'
+        = _('Role')
+      = form.select :access_level, Gitlab::Access.sym_options_with_owner.map { |k, _| [Gitlab::Access.human_access(_), k] }, {}, class: "#{field} pr-8 cursor-pointer"
 
-  %div
-    = form.label :expires_at, 'Expiration date (optional)', class: 'block text-sm font-medium text-gray-900 mb-2'
-    = form.date_field :expires_at, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+    %div
+      = form.label :expires_at, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+        = icon 'calendar-blank', class: 'w-4 h-4 text-orange-500'
+        = _('Expiration date')
+        %span{class: 'text-gray-400'}= _('(optional)')
+      = form.date_field :expires_at, class: field
 
-  %div{class: 'flex gap-3 pt-4'}
-    = form.submit(editing ? 'Update Member' : 'Add Member', class: 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium cursor-pointer')
-    = link_to 'Cancel', settings_members_path(@project), class: 'px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50'
+  = render layout: 'shared/forms/actions' do
+    = form.submit(editing ? _('Update Member') : _('Add Member'), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150')
+    = link_to _('Cancel'), settings_members_path(@project), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'

@@ -1,19 +1,14 @@
 - content_for :title, _('Pipelines')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Pipelines', path: pipelines_path(@project) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Pipelines'), path: pipelines_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-
-    %div{ class: 'flex justify-between items-center mb-6' }
-      %div
-        %h1{ class: 'text-2xl font-semibold text-gray-800' }
-          = _('Pipelines for Project:')
-          = @project.name
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    = render layout: 'shared/page_header', locals: { icon: 'tree-structure', gradient: 'from-amber-400 to-orange-600', title: _('Pipelines'), subtitle: _('CI/CD pipelines for %{project}') % { project: @project.name } } do
       - if current_user&.can?(:create_pipeline, @project)
-        = link_to new_pipeline_path(@project), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors' do
-          = icon 'play', class: 'w-4 h-4'
+        = link_to new_pipeline_path(@project), class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+          = icon 'play', class: 'w-3.5 h-3.5'
           = _('Run pipeline')
 
     = render 'shared/filters/pipelines_filters',
@@ -24,7 +19,7 @@
       statuses: @statuses,
       refs: @refs
 
-    %div{ class: 'space-y-4' }
+    %div
       = render 'pipelines'
 
       = render 'shared/pagination', collection: @pipelines, url_params: @pagination_params, turbo_frame: nil

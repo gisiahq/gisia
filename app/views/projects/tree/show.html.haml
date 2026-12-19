@@ -1,25 +1,11 @@
 - content_for :title, _('Files')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Files', path: project_path(@project) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Files'), path: project_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    %div{ class: 'flex justify-between items-start mb-6' }
-      %div{ class: 'flex-1 min-w-0' }
-        %div{ class: 'flex items-center gap-3 mb-2' }
-          %div{ class: 'w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center' }
-            = icon 'folder', class: 'w-5 h-5 text-blue-600'
-          %div
-            %h1{ class: 'text-2xl font-semibold text-gray-900' }
-              = @project.name
-            %p{ class: 'text-sm text-gray-500 mt-1' }
-              = @project.namespace.name + '/' + @path + " on #{@ref}"
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    = render layout: 'shared/page_header', locals: { icon: 'folder', gradient: 'from-cyan-400 to-cyan-600', title: @project.name, subtitle: _('%{path} on %{ref}') % { path: [@project.full_path, @path.presence].compact.join('/'), ref: @ref } } do
+      - nil
 
-
-    %div{ class: 'grid grid-cols-1 lg:grid-cols-4 gap-6' }
-      %div{ class: 'lg:col-span-4' }
-        = render 'projects/files'
-
-
-
+    = render 'projects/files'

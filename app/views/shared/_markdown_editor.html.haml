@@ -10,37 +10,37 @@
       'data-markdown-editor-upload-prefix-value': upload_prefix.to_s,
       'data-markdown-editor-members-url-value': members_url.to_s,
       'data-markdown-editor-commands-url-value': commands_url.to_s }
-  .border.border-slate-300.rounded-md.overflow-hidden
-    .flex.items-center.gap-0.5.border-b.border-slate-200.bg-slate-50.px-2.py-1{ 'data-action': 'mousedown->markdown-editor#preventFocusLoss' }
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#bold', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Bold' }
+  %div{ class: 'border border-gray-200 rounded-md overflow-hidden hover:border-gray-300 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 transition-colors duration-150' }
+    .flex.items-center.gap-0.5.border-b.border-gray-100.bg-gray-50.px-2.py-1{ 'data-action': 'mousedown->markdown-editor#preventFocusLoss' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#bold', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Bold' }
         = icon 'text-b', class: 'w-4 h-4', variant: 'bold'
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#italic', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Italic' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#italic', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Italic' }
         = icon 'text-italic', class: 'w-4 h-4', variant: 'bold'
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#strikethrough', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Strikethrough' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#strikethrough', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Strikethrough' }
         = icon 'text-strikethrough', class: 'w-4 h-4', variant: 'bold'
-      .w-px.h-4.bg-slate-300.mx-1
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertLink', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Link' }
+      .w-px.h-4.bg-gray-200.mx-1
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertLink', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Link' }
         = icon 'link', class: 'w-4 h-4', variant: 'bold'
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertQuote', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Quote' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertQuote', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Quote' }
         = icon 'quotes', class: 'w-4 h-4', variant: 'bold'
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertCode', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Code' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertCode', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Code' }
         = icon 'code', class: 'w-4 h-4', variant: 'bold'
-      .w-px.h-4.bg-slate-300.mx-1
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertUnorderedList', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Bullet list' }
+      .w-px.h-4.bg-gray-200.mx-1
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertUnorderedList', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Bullet list' }
         = icon 'list-bullets', class: 'w-4 h-4', variant: 'bold'
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertOrderedList', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Numbered list' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertOrderedList', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Numbered list' }
         = icon 'list-numbers', class: 'w-4 h-4', variant: 'bold'
-      .w-px.h-4.bg-slate-300.mx-1
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertTable', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Table' }
+      .w-px.h-4.bg-gray-200.mx-1
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertTable', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Table' }
         = icon 'table', class: 'w-4 h-4', variant: 'bold'
-      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertHr', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Horizontal rule' }
+      %button{ type: 'button', 'data-action': 'click->markdown-editor#insertHr', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Horizontal rule' }
         = icon 'minus', class: 'w-4 h-4', variant: 'bold'
       - if upload_url.present?
-        .w-px.h-4.bg-slate-300.mx-1
-        %button{ type: 'button', 'data-action': 'click->markdown-editor#attachFile', 'data-markdown-editor-target': 'uploadButton', class: 'p-1 rounded hover:bg-slate-200 text-slate-800', title: 'Attach file' }
+        .w-px.h-4.bg-gray-200.mx-1
+        %button{ type: 'button', 'data-action': 'click->markdown-editor#attachFile', 'data-markdown-editor-target': 'uploadButton', class: 'p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-200/70 transition-colors duration-150', title: 'Attach file' }
           = icon 'paperclip', class: 'w-4 h-4', variant: 'bold'
         %input{ type: 'file', 'data-markdown-editor-target': 'fileInput', 'data-action': 'change->markdown-editor#handleFileSelect', class: 'hidden' }
-    .flex.border-b.border-slate-200.bg-slate-50.px-1
+    .flex.border-b.border-gray-100.bg-gray-50.px-1
       %button{ type: 'button',
                'data-markdown-editor-target': 'editTab',
                'data-action': 'click->markdown-editor#showEdit',

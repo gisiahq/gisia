@@ -1,14 +1,14 @@
 - protected_tags = @project.protected_tags
 
 %div{id: 'protected_tags_content', class: 'mb-6'}
-  %div{class: 'border border-gray-200 rounded-lg p-4 mb-6'}
+  %div{class: 'rounded-lg ring-1 ring-inset ring-gray-200 p-4 mb-6'}
     %div{class: 'flex items-start gap-3'}
-      %div{class: 'flex-shrink-0 w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center'}
+      %div{class: 'flex-shrink-0 w-8 h-8 bg-gray-50 ring-1 ring-inset ring-gray-200 rounded-lg flex items-center justify-center'}
         = icon 'tag', class: 'w-4 h-4 text-gray-600'
       %div{class: 'flex-1'}
-        %h3{class: 'text-base font-semibold text-gray-900 mb-1'}
+        %h3{class: 'text-sm font-semibold text-gray-900 mb-0.5'}
           = _('Add Protection Rule')
-        %p{class: 'text-sm text-gray-600 mb-4'}
+        %p{class: 'text-xs text-gray-500 mb-4'}
           = _('Restrict who can create tags matching these patterns')
 
         = form_with model: ProtectedTag.new, url: namespace_project_settings_protected_tags_path(@project.namespace.parent.full_path, @project.namespace.path), html: { class: 'space-y-3' }, data: { turbo_frame: 'protected_tags_frame' } do |f|
@@ -17,28 +17,28 @@
           %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-4'}
             %div{'data-controller': 'tag-select'}
               - if @project.repository.exists? && @project.repository.tag_names.any?
-                = f.label :name, _('Tag pattern'), class: 'block text-sm font-medium text-gray-900 mb-1', for: 'protected_tag_name_select'
-                = f.select :name, options_for_select([[_('Select tag...'), ''], [_('Custom pattern...'), 'custom']] + @project.repository.tag_names.map { |tag| [tag, tag] }), {}, { id: 'protected_tag_name_select', class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-tag-select-target': 'select', 'data-action': 'change->tag-select#handleChange' }
-                = f.text_field :name, placeholder: 'e.g., v*, *-release, 1.0.*', id: 'protected_tag_name_input', class: 'hidden w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-tag-select-target': 'customInput', disabled: true
+                = f.label :name, _('Tag pattern'), class: 'block text-sm text-gray-900 mb-1.5', for: 'protected_tag_name_select'
+                = f.select :name, options_for_select([[_('Select tag...'), ''], [_('Custom pattern...'), 'custom']] + @project.repository.tag_names.map { |tag| [tag, tag] }), {}, { id: 'protected_tag_name_select', class: 'block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', 'data-tag-select-target': 'select', 'data-action': 'change->tag-select#handleChange' }
+                = f.text_field :name, placeholder: 'e.g., v*, *-release, 1.0.*', id: 'protected_tag_name_input', class: 'hidden block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', 'data-tag-select-target': 'customInput', disabled: true
               - else
-                = f.label :name, _('Tag pattern'), class: 'block text-sm font-medium text-gray-900 mb-1', for: 'protected_tag_name_input'
-                = f.text_field :name, placeholder: 'e.g., v*, *-release, 1.0.*', id: 'protected_tag_name_input', class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-tag-select-target': 'customInput'
+                = f.label :name, _('Tag pattern'), class: 'block text-sm text-gray-900 mb-1.5', for: 'protected_tag_name_input'
+                = f.text_field :name, placeholder: 'e.g., v*, *-release, 1.0.*', id: 'protected_tag_name_input', class: 'block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', 'data-tag-select-target': 'customInput'
 
             %div
-              = f.label :access_level, _('Allowed to create'), class: 'block text-sm font-medium text-gray-900 mb-1'
-              = f.select :access_level, options_for_select([[_('Developer'), 'developer'], [_('Maintainer'), 'maintainer'], [_('Owner'), 'owner']], 'developer'), {}, { class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' }
+              = f.label :access_level, _('Allowed to create'), class: 'block text-sm text-gray-900 mb-1.5'
+              = f.select :access_level, options_for_select([[_('Developer'), 'developer'], [_('Maintainer'), 'maintainer'], [_('Owner'), 'owner']], 'developer'), {}, { class: 'block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150' }
 
           %div{class: 'flex justify-end pt-3'}
-            = f.submit _('Protect Tag'), class: 'px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors'
+            = f.submit _('Protect Tag'), class: 'inline-flex items-center gap-1 h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
 
   - if protected_tags.any?
-    %div{class: 'border-t border-gray-200 pt-6'}
-      %h3{class: 'text-base font-medium text-gray-900 mb-4'}
+    %div{class: 'border-t border-gray-100 pt-5'}
+      %h3{class: 'text-sm font-semibold text-gray-900 mb-3'}
         = _('Protected Tags (%{count})') % { count: protected_tags.count }
 
       %div{class: 'space-y-3'}
         - protected_tags.each do |protected_tag|
-          %div{class: 'flex items-center justify-between p-4 bg-gray-50 rounded-lg'}
+          %div{class: 'flex items-center justify-between px-3 py-2.5 rounded-md ring-1 ring-inset ring-gray-200 hover:bg-slate-50/50 transition-colors'}
             %div{class: 'flex items-center gap-3'}
               = icon 'tag', class: 'w-4 h-4 text-gray-500'
               %div
@@ -48,11 +48,11 @@
                   · #{_('Create')}
 
             %div{class: 'flex gap-2'}
-              = link_to _('Delete'), namespace_project_settings_protected_tag_path(@project.namespace.parent.full_path, @project.namespace.path, protected_tag), data: { turbo_method: :delete, turbo_confirm: _('Remove protection from %{name}?') % { name: protected_tag.name }, turbo_frame: 'protected_tags_content' }, class: 'px-3 py-1 text-xs font-medium text-red-600 bg-red-50 rounded-md hover:bg-red-100 transition-colors'
+              = link_to _('Delete'), namespace_project_settings_protected_tag_path(@project.namespace.parent.full_path, @project.namespace.path, protected_tag), data: { turbo_method: :delete, turbo_confirm: _('Remove protection from %{name}?') % { name: protected_tag.name }, turbo_frame: 'protected_tags_content' }, class: 'inline-flex items-center h-6 px-2 rounded-md bg-white text-red-600 text-xs font-normal ring-1 ring-inset ring-red-200 hover:bg-red-50 hover:text-red-700 transition-colors duration-150'
   - else
-    %div{class: 'border-t border-gray-200 pt-6'}
+    %div{class: 'border-t border-gray-100 pt-5'}
       %div{class: 'text-center py-8 text-gray-500'}
-        %div{class: 'w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center'}
-          = icon 'tag', class: 'w-8 h-8 text-gray-400'
+        %div{class: 'w-12 h-12 mx-auto mb-3 bg-gray-50 rounded-full flex items-center justify-center'}
+          = icon 'tag', class: 'w-6 h-6 text-gray-400'
         %p{class: 'text-sm font-medium text-gray-700'}= _('No protected tags configured')
         %p{class: 'text-xs text-gray-500'}= _('Add protection rules above to control tag creation')

@@ -3,84 +3,89 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: 'Issues', path: project_issues_path(@project) }, { label: @issue.to_reference, path: issue_path(@issue) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    .issue-details
-      .issue-header.border-b.border-gray-200.pb-4.mb-6
-        .flex.justify-between
-          .flex-1
-            .issue-title-container
-              %h1.text-2xl.font-bold.text-gray-900.mb-2
-                = @issue.title
-              - if @issue.confidential?
-                %span.badge.badge-warning.mb-2= _('Confidential')
-            .issue-meta.text-sm.text-gray-500
-              = _('opened by')
-              %span.text-gray-700= @issue.author.name
-              = time_ago_in_words(@issue.created_at)
-              ago
-              - if @issue.updated_by && @issue.updated_by != @issue.author
-                %span.ml-4
-                  = _('Updated by')
-                  %span.text-gray-700= @issue.updated_by.name
-                  = time_ago_in_words(@issue.updated_at)
-                  ago
-          - if current_user
-            .issue-actions.flex.gap-1.5.items-end
-              = link_to edit_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), class: "inline-flex items-center px-2 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 focus:outline-none focus:ring-1 focus:ring-blue-500" do
-                = icon("pencil", class: "w-3 h-3 mr-1")
-                = _('Edit')
-              - if @issue.opened?
-                = button_to close_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), method: :patch, class: "inline-flex items-center px-2 py-1 text-xs font-medium text-red-700 bg-white border border-red-300 rounded hover:bg-red-50 focus:outline-none focus:ring-1 focus:ring-red-500" do
-                  = icon("x", class: "w-3 h-3 mr-1")
-                  = _('Close')
-              - elsif @issue.closed?
-                = button_to reopen_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), method: :patch, class: "inline-flex items-center px-2 py-1 text-xs font-medium text-green-700 bg-white border border-green-300 rounded hover:bg-green-50 focus:outline-none focus:ring-1 focus:ring-green-500" do
-                  = icon("arrow-clockwise", class: "w-3 h-3 mr-1")
-                  = _('Reopen')
+- project_path = @project.namespace.parent.full_path
+- neutral_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 border-0 cursor-pointer hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
+- card = 'bg-white rounded-lg ring-1 ring-inset ring-gray-200 p-4'
 
-      .issue-content
-        .flex.gap-4
-          .issue-main.flex-1.min-w-0
-            - if @issue.description_html.present?
-              .issue-description.prose.max-w-none.markdown.break-words
-                = @issue.description_html.html_safe
-            - else
-              .no-description.text-gray-500.italic
-                = _('No description provided.')
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full issue-details' }
+    %div{ class: 'issue-header flex items-start justify-between gap-4 pt-2 pb-5 mb-6 border-b border-gray-100' }
+      %div{ class: 'min-w-0' }
+        %h1{ class: 'text-xl font-semibold text-gray-900 break-words' }= @issue.title
+        %div{ class: 'issue-meta flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-sm text-gray-500' }
+          - if @issue.closed?
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-blue-100 text-blue-700' }
+              = icon 'check-circle', class: 'w-3 h-3'
+              = _('Closed')
+          - else
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-emerald-100 text-emerald-700' }
+              = icon 'circle-dashed', class: 'w-3 h-3'
+              = _('Open')
+          - if @issue.confidential?
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-yellow-100 text-yellow-700' }
+              = icon 'eye-slash', class: 'w-3 h-3'
+              = _('Confidential')
+          %span{ class: 'tabular-nums' }= @issue.to_reference
+          %span ·
+          %span
+            = _('opened %{time} ago by') % { time: time_ago_in_words(@issue.created_at) }
+            %span{ class: 'text-gray-700' }= @issue.author.name
+          - if @issue.updated_by && @issue.updated_by != @issue.author
+            %span ·
+            %span
+              = _('updated %{time} ago by') % { time: time_ago_in_words(@issue.updated_at) }
+              %span{ class: 'text-gray-700' }= @issue.updated_by.name
+      - if current_user
+        %div{ class: 'issue-actions flex items-center gap-2 flex-shrink-0' }
+          = link_to edit_namespace_project_issue_path(project_path, @project.path, @issue), class: neutral_button do
+            = icon 'pencil-simple', class: 'w-3.5 h-3.5'
+            = _('Edit')
+          - if @issue.opened?
+            = button_to close_namespace_project_issue_path(project_path, @project.path, @issue), method: :patch, class: neutral_button do
+              = icon 'check-circle', class: 'w-3.5 h-3.5'
+              = _('Close')
+          - elsif @issue.closed?
+            = button_to reopen_namespace_project_issue_path(project_path, @project.path, @issue), method: :patch, class: neutral_button do
+              = icon 'arrow-counter-clockwise', class: 'w-3.5 h-3.5'
+              = _('Reopen')
 
-            = render 'shared/item_links/linked_items', resource: @issue, create_url: namespace_project_issue_links_path(@project.namespace.parent.full_path, @project.path, @issue), search_url: search_links_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue)
+    %div{ class: 'issue-content flex flex-col lg:flex-row gap-8' }
+      %div{ class: 'issue-main flex-1 min-w-0' }
+        - if @issue.description_html.present?
+          .issue-description.prose.prose-sm.max-w-none.markdown.break-words
+            = @issue.description_html.html_safe
+        - else
+          %p{ class: 'no-description text-sm text-gray-500 italic' }= _('No description provided.')
 
-            = render 'shared/activities/timeline', activities: @activities, noteable: @issue
+        = render 'shared/item_links/linked_items', resource: @issue, create_url: namespace_project_issue_links_path(project_path, @project.path, @issue), search_url: search_links_namespace_project_issue_path(project_path, @project.path, @issue)
 
-          .issue-sidebar.w-64.space-y-6
-            .bg-slate-50.p-3.rounded-lg.border.border-slate-200
-              .sidebar-section.mb-3
-                %h4.text-xs.font-semibold.text-slate-900.mb-1.5.tracking-wide= _('Status')
-                - if @issue.closed?
-                  .inline-flex.items-center.px-2.py-1.text-xs.font-medium.text-red-800.bg-red-100.rounded-full
-                    = icon("x", class: "w-3 h-3 mr-1")
-                    = _('Closed')
-                  - if @issue.closed_by
-                    .text-xs.text-slate-600.mt-1
-                      = _('Closed by')
-                      %span.text-slate-700= @issue.closed_by.name
-                      - if @issue.closed_at
-                        = time_ago_in_words(@issue.closed_at)
-                        ago
-                - else
-                  .inline-flex.items-center.px-2.py-1.text-xs.font-medium.text-green-800.bg-green-100.rounded-full
-                    = icon("check-circle", class: "w-3 h-3 mr-1")
-                    = _('Open')
+        = render 'shared/activities/timeline', activities: @activities, noteable: @issue
 
-              - if @issue.due_date
-                .sidebar-section.mb-3
-                  %h4.text-xs.font-semibold.text-slate-900.mb-1.5.tracking-wide= _('Due date')
-                  .text-sm.text-slate-700
-                    = @issue.due_date.strftime("%B %d, %Y")
+      %div{ class: 'issue-sidebar w-full lg:w-72 flex-shrink-0 space-y-3' }
+        %div{ class: card }
+          %h3{ class: 'text-sm font-semibold text-gray-900 mb-2' }= _('Status')
+          - if @issue.closed?
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-blue-100 text-blue-700' }
+              = icon 'check-circle', class: 'w-3 h-3'
+              = _('Closed')
+            - if @issue.closed_by
+              %p{ class: 'text-xs text-gray-500 mt-1.5' }
+                = _('Closed by')
+                %span{ class: 'text-gray-700' }= @issue.closed_by.name
+                - if @issue.closed_at
+                  = _('%{time} ago') % { time: time_ago_in_words(@issue.closed_at) }
+          - else
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-emerald-100 text-emerald-700' }
+              = icon 'circle-dashed', class: 'w-3 h-3'
+              = _('Open')
+          - if @issue.due_date
+            %h3{ class: 'text-sm font-semibold text-gray-900 mt-4 mb-1' }= _('Due date')
+            %p{ class: "inline-flex items-center gap-1 text-sm #{@issue.due_date < Date.current && @issue.opened? ? 'text-red-600' : 'text-gray-700'}" }
+              = icon 'calendar-blank', class: 'w-3.5 h-3.5'
+              = @issue.due_date.strftime("%B %d, %Y")
 
-            = render 'shared/assignees/user_selection_card', resource: @issue, resource_type: 'issue', users: @issue.assignees, field_type: 'assignees', title: 'Assignees', selected_user_ids: @issue.assignee_ids.join(','), avatar_color: 'from-blue-400 to-blue-500', empty_icon: 'user-plus', empty_message: 'No assignees', search_url: search_users_namespace_project_issues_path(@project.namespace.parent.full_path, @project.path), update_url: namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), can_edit: current_user&.can?(:update_issue, @issue)
+        = render 'shared/assignees/user_selection_card', resource: @issue, resource_type: 'issue', users: @issue.assignees, field_type: 'assignees', title: 'Assignees', selected_user_ids: @issue.assignee_ids.join(','), avatar_color: 'from-blue-400 to-blue-500', empty_icon: 'user-plus', empty_message: 'No assignees', search_url: search_users_namespace_project_issues_path(project_path, @project.path), update_url: namespace_project_issue_path(project_path, @project.path, @issue), can_edit: current_user&.can?(:update_issue, @issue)
 
-            = render 'shared/labels/label_selection_card', resource: @issue, resource_type: 'issue', labels: @issue.labels, selected_label_ids: @issue.label_ids.join(','), search_url: search_labels_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), update_url: link_labels_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), unlink_url: unlink_label_namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), can_edit: current_user&.can?(:update_issue, @issue)
+        = render 'shared/labels/label_selection_card', resource: @issue, resource_type: 'issue', labels: @issue.labels, selected_label_ids: @issue.label_ids.join(','), search_url: search_labels_namespace_project_issue_path(project_path, @project.path, @issue), update_url: link_labels_namespace_project_issue_path(project_path, @project.path, @issue), unlink_url: unlink_label_namespace_project_issue_path(project_path, @project.path, @issue), can_edit: current_user&.can?(:update_issue, @issue)
 
-            = render 'shared/epics/epic_selection_card', resource: @issue, resource_type: 'issue', parent: @issue.parent, title: 'Parent Epic', selected_id: @issue.parent_id, search_url: search_epics_namespace_project_issues_path(@project.namespace.parent.full_path, @project.path), update_url: namespace_project_issue_path(@project.namespace.parent.full_path, @project.path, @issue), can_edit: current_user&.can?(:update_issue, @issue)
+        = render 'shared/epics/epic_selection_card', resource: @issue, resource_type: 'issue', parent: @issue.parent, title: 'Parent Epic', selected_id: @issue.parent_id, search_url: search_epics_namespace_project_issues_path(project_path, @project.path), update_url: namespace_project_issue_path(project_path, @project.path, @issue), can_edit: current_user&.can?(:update_issue, @issue)

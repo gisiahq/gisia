@@ -7,4 +7,4 @@
     = render 'shared/markdown_editor', f: f, field: :note, placeholder: _('Write a comment...'), min_height: 'min-h-40', initial_content: '', textarea_id: "editor-#{noteable.class.name.underscore}-#{noteable.id}", upload_url: namespace_project_uploads_path(noteable.project.namespace.parent.full_path, noteable.project.path), upload_prefix: "/-/project/#{noteable.project.id}", members_url: markdown_autocomplete_members_url(noteable), commands_url: markdown_autocomplete_commands_url(noteable)
 
     .flex.justify-end.mt-3
-      = f.submit _('Comment'), class: 'px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md'
+      = f.submit _('Comment'), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'

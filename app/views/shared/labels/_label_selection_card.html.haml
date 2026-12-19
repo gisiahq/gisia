@@ -1,6 +1,6 @@
 - can_edit = local_assigns.fetch(:can_edit) { current_user.present? }
 
-%div{ class: 'bg-white border border-slate-200 rounded-lg p-4', data: { controller: 'label-select-dropdown', 'label-select-dropdown-url-value': search_url, 'label-select-dropdown-unlink-url-value': unlink_url, 'label-select-dropdown-selected-value': selected_label_ids, 'label-select-dropdown-resource-id-value': resource.id, 'label-select-dropdown-resource-type-value': resource_type } }
+%div{ class: 'bg-white rounded-lg ring-1 ring-inset ring-gray-200 p-4', data: { controller: 'label-select-dropdown', 'label-select-dropdown-url-value': search_url, 'label-select-dropdown-unlink-url-value': unlink_url, 'label-select-dropdown-selected-value': selected_label_ids, 'label-select-dropdown-resource-id-value': resource.id, 'label-select-dropdown-resource-type-value': resource_type } }
 
   / Hidden form for updating resource with selected labels
   = form_with url: update_url, local: false, method: :patch, data: { turbo_frame: "#{resource_type}-labels", 'label-select-dropdown-target': 'form' }, class: 'hidden' do |f|
@@ -17,11 +17,11 @@
     = hidden_field_tag :q, '', data: { 'label-select-dropdown-target': 'queryInput' }
 
   / Card header with title and edit button
-  %div{ class: 'mb-3 flex items-center justify-between' }
-    %h3{ class: 'text-sm font-semibold text-slate-900' } Labels
+  %div{ class: 'mb-2 flex items-center justify-between' }
+    %h3{ class: 'text-sm font-semibold text-gray-900' } Labels
     - if can_edit
       %div{ class: 'relative' }
-        %button{ id: 'labels-edit-button', class: 'inline-flex items-center px-2 py-1 text-xs text-blue-600 hover:text-blue-800 hover:bg-blue-50 font-medium rounded transition-colors', data: { action: 'click->label-select-dropdown#toggleDropdown' } }
+        %button{ id: 'labels-edit-button', class: 'inline-flex items-center h-6 px-1.5 text-xs font-normal text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors duration-150', data: { action: 'click->label-select-dropdown#toggleDropdown' } }
           Edit
         = render 'shared/labels/label_search_droplist'
 

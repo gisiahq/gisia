@@ -1,5 +1,6 @@
 %div{ id: "notes-section", class: "mt-8" }
-  %p{ class: 'text-lg font-bold mb-4' } Activities
+  %div{ class: 'pb-2 mb-4 border-b border-gray-100' }
+    %h2{ class: 'text-sm font-semibold text-gray-900' }= _('Activities')
   %div{ id: "notes-list", class: "space-y-4 mb-6" }
     - activities.each do |activity|
       - if activity.note_added? && activity.note

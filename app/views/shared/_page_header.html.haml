@@ -1,0 +1,13 @@
+-# Page header: gradient icon tile, title and subtitle, with optional actions on the right.
+-# Usage: = render layout: 'shared/page_header', locals: { icon: 'git-merge', gradient: 'from-sky-400 to-indigo-600', title: _('Merge Requests'), subtitle: _('...') } do
+-#          (optional action buttons)
+%div{ class: 'flex items-start justify-between gap-4 pt-2 pb-5' }
+  %div{ class: 'flex items-center gap-3 min-w-0' }
+    %div{ class: "w-10 h-10 flex-shrink-0 rounded-lg bg-gradient-to-br #{gradient} text-white ring-1 ring-inset ring-white/15 flex items-center justify-center" }
+      = icon local_assigns[:icon], class: 'w-5 h-5'
+    %div{ class: 'min-w-0' }
+      %h1{ class: 'text-xl font-semibold text-gray-900 truncate' }= title
+      - if local_assigns[:subtitle].present?
+        %p{ class: 'text-sm text-gray-500' }= subtitle
+  %div{ class: 'flex items-center gap-2 flex-shrink-0' }
+    = yield

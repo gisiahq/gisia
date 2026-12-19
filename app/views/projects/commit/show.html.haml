@@ -3,21 +3,21 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Repository'), path: project_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6 rounded-lg' }
-  %div{ class: 'w-full max-w-6xl mx-auto space-y-8' }
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    %div{ class: 'pt-2 pb-5 mb-6 border-b border-gray-100' }
+      %h1{ class: 'text-xl font-semibold text-gray-900 break-words' }= @commit.title
+      %div{ class: 'flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-sm text-gray-500' }
+        %span{ title: @commit.author_name }
+          = render 'shared/user_avatar', user: @commit.author, fallback_name: @commit.author_name, fallback_email: @commit.author_email, size: 20, css_class: 'w-5 h-5 rounded-full'
+        %span{ class: 'font-mono text-xs text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded' }= @commit.short_id
+        %span
+          = _('committed by')
+          %span{ class: 'text-gray-700' }= @commit.author_name
+        %time{ datetime: @commit.committed_date.iso8601 }= _('%{time} ago') % { time: time_ago_in_words(@commit.committed_date) }
+      - if @commit.message.present? && @commit.message.strip != @commit.title
+        %div{ class: 'mt-4 bg-gray-50 ring-1 ring-inset ring-gray-200 rounded-md px-4 py-3' }
+          %p{ class: 'text-sm text-gray-600 whitespace-pre-wrap font-mono leading-relaxed' }= @commit.message
 
-    %p.text-gray-600.border-b
-      = @commit.short_id
-      = " #{_('committed by')} "
-      = link_to @commit.author_name, '#', class: 'font-medium text-slate-600 hover:underline'
-      %time= time_ago_in_words(@commit.committed_date) + ' ago'
-
-    %div{ class: 'space-y-3' }
-      %h1{ class: 'text-xl font-semibold text-slate-900' }
-        = @commit.title
-      - if @commit.message.present?
-        %div{ class: 'bg-slate-50 border border-slate-200 rounded-md px-4 py-3' }
-          %p{ class: 'text-sm text-slate-600 whitespace-pre-wrap font-mono leading-relaxed' }= @commit.message
-
-    %h2.text-sm.text-gray-800.mb-2= _('Changed files')
+    %h2{ class: 'text-sm font-semibold text-gray-900 mb-2' }= _('Changed files')
     = render 'projects/files/diff'

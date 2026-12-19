@@ -1,39 +1,48 @@
 - url = webhook.new_record? ? webhooks_path(project) : namespace_project_settings_webhook_path(project.namespace.parent.full_path, project.namespace.path, webhook)
-= form_with(model: webhook, url: url, local: false, class: 'space-y-6') do |form|
+- field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
+- label_class = 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5'
+
+= form_with(model: webhook, url: url, local: false, class: 'pt-2') do |form|
   - if webhook.errors.any?
-    %div{class: 'bg-red-50 border border-red-200 rounded-lg p-4 mb-6'}
-      %h2{class: 'text-red-800 font-semibold mb-2'}
-        = pluralize(webhook.errors.count, "error")
-        prohibited this webhook from being saved:
-      %ul{class: 'list-disc list-inside text-red-700 text-sm space-y-1'}
+    %div{ class: 'rounded-md ring-1 ring-inset ring-red-200 bg-red-50 p-3' }
+      %h2{ class: 'text-sm font-semibold text-red-800 mb-1' }
+        = n_('%{count} error prohibited this webhook from being saved:', '%{count} errors prohibited this webhook from being saved:', webhook.errors.count) % { count: webhook.errors.count }
+      %ul{ class: 'list-disc list-inside text-red-700 text-sm space-y-0.5' }
         - webhook.errors.full_messages.each do |message|
           %li= message
 
-  %div
-    = form.label :url, class: 'block text-sm font-medium text-gray-900 mb-2'
-    = form.text_field :url, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: 'https://example.com/webhook'
+  = render layout: 'shared/forms/section', locals: { title: webhook.persisted? ? _('Edit webhook') : _('New webhook'), description: _('The URL that receives a POST request when the selected events happen.') } do
+    %div
+      = form.label :url, class: label_class do
+        = icon 'link', class: 'w-4 h-4 text-blue-500'
+        = _('URL')
+      = form.text_field :url, class: "#{field} font-mono", placeholder: 'https://example.com/webhook'
 
-  %div
-    = form.label :name, 'Name (optional)', class: 'block text-sm font-medium text-gray-900 mb-2'
-    = form.text_field :name, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: 'Webhook name'
+    %div
+      = form.label :name, class: label_class do
+        = icon 'text-t', class: 'w-4 h-4 text-indigo-500'
+        = _('Name')
+        %span{class: 'text-gray-400'}= _('(optional)')
+      = form.text_field :name, class: field, placeholder: _('Webhook name')
 
-  %div
-    = form.label :description, 'Description (optional)', class: 'block text-sm font-medium text-gray-900 mb-2'
-    = form.text_area :description, rows: 3, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: 'Webhook description'
+    %div
+      = form.label :description, class: label_class do
+        = icon 'note', class: 'w-4 h-4 text-purple-500'
+        = _('Description')
+        %span{class: 'text-gray-400'}= _('(optional)')
+      = form.text_area :description, rows: 3, class: 'block w-full px-3 py-2 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('Webhook description')
 
-  %div
-    %p{class: 'block text-sm font-medium text-gray-900 mb-3'}
-      Trigger
-    %div{class: 'space-y-3'}
-      %label{class: 'flex items-center gap-3 cursor-pointer'}
-        = form.check_box :push_events, class: 'w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
-        %span{class: 'text-sm text-gray-700'}
-          Branch Push events
-      %label{class: 'flex items-center gap-3 cursor-pointer'}
-        = form.check_box :tag_push_events, class: 'w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
-        %span{class: 'text-sm text-gray-700'}
-          Tag push events
+  = render layout: 'shared/forms/section', locals: { title: _('Trigger'), description: _('Events that send a request to this webhook.') } do
+    %div{ class: 'space-y-2.5' }
+      %label{ class: 'flex items-center gap-2 cursor-pointer' }
+        = form.check_box :push_events, class: 'h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+        = icon 'git-branch', class: 'w-4 h-4 text-blue-500'
+        %span{ class: 'text-sm text-gray-900' }= _('Branch Push events')
+      %label{ class: 'flex items-center gap-2 cursor-pointer' }
+        = form.check_box :tag_push_events, class: 'h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+        = icon 'tag', class: 'w-4 h-4 text-purple-500'
+        %span{ class: 'text-sm text-gray-900' }= _('Tag push events')
 
-  %div{class: 'flex gap-3 pt-4'}
-    = form.submit class: 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium'
-    = link_to 'Cancel', webhooks_path(project), class: 'px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50'
+  = render layout: 'shared/forms/actions' do
+    = form.submit class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+    = link_to _('Cancel'), webhooks_path(project), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'

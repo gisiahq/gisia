@@ -10,25 +10,25 @@
   %div{class: 'space-y-5 mb-6'}
 
     %div
-      = f.label :title, class: 'flex items-center gap-2 text-sm font-medium text-gray-700 mb-2' do
+      = f.label :title, class: 'flex items-center gap-2 text-sm text-gray-700 mb-2' do
         = icon 'tag', class: 'w-4 h-4 text-blue-500'
         = _('Title')
       = f.text_field :title, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', placeholder: 'e.g., My MacBook Pro'
 
     %div
-      = f.label :key, class: 'flex items-center gap-2 text-sm font-medium text-gray-700 mb-2' do
+      = f.label :key, class: 'flex items-center gap-2 text-sm text-gray-700 mb-2' do
         = icon 'key', class: 'w-4 h-4 text-blue-500'
         = _('SSH Key')
       = f.text_area :key, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', rows: 4, placeholder: 'Paste your SSH public key here'
 
     %div
-      = f.label :usage_type, class: 'flex items-center gap-2 text-sm font-medium text-gray-700 mb-2' do
+      = f.label :usage_type, class: 'flex items-center gap-2 text-sm text-gray-700 mb-2' do
         = icon 'gear', class: 'w-4 h-4 text-purple-500'
         = _('Usage Type')
       = f.select :usage_type, options_for_select(@key.class.usage_types.map {|k, v| [k.humanize.titleize, k]}, @key.usage_type), { prompt: _('Select usage type') }, { class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' }
 
     %div
-      = f.label :expires_at, class: 'flex items-center gap-2 text-sm font-medium text-gray-700 mb-2' do
+      = f.label :expires_at, class: 'flex items-center gap-2 text-sm text-gray-700 mb-2' do
         = icon 'calendar', class: 'w-4 h-4 text-orange-500'
         = _('Expires At')
       = f.datetime_local_field :expires_at, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'

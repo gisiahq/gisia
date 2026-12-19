@@ -21,7 +21,7 @@
       = render layout: 'shared/forms/section', locals: { title: _('Basic Configuration'), description: _('Which jobs the runner picks up and how it is described.') } do
 
         %div
-          = f.label :tags, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-0.5' do
+          = f.label :tags, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-0.5' do
             = icon 'tag', class: 'w-4 h-4 text-blue-500'
             = _('Tags')
           %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Add tags to specify jobs that the runner can run.')
@@ -37,12 +37,12 @@
             %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Use the runner for jobs without tags in addition to tagged jobs.')
 
         %div
-          = f.label :description, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+          = f.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
             = icon 'note', class: 'w-4 h-4 text-purple-500'
             = _('Runner description')
           = f.text_field :description, class: field
 
-      = render layout: 'shared/forms/section', locals: { title: _('Advanced Configuration (optional)'), description: _('Pause the runner or limit how long its jobs can run.') } do
+      = render layout: 'shared/forms/section', locals: { title: _('Advanced Configuration'), optional: true, description: _('Pause the runner or limit how long its jobs can run.') } do
 
         %div{class: 'flex items-start gap-2'}
           = f.check_box :paused, class: checkbox
@@ -51,7 +51,7 @@
             %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Stop the runner from accepting new jobs.')
 
         %div
-          = f.label :maximum_timeout, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-0.5' do
+          = f.label :maximum_timeout, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-0.5' do
             = icon 'timer', class: 'w-4 h-4 text-orange-500'
             = _('Maximum job timeout')
           %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Maximum amount of time the runner can run before it terminates.')

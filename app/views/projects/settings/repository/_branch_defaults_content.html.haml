@@ -1,16 +1,16 @@
-%div{class: 'p-6 hidden', 'data-collapsible-target': 'content'}
+%div{class: 'px-4 pb-4 pt-3 border-t border-gray-100 hidden', 'data-collapsible-target': 'content'}
   = form_with model: @namespace_settings, url: namespace_project_settings_repository_path(@project.namespace.parent.full_path, @project.namespace.path), method: :patch, html: { class: 'space-y-4' } do |f|
     %div{class: 'space-y-2'}
-      = f.label :default_branch_name, _('Default branch name'), class: 'block text-sm font-medium text-gray-700'
+      = f.label :default_branch_name, _('Default branch name'), class: 'block text-sm text-gray-900'
       %p{class: 'text-xs text-gray-500 mb-2'}
         = _('Select the default branch from existing branches or leave empty for instance default.')
 
       - if @project.repository.exists? && @project.repository.branch_names.any?
-        = f.select :default_branch_name, options_for_select([[_('Use instance default'), '']] + @project.repository.branch_names.map { |branch| [branch, branch] }, @namespace_settings.default_branch_name), {}, { class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' }
+        = f.select :default_branch_name, options_for_select([[_('Use instance default'), '']] + @project.repository.branch_names.map { |branch| [branch, branch] }, @namespace_settings.default_branch_name), {}, { class: 'block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150' }
       - else
-        = f.text_field :default_branch_name, class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: 'main'
+        = f.text_field :default_branch_name, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: 'main'
         %p{class: 'text-xs text-gray-400 mt-1'}
           = _('Repository has no branches yet. Enter a branch name or leave empty for instance default.')
 
-    %div{class: 'pt-4 border-t border-gray-200'}
-      = f.submit _('Save changes'), class: 'px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors'
+    %div{class: 'pt-4 border-t border-gray-100'}
+      = f.submit _('Save changes'), class: 'inline-flex items-center gap-1 h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'

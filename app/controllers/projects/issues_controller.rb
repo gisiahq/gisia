@@ -18,7 +18,7 @@ class Projects::IssuesController < Projects::ApplicationController
 
   def index
     @issues = IssuesFinder.new(@project, current_user, filter_params).execute
-                          .includes(:author, :updated_by, :closed_by, :labels)
+                          .includes(:author, :updated_by, :closed_by, :labels, :assignees)
                           .page(params[:page])
                           .per(20)
 

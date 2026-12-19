@@ -1,18 +1,18 @@
 - newly_created ||= false
 = turbo_frame_tag "stage-column-#{stage.id}", class: 'flex flex-col flex-1 min-w-40 h-full' do
-  %div{ class: "bg-slate-50 rounded-lg border border-slate-200 h-full flex flex-col#{newly_created ? ' bg-green-50 border-green-200 shadow-[0_0_0_3px_rgba(34,197,94,0.3)]' : ''}", id: (stage.closed? ? 'closed-stage' : nil) }
+  %div{ class: "rounded-lg h-full flex flex-col #{newly_created ? 'bg-green-50 ring-2 ring-inset ring-green-300' : 'bg-gray-50 ring-1 ring-inset ring-gray-200'}", id: (stage.closed? ? 'closed-stage' : nil) }
     = render 'projects/boards/stage_header', stage: stage, issues: issues, can_edit_board: @can_edit_board
     - if @show_edit_form
       = render 'projects/stages/labels_edit_card', stage: stage, board: @board, project: @project, selected_label_ids: stage.label_ids
     - else
       = turbo_frame_tag "stage-labels-card-#{stage.id}"
-    %div{ class: 'flex-1 overflow-y-auto p-3 space-y-3 min-h-0', data: { 'stage-id': stage.id, action: 'dragover->board-drag#dragOver dragleave->board-drag#dragLeave drop->board-drag#drop' } }
+    %div{ class: 'flex-1 overflow-y-auto p-2 space-y-2 min-h-0 rounded-b-lg transition-colors', data: { 'stage-id': stage.id, action: 'dragover->board-drag#dragOver dragleave->board-drag#dragLeave drop->board-drag#drop' } }
       - if issues.any?
         - issues.each do |issue|
           = render 'shared/work_item_card', work_item: issue
       - else
-        %div{ class: 'flex items-center justify-center py-8 text-slate-500 text-sm' }
-          No issues
+        %div{ class: 'flex items-center justify-center py-8 text-gray-400 text-xs' }
+          = _('No issues')
     - proj = local_assigns[:project] || @project
     = form_with url: move_stage_namespace_project_issue_path(proj.namespace.parent.full_path, proj.path, 0), local: true, id: "move-stage-form-#{stage.id}", class: 'hidden' do |f|
       = f.hidden_field :from_stage_id, value: ''

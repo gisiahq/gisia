@@ -1,92 +1,33 @@
+- chip = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-xs font-normal max-w-56'
 - if @pipelines.any?
-  %div{ class: 'bg-white overflow-hidden' }
-    - @pipelines.each_with_index do |pipeline, index|
-      - status_colors = { 'success' => 'bg-emerald-50 text-emerald-600 border-emerald-200', 'failed' => 'bg-rose-50 text-rose-600 border-rose-200', 'running' => 'bg-blue-50 text-blue-600 border-blue-200', 'pending' => 'bg-amber-50 text-amber-600 border-amber-200' }
-      - badge_colors = { 'success' => 'bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20', 'failed' => 'bg-rose-500/10 text-rose-700 ring-1 ring-rose-500/20', 'running' => 'bg-blue-500/10 text-blue-700 ring-1 ring-blue-500/20', 'pending' => 'bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20' }
-
-      %div{ class: "group flex items-center gap-4 px-6 py-4 hover:bg-slate-50/50 transition-all duration-200 #{'border-t border-slate-100' if index > 0}" }
-        / Status icon - fixed width
-        %div{ class: 'flex-shrink-0 w-10' }
-          %div{ class: "w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 #{status_colors.fetch(pipeline.status, 'bg-slate-50 text-slate-500 border-slate-200')}" }
-            - case pipeline.status
-            - when 'success'
-              = icon 'check', class: 'w-4 h-4 font-medium'
-            - when 'running'
-              = icon 'approximate-equals', class: 'w-4 h-4 font-medium'
-            - when 'failed'
-              = icon 'x', class: 'w-4 h-4 font-medium'
-            - when 'pending'
-              = icon 'hourglass-medium', class: 'w-4 h-4 font-medium'
-            - else
-              = icon 'minus', class: 'w-4 h-4 font-medium'
-
-        / Main content area - takes remaining space
+  %div{ class: '@container bg-white' }
+    - @pipelines.each do |pipeline|
+      %div{ class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
         %div{ class: 'flex-1 min-w-0' }
-          / Pipeline title and commit hash
-          %div{ class: 'flex items-center gap-3 mb-1' }
-            %h3{ class: 'text-base font-semibold text-slate-900 truncate' }
-              = link_to pipeline_title(pipeline), pipeline_jobs_path(pipeline), class: 'hover:text-blue-600 transition-colors duration-200'
-            - if pipeline.sha
-              = link_to pipeline.sha[0..7], namespace_project_commit_path(@project.namespace.parent.full_path, @project.path, pipeline.sha), class: 'font-mono text-slate-700 px-2 py-0.5 text-xs font-medium flex-shrink-0 hover:bg-gray-100 rounded transition-colors', target: '_blank'
-
-          / Metadata row
-          %div{ class: 'flex items-center gap-4 text-sm' }
-            %div{ class: 'flex items-center gap-1.5 text-slate-500' }
-              = icon 'clock', class: 'w-3.5 h-3.5'
-              %span{class: 'text-xs'}
-                = _('%{time} ago') % { time: time_ago_in_words(pipeline.created_at) }
-
+          %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
+            = link_to pipeline_title(pipeline), pipeline_jobs_path(pipeline), class: 'text-sm font-medium text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+            = render 'shared/ci_status', status: pipeline.status
             - if pipeline.merge_request?
-              %div{ class: 'flex items-center gap-1.5' }
-                %span{ class: 'px-2 py-0.5 bg-violet-50 text-violet-700 rounded-md text-xs font-medium' } Merge Request
-                %div{ class: 'flex items-center gap-1 px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium' }
-                  = icon 'git-branch', class: 'w-3 h-3'
-                  %span= pipeline.ref
-            - elsif pipeline.tag?
-              %div{ class: 'flex items-center gap-1.5' }
-                %span{ class: 'px-2 py-0.5 bg-slate-50 text-slate-700 rounded-md text-xs font-medium' } Tag
-                %div{ class: 'flex items-center gap-1 px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium' }
-                  = icon 'tag', class: 'w-3 h-3'
-                  %span= pipeline.ref
-            - else
-              %div{ class: 'flex items-center gap-1.5' }
-                %span{ class: 'px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium' } Branch
-                %div{ class: 'flex items-center gap-1 px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium' }
-                  = icon 'git-branch', class: 'w-3 h-3'
-                  %span= pipeline.ref
-
+              %span{ class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-violet-100 text-violet-700' }= _('Merge Request')
             - if pipeline.protected?
-              %div{ class: 'flex items-center gap-1 px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium' }
+              %span{ class: 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-normal bg-gray-100 text-gray-600' }
                 = icon 'shield', class: 'w-3 h-3'
-                %span Protected
-
-        / Status badge - fixed width
-        %div{ class: 'flex-shrink-0 w-20' }
-          %span{ class: "inline-flex items-center justify-center w-full px-2 py-1 text-xs font-semibold rounded-lg #{badge_colors.fetch(pipeline.status, 'bg-slate-500/10 text-slate-700 ring-1 ring-slate-500/20')}" }
-            = pipeline.status.titleize
-
-        / User info - fixed width
-        %div{ class: 'flex-shrink-0 w-24' }
-          %div{ class: 'flex items-center gap-2' }
-            - if pipeline.user&.avatar&.present?
-              = image_tag pipeline.user.avatar_url, class: 'w-6 h-6 rounded-full object-cover ring-1 ring-white shadow-sm flex-shrink-0'
-            - else
-              %div{ class: 'w-6 h-6 rounded-full bg-gradient-to-br from-slate-400 to-slate-500 flex items-center justify-center text-xs font-bold text-white shadow-sm flex-shrink-0' }
-                = pipeline.user&.name&.first&.upcase || '?'
-            %span{ class: 'text-xs text-slate-600 truncate' }
-              = pipeline.user&.name || 'Unknown'
-
-        / Actions - always visible
-        %div{ class: 'flex-shrink-0 w-24' }
-          %div{ class: 'flex items-center gap-1 justify-end' }
-            = link_to pipeline_jobs_path(pipeline), class: 'inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-all duration-200' do
-              = icon 'eye', class: 'w-3.5 h-3.5'
-              %span View
+                = _('Protected')
+          %div{ class: 'flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1 text-xs text-gray-500' }
+            %span{ class: chip, title: pipeline.ref }
+              = icon(pipeline.tag? ? 'tag' : 'git-branch', class: 'w-3 h-3 flex-shrink-0')
+              %span{ class: 'truncate' }= pipeline.ref
+            - if pipeline.sha
+              = link_to pipeline.sha[0..7], namespace_project_commit_path(@project.namespace.parent.full_path, @project.path, pipeline.sha), class: 'font-mono text-gray-600 hover:text-gray-900 hover:underline'
+            %span ·
+            %span= _('%{time} ago') % { time: time_ago_in_words(pipeline.created_at) }
+            - if pipeline.user
+              %span ·
+              %span{ class: 'text-gray-700' }= pipeline.user.name
 
 - else
-  %div{ class: 'text-center py-16 bg-slate-50' }
-    %div{ class: 'mx-auto w-16 h-16 flex items-center justify-center rounded-2xl bg-slate-100 mb-6 shadow-sm' }
-      = icon 'git-branch', class: 'w-8 h-8 text-slate-400'
-    %h3{ class: 'text-lg font-semibold text-slate-900 mb-2' } No pipelines yet
-    %p{ class: 'text-slate-500 max-w-sm mx-auto leading-relaxed' }
-      Pipelines will appear here once you start running CI/CD workflows for this project.
+  %div{ class: 'text-center py-16' }
+    %div{ class: 'w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center mx-auto mb-4' }
+      = icon 'git-branch', class: 'w-8 h-8 text-amber-500'
+    %h3{ class: 'text-lg font-medium text-gray-900 mb-2' }= _('No pipelines yet')
+    %p{ class: 'text-gray-500 max-w-sm mx-auto' }= _('Pipelines will appear here once you start running CI/CD workflows for this project.')

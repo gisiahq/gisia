@@ -1,15 +1,18 @@
-%div{ class: 'bg-gray-50 rounded-lg p-4 mb-6' }
-  = form_tag url, method: :get, local: true, class: 'flex flex-wrap gap-4 items-end' do
-    %div{ class: 'flex-1 min-w-64' }
-      = label_tag :search, search_label, class: 'block text-sm font-medium text-gray-700 mb-1'
-      = text_field_tag :search, params[:search], placeholder: search_placeholder, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', onkeypress: 'if(event.key==="Enter"){this.form.submit();}'
-    
+- field = 'h-9 rounded-md border-0 ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
+%div{ class: 'mb-2' }
+  = form_tag url, method: :get, local: true, class: 'flex flex-wrap items-center gap-2' do
+    %div{ class: 'relative flex-1 min-w-64' }
+      = label_tag :search, search_label, class: 'sr-only'
+      = icon 'magnifying-glass', class: 'w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none'
+      = text_field_tag :search, params[:search], placeholder: search_placeholder, class: "#{field} w-full pl-8 pr-3 placeholder:text-gray-400", onkeypress: 'if(event.key==="Enter"){this.form.submit();}'
+
     - if defined?(statuses) && statuses.present?
-      %div{ class: 'min-w-32' }
-        = label_tag :status, 'Status', class: 'block text-sm font-medium text-gray-700 mb-1'
-        = select_tag :status, options_from_collection_for_select([['All Statuses', '']] + statuses.map{|s| [s.humanize, s]}, :second, :first, params[:status]), class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', onchange: 'this.form.submit();'
-    
+      = label_tag :status, _('Status'), class: 'sr-only'
+      = select_tag :status, options_from_collection_for_select([[_('All Statuses'), '']] + statuses.map{|s| [s.humanize, s]}, :second, :first, params[:status]), class: "#{field} w-40 pl-3 pr-8", onchange: 'this.form.submit();'
+
     - if defined?(refs) && refs.present?
-      %div{ class: 'min-w-32' }
-        = label_tag :ref, 'Branch/Tag', class: 'block text-sm font-medium text-gray-700 mb-1'
-        = select_tag :ref, options_from_collection_for_select([['All Refs', '']] + refs.map{|r| [r, r]}, :second, :first, params[:ref]), class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', onchange: 'this.form.submit();'
+      = label_tag :ref, _('Branch/Tag'), class: 'sr-only'
+      = select_tag :ref, options_from_collection_for_select([[_('All Refs'), '']] + refs.map{|r| [r, r]}, :second, :first, params[:ref]), class: "#{field} w-48 pl-3 pr-8", onchange: 'this.form.submit();'
+
+    - if params.values_at(:search, :status, :ref).any?(&:present?) && local_assigns[:clear_url]
+      = link_to _('Clear filters'), clear_url, class: 'text-sm text-gray-500 hover:text-gray-900 px-1'

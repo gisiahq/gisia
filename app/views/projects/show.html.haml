@@ -2,68 +2,56 @@
   - nodes = project_breadcrumb_nodes(@project)
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    %div{ class: 'flex justify-between items-start mb-6' }
-      %div{ class: 'flex-1 min-w-0' }
-        %div{ class: 'flex items-center gap-3 mb-2' }
-          %div{ class: 'w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center' }
-            = icon 'folder', class: 'w-5 h-5 text-blue-600'
-          %div
-            %h1{ class: 'text-2xl font-semibold text-gray-900' }
-              = @project.name
-            - if @project.description.present?
-              %p{ class: 'text-sm text-gray-600 mt-1' }
-                = @project.description
-            - else
-              %p{ class: 'text-sm text-gray-500 mt-1' }
-                = @project.name
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    = render layout: 'shared/page_header', locals: { icon: 'folder', gradient: 'from-cyan-400 to-cyan-600', title: @project.name, subtitle: @project.description.presence || @project.full_path } do
+      - nil
 
-    %div{ class: 'grid grid-cols-1 lg:grid-cols-4 gap-6' }
-      %div{ class: 'lg:col-span-3' }
+    %div{ class: 'flex flex-col lg:flex-row gap-6' }
+      %div{ class: 'flex-1 min-w-0' }
         = render 'files'
 
-      %div{ class: 'lg:col-span-1' }
-        %div{ class: 'bg-white border border-slate-200 rounded-lg p-4' }
-          %h3{ class: 'text-base font-semibold text-gray-900 mb-4' }
+      %div{ class: 'w-full lg:w-72 flex-shrink-0' }
+        %div{ class: 'bg-white rounded-lg ring-1 ring-inset ring-gray-200 p-4' }
+          %h3{ class: 'text-sm font-semibold text-gray-900 mb-3' }
             = _('Project Info')
 
           %div{ class: 'space-y-4' }
             %div{ data: { controller: 'copy' } }
               %div{ class: 'flex items-center gap-2' }
-                %input{ type: 'text', value: @project.ssh_url_to_repo, readonly: true, class: 'flex-1 px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-md font-mono text-gray-700 min-w-0', data: { copy_target: 'input' } }
-                %button{ class: 'px-2 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors flex-shrink-0', data: { action: 'click->copy#copy', copy_target: 'button' } }
+                %input{ type: 'text', value: @project.ssh_url_to_repo, readonly: true, class: 'flex-1 h-8 px-2.5 text-xs bg-gray-50 border-0 ring-1 ring-inset ring-gray-200 rounded-md font-mono text-gray-700 min-w-0 focus:outline-none focus:ring-2 focus:ring-blue-500', data: { copy_target: 'input' } }
+                %button{ class: 'inline-flex items-center h-8 px-2.5 text-xs font-normal text-gray-600 bg-white ring-1 ring-inset ring-gray-300 border-0 rounded-md cursor-pointer hover:text-gray-900 hover:ring-gray-500 transition-colors flex-shrink-0', data: { action: 'click->copy#copy', copy_target: 'button' } }
                   = _('Copy')
 
-            %div{ class: 'space-y-3 pt-2 border-t border-gray-200' }
+            %div{ class: 'space-y-3 pt-2 border-t border-gray-100' }
               %div{ class: 'flex justify-between items-center' }
-                %span{ class: 'text-sm text-gray-600' }
+                %span{ class: 'text-sm text-gray-500' }
                   = _('Project ID:')
-                %span{ class: 'text-sm text-gray-900 font-medium' }
+                %span{ class: 'text-sm text-gray-900' }
                   = @project.id
 
               %div{ class: 'flex justify-between items-center' }
-                %span{ class: 'text-sm text-gray-600' }
+                %span{ class: 'text-sm text-gray-500' }
                   = _('Created on:')
-                %span{ class: 'text-sm text-gray-900 font-medium' }
+                %span{ class: 'text-sm text-gray-900' }
                   = @project.created_at.strftime('%b %d, %Y')
 
               %div{ class: 'flex justify-between items-center' }
-                %span{ class: 'text-sm text-gray-600' }
+                %span{ class: 'text-sm text-gray-500' }
                   = _('Visibility:')
-                %span{ class: 'text-sm text-gray-900 font-medium' }
+                %span{ class: 'text-sm text-gray-900' }
                   = @project.namespace.visibility
 
-            %div{ class: 'pt-3 border-t border-gray-200', data: { controller: 'copy' } }
-              %p{ class: 'text-xs font-bold text-gray-700 mb-1' }
+            %div{ class: 'pt-3 border-t border-gray-100', data: { controller: 'copy' } }
+              %p{ class: 'text-xs font-medium text-gray-700 mb-1.5' }
                 = _('AI Skills')
               %div{ class: 'flex items-center gap-2' }
                 - skill_text = if @project.namespace.public?
                   - "Read #{request.base_url}/#{@project.full_path}/-/skills.md and follow the instructions"
                 - else
                   - "Read the project skill and download all skills by running: `curl -s #{request.base_url}/#{@project.full_path}/-/skills.md -H \"PRIVATE-TOKEN: YOUR_PERSONAL_ACCESS_TOKEN\"`"
-                %input{ type: 'text', value: skill_text, readonly: true, class: 'flex-1 px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-md font-mono text-gray-700 min-w-0', data: { copy_target: 'input' } }
-                %button{ class: 'px-2 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors flex-shrink-0', data: { action: 'click->copy#copy', copy_target: 'button' } }
+                %input{ type: 'text', value: skill_text, readonly: true, class: 'flex-1 h-8 px-2.5 text-xs bg-gray-50 border-0 ring-1 ring-inset ring-gray-200 rounded-md font-mono text-gray-700 min-w-0 focus:outline-none focus:ring-2 focus:ring-blue-500', data: { copy_target: 'input' } }
+                %button{ class: 'inline-flex items-center h-8 px-2.5 text-xs font-normal text-gray-600 bg-white ring-1 ring-inset ring-gray-300 border-0 rounded-md cursor-pointer hover:text-gray-900 hover:ring-gray-500 transition-colors flex-shrink-0', data: { action: 'click->copy#copy', copy_target: 'button' } }
                   = _('Copy')
               %p{ class: 'text-xs text-gray-500 mt-2' }
                 = _('Tip: send this to your bot to enable project operations')

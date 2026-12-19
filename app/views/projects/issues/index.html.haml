@@ -1,91 +1,108 @@
 - content_for :title, _('Issues')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Issues', path: project_issues_path(@project) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Issues'), path: project_issues_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
+- closed_tab = params[:status] == 'closed'
+- filtered = params.values_at(:search, :author, :assignee, :label).any?(&:present?)
+- show_empty_state = @issues.blank? && !filtered
+- tab_base = 'inline-flex items-center gap-1.5 h-9 -mb-px border-b-2 text-sm transition-colors duration-150'
+- tab_active = "#{tab_base} border-gray-900 text-gray-900 font-medium"
+- tab_idle = "#{tab_base} border-transparent text-gray-500 font-normal hover:text-gray-900"
+- count_class = 'px-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-normal tabular-nums'
 
-    %div{ class: 'border-b border-slate-200 mb-6' }
-      %div{ class: 'flex items-center justify-between' }
-        %nav{ class: 'flex space-x-8' }
-          - opened_class = (params[:status].blank? || params[:status] == 'opened') ? 'border-b-2 border-blue-600 pb-4 px-1 text-sm font-medium text-blue-600' : 'border-b-2 border-transparent pb-4 px-1 text-sm font-medium text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors'
-          = link_to project_issues_path(@project, status: 'opened'), class: opened_class do
-            = _('Open')
-            %span{ class: 'ml-2 px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-xs font-medium' }= @opened_count
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full' }
 
-          - closed_class = params[:status] == 'closed' ? 'border-b-2 border-blue-600 pb-4 px-1 text-sm font-medium text-blue-600' : 'border-b-2 border-transparent pb-4 px-1 text-sm font-medium text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors'
-          = link_to project_issues_path(@project, status: 'closed'), class: closed_class do
-            = _('Closed')
-            %span{ class: 'ml-2 px-2 py-0.5 bg-slate-100 text-slate-500 rounded-full text-xs font-medium' }= @closed_count
+    %div{ class: 'pt-2 pb-5' }
+      %div{ class: 'flex items-center gap-3' }
+        %div{ class: 'w-10 h-10 flex-shrink-0 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 text-white ring-1 ring-inset ring-white/15 flex items-center justify-center' }
+          = icon 'note', class: 'w-5 h-5'
+        %div{ class: 'min-w-0' }
+          %h1{ class: 'text-xl font-semibold text-gray-900' }= _('Issues')
+          %p{ class: 'text-sm text-gray-500' }= _('Track tasks, bugs, and feature requests')
 
-        - if @issues&.any?
-          %div{ class: 'pb-2' }
-            - if current_user
-              = link_to new_project_issue_path(@project), class: 'inline-flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition-all duration-200' do
-                = icon 'plus', class: 'w-4 h-4'
-                %span= _('New issue')
+    %div{ class: 'flex items-center justify-between border-b border-gray-100 mb-4' }
+      %nav{ class: 'flex items-center gap-6' }
+        = link_to project_issues_path(@project, status: 'opened'), class: closed_tab ? tab_idle : tab_active do
+          = _('Open')
+          %span{ class: count_class }= @opened_count
+        = link_to project_issues_path(@project, status: 'closed'), class: closed_tab ? tab_active : tab_idle do
+          = _('Closed')
+          %span{ class: count_class }= @closed_count
+      - if current_user && !show_empty_state
+        = link_to new_project_issue_path(@project), class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 mb-1 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+          = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+          = _('New issue')
 
-    %div{ class: 'bg-gray-50 rounded-lg p-4 mb-6' }
-      %div{ class: 'relative',
-            data: { controller: 'search-token',
-                    search_token_status_options_value: ['Open', 'Closed'].to_json,
-                    search_token_label_options_value: @label_options.map(&:title).to_json,
-                    search_token_author_options_value: @user_options.map(&:username).to_json,
-                    search_token_assignee_options_value: @user_options.map(&:username).to_json,
-                    search_token_sort_scopes_value: @sort_scopes.to_json,
-                    search_token_initial_value: { status: params[:status], label: Array(params[:label]), author: params[:author], assignee: params[:assignee], sort: params[:sort], search: params[:search] }.to_json } }
-        = form_tag project_issues_path(@project), method: :get, local: true, data: { search_token_target: 'form' } do
-          %div{ data: { search_token_target: 'hiddenFields' } }
-          %div{ class: 'flex flex-wrap gap-2 items-center border border-gray-300 rounded-lg px-3 py-2 bg-white focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500',
-                data: { search_token_target: 'box' } }
-            %input{ type: 'text', autocomplete: 'off', placeholder: _('Search or filter issues...'),
-                    class: 'flex-1 min-w-[120px] outline-none text-sm px-1 py-0.5 bg-transparent',
-                    data: { search_token_target: 'input',
-                            action: 'focus->search-token#open click->search-token#open input->search-token#onInput keydown->search-token#onKeydown' } }
-        %div{ class: 'hidden absolute left-0 right-0 top-full mt-1 z-10 bg-white border border-slate-200 rounded-lg shadow-lg max-h-64 overflow-y-auto',
-              data: { search_token_target: 'dropdown' } }
+    %div{ class: 'relative mb-2',
+          data: { controller: 'search-token',
+                  search_token_status_options_value: ['Open', 'Closed'].to_json,
+                  search_token_label_options_value: @label_options.map(&:title).to_json,
+                  search_token_author_options_value: @user_options.map(&:username).to_json,
+                  search_token_assignee_options_value: @user_options.map(&:username).to_json,
+                  search_token_sort_scopes_value: @sort_scopes.to_json,
+                  search_token_initial_value: { status: params[:status], label: Array(params[:label]), author: params[:author], assignee: params[:assignee], sort: params[:sort], search: params[:search] }.to_json } }
+      = form_tag project_issues_path(@project), method: :get, local: true, data: { search_token_target: 'form' } do
+        %div{ data: { search_token_target: 'hiddenFields' } }
+        %div{ class: 'flex flex-wrap gap-1.5 items-center min-h-9 px-3 py-1 rounded-md bg-white ring-1 ring-inset ring-gray-200 hover:ring-gray-300 focus-within:ring-2 focus-within:ring-blue-500 transition-colors duration-150',
+              data: { search_token_target: 'box' } }
+          = icon 'magnifying-glass', class: 'w-3.5 h-3.5 text-gray-400 flex-shrink-0'
+          %input{ type: 'text', autocomplete: 'off', placeholder: _('Search or filter issues...'), 'aria-label': _('Search or filter issues'),
+                  class: 'flex-1 min-w-[120px] p-0 border-0 bg-transparent text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0',
+                  data: { search_token_target: 'input',
+                          action: 'focus->search-token#open click->search-token#open input->search-token#onInput keydown->search-token#onKeydown' } }
+      %div{ class: 'hidden absolute left-0 right-0 top-full mt-1 z-10 bg-white border border-gray-200 rounded-lg max-h-64 overflow-y-auto',
+            data: { search_token_target: 'dropdown' } }
 
     - if @issues&.any?
-      %div{ class: 'space-y-0' }
-        - @issues.each_with_index do |issue, index|
-          %div{ class: "group flex items-start gap-4 px-6 py-2 hover:bg-slate-50/50 transition-all duration-200 #{'border-t border-slate-100' if index > 0}" }
+      %div{ class: '@container space-y-0 bg-white' }
+        - @issues.each do |issue|
+          - updated_text = _('Updated %{time} ago') % { time: time_ago_in_words(issue.updated_at) }
+          - updated_title = format_datetime(issue.updated_at, current_user)
+          %div{ id: "issue-#{issue.id}", class: 'group flex items-start gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
             %div{ class: 'flex-1 min-w-0' }
-              %div{ class: 'mb-2' }
-                %h3{ class: 'text-base font-semibold text-slate-900 hover:text-blue-600 transition-colors cursor-pointer' }
-                  = link_to issue.title, issue_path(issue), class: 'hover:text-blue-600 transition-colors'
-                  - if issue.confidential?
-                    %span{ class: 'ml-2 px-2 py-0.5 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium' }= _('Confidential')
-
-              - if issue.description.present?
-                %p{ class: 'text-sm text-slate-600 mb-3 line-clamp-2' }= truncate(strip_markdown(issue.description), length: 120)
-
-              %div{ class: 'flex items-center gap-4 text-sm mb-3' }
+              %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
+                = link_to issue.title, issue_path(issue), title: issue.description.present? ? truncate(strip_markdown(issue.description), length: 200) : issue.title, class: 'text-sm text-gray-800 hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+                - if issue.confidential?
+                  %span{ class: 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-normal bg-yellow-100 text-yellow-700 flex-shrink-0' }
+                    = icon 'eye-slash', class: 'w-2.5 h-2.5'
+                    = _('Confidential')
+                - issue.labels.each do |label|
+                  - link_params = { label: [label.title] }
+                  - link_params[:search] = params[:search] if params[:search].present?
+                  = link_to label.title, namespace_project_issues_path(@project.namespace.parent.full_path, @project.path, link_params), id: "issue_#{issue.id}_label_#{label.id}", class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal hover:opacity-80 transition-opacity flex-shrink-0', style: "background-color: #{label.color}20; color: #{label.color}"
+              %div{ class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500' }
+                %span{ class: 'tabular-nums' }= issue.to_reference
+                %span ·
                 = render 'meta', issuable: issue
-
                 - if issue.due_date
-                  %div{ class: 'flex items-center gap-1 text-slate-500' }
-                    = icon 'calendar', class: 'w-3 h-3'
-                    %span= _('due %{date}') % { date: issue.due_date.strftime("%b %d, %Y") }
+                  %span ·
+                  %span{ class: "inline-flex items-center gap-1 #{issue.due_date < Date.current && issue.opened? ? 'text-red-600' : ''}" }
+                    = icon 'calendar-blank', class: 'w-3 h-3'
+                    = _('due %{date}') % { date: issue.due_date.strftime("%b %d, %Y") }
 
-              - if issue.labels.any?
-                %div{ class: 'flex flex-wrap gap-2' }
-                  - issue.labels.each do |label|
-                    - link_params = { label: [label.title] }
-                    - link_params[:search] = params[:search] if params[:search].present?
-                    = link_to namespace_project_issues_path(@project.namespace.parent.full_path, @project.path, link_params), id: "issue_#{issue.id}_label_#{label.id}", class: 'inline-flex items-center px-2 py-1 rounded-full text-xs font-medium hover:opacity-80 transition-opacity', style: "background-color: #{label.color}20; color: #{label.color}" do
-                      = label.title
+            %div{ class: 'hidden @4xl:flex w-20 flex-shrink-0 justify-end -space-x-1.5 pt-0.5' }
+              - issue.assignees.first(3).each do |assignee|
+                %span{ title: assignee.name }
+                  = render 'shared/user_avatar', user: assignee, size: 20, css_class: 'w-5 h-5 rounded-full ring-2 ring-white'
+
+            %time{ class: 'hidden @4xl:block w-48 flex-shrink-0 pt-0.5 text-right text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: issue.updated_at.iso8601, title: updated_title }= updated_text
 
       = render 'shared/pagination', collection: @issues, url_params: @pagination_params, turbo_frame: nil
 
+    - elsif filtered
+      %div{ class: 'text-center py-16' }
+        %p{ class: 'text-gray-500 mb-4' }= _('No matching issues.')
+        = link_to _('Clear filters'), project_issues_path(@project, status: params[:status]), class: 'text-sm font-medium text-blue-600 hover:text-blue-700'
+
     - else
-      %div{ class: 'text-center py-16 bg-white border border-slate-200 rounded-lg' }
-        %div{ class: 'mx-auto w-16 h-16 flex items-center justify-center rounded-2xl bg-slate-100 mb-6' }
-          = icon 'note', class: 'w-8 h-8 text-slate-400'
-        %h3{ class: 'text-lg font-semibold text-slate-900 mb-2' }= _('Track tasks, bugs, and feature requests with ease')
-        %p{ class: 'text-slate-500 max-w-sm mx-auto leading-relaxed mb-6' }
-          = _('Organize your workflow and track progress effectively.')
+      %div{ class: 'text-center py-16' }
+        %div{ class: 'w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-4' }
+          = icon 'note', class: 'w-8 h-8 text-emerald-400'
+        %h3{ class: 'text-lg font-medium text-gray-900 mb-2' }= _('Track tasks, bugs, and feature requests with ease')
+        %p{ class: 'text-gray-500 mb-6' }= _('Organize your workflow and track progress effectively.')
         - if current_user
-          = link_to new_project_issue_path(@project), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200' do
-            = icon 'plus', class: 'w-4 h-4'
-            %span= _('New issue')
+          = link_to new_project_issue_path(@project), class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 transition-colors duration-150' do
+            = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+            = _('New issue')

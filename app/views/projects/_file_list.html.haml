@@ -1,24 +1,24 @@
 - if @files.any?
   %div{ class: 'rounded-md overflow-hidden' }
     - @files.each_with_index do |file, index|
-      %div{ class: "flex justify-between items-center px-4 py-3 hover:bg-slate-50 transition-colors duration-150 #{'border-b border-slate-100' if index < @files.length - 1}" }
-        %div{ class: 'flex items-center space-x-3' }
+      %div{ class: "flex justify-between items-center gap-4 px-3 py-2 hover:bg-slate-50/50 transition-colors duration-150 #{'border-b border-gray-100' if index < @files.length - 1}" }
+        %div{ class: 'flex items-center gap-2.5 min-w-0' }
           - path = "/#{@path}" if @path.present? && @path != '/'
           - if file.type == :tree
             - file_url = namespace_project_tree_url(@project.namespace.parent.full_path, @project.path, "#{@current_ref}#{path}/#{file.name}", ref_type: @ref_type)
-            = icon('folder', class: 'w-4 h-4 text-blue-500')
+            = icon('folder', class: 'w-4 h-4 text-sky-500 flex-shrink-0')
           - else
             - file_url = namespace_project_blob_url(@project.namespace.parent.full_path, @project.path, "#{@current_ref}#{path}/#{file.name}", ref_type: @ref_type)
-            = icon('file-text', class: 'w-4 h-4 text-slate-400')
-          = link_to file.name, file_url, 'data-turbo': false, class: 'text-sm font-medium text-slate-900 hover:text-blue-600 hover:underline transition-colors'
-        %div{ class: 'text-xs text-slate-500' }
+            = icon('file', class: 'w-4 h-4 text-gray-400 flex-shrink-0')
+          = link_to file.name, file_url, 'data-turbo': false, class: 'text-sm text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+        %div{ class: 'text-xs text-gray-500 whitespace-nowrap tabular-nums' }
           - current_log = @logs[file.name]
-          = time_ago_in_words(current_log['commit']['committed_date']) + ' ago'
+          = _('%{time} ago') % { time: time_ago_in_words(current_log['commit']['committed_date']) }
 - else
-  %div{ class: 'text-center py-12 bg-slate-50 rounded-lg' }
-    %div{ class: 'mx-auto w-16 h-16 flex items-center justify-center rounded-2xl bg-slate-100 mb-6' }
-      = icon 'folder', class: 'w-8 h-8 text-slate-400'
-    %h3{ class: 'text-lg font-semibold text-slate-900 mb-2' }
+  %div{ class: 'text-center py-12' }
+    %div{ class: 'w-12 h-12 rounded-full bg-cyan-50 flex items-center justify-center mx-auto mb-3' }
+      = icon 'folder', class: 'w-6 h-6 text-cyan-500'
+    %h3{ class: 'text-sm font-medium text-gray-900 mb-1' }
       = _('No files found')
-    %p{ class: 'text-slate-500' }
+    %p{ class: 'text-sm text-gray-500' }
       = _('This directory appears to be empty.')

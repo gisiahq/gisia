@@ -2,66 +2,54 @@
   - nodes = [{ label: 'Your work', path: '/' }, { label: 'Projects', path: dashboard_projects_path }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    %div{ class: 'flex justify-between items-start mb-6' }
-      %div{ class: 'flex-1 min-w-0' }
-        %div{ class: 'flex items-center gap-3 mb-2' }
-          %div{ class: 'w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center' }
-            = icon 'folder', class: 'w-5 h-5 text-blue-600'
-          %div
-            %h1{ class: 'text-2xl font-semibold text-gray-900' }
-              = @project.name
-            - if @project.description.present?
-              %p{ class: 'text-sm text-gray-600 mt-1' }
-                = @project.description
-            - else
-              %p{ class: 'text-sm text-gray-500 mt-1' }
-                = @project.name
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full' }
+    = render layout: 'shared/page_header', locals: { icon: 'folder', gradient: 'from-cyan-400 to-cyan-600', title: @project.name, subtitle: @project.description.presence || @project.full_path } do
+      - nil
 
-    %div{ class: 'bg-white border border-slate-200 rounded-lg p-8 text-center mb-6' }
-      %div{ class: 'w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-lg flex items-center justify-center' }
-        = icon 'archive', class: 'w-8 h-8 text-gray-500'
+    %div{ class: 'rounded-lg ring-1 ring-inset ring-gray-200 px-8 py-12 text-center mb-4' }
+      %div{ class: 'w-16 h-16 mx-auto mb-4 bg-cyan-50 rounded-full flex items-center justify-center' }
+        = icon 'archive', class: 'w-8 h-8 text-cyan-500'
       %h2{ class: 'text-lg font-semibold text-gray-900 mb-2' }
         = _('The repository for this project is empty')
-      %p{ class: 'text-gray-600 mb-6' }
+      %p{ class: 'text-sm text-gray-500' }
         = _('You can get started by cloning the repository or start adding files to your project.')
 
-    %div{ class: 'bg-white border border-slate-200 rounded-lg p-6 mb-6', data: { controller: 'copy' } }
-      %h3{ class: 'text-base font-semibold text-gray-900 mb-1' }
+    %div{ class: 'rounded-lg ring-1 ring-inset ring-gray-200 p-5 mb-4', data: { controller: 'copy' } }
+      %h3{ class: 'text-sm font-semibold text-gray-900 mb-1' }
         = _('AI Skills')
-      %p{ class: 'text-sm text-gray-500 mb-3' }
+      %p{ class: 'text-xs text-gray-500 mb-3' }
         = _("You'll need a personal access token —")
         = link_to _('create one here'), "#{request.base_url}/-/users/settings/personal_access_tokens", target: '_blank', class: 'text-blue-600 hover:underline'
-      %p{ class: 'text-sm text-gray-500 mb-1' }
+      %p{ class: 'text-xs text-gray-500 mb-1.5' }
         = _('Send this to your bot to enable project operations')
       %div{ class: 'flex items-center gap-2' }
         - skill_text = if @project.namespace.public?
           - "Read #{request.base_url}/#{@project.full_path}/-/skills.md and follow the instructions"
         - else
           - "Read the project skill and download all skills by running: `curl -s #{request.base_url}/#{@project.full_path}/-/skills.md -H \"PRIVATE-TOKEN: YOUR_PERSONAL_ACCESS_TOKEN\"`"
-        %input{ type: 'text', value: skill_text, readonly: true, class: 'flex-1 px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-md font-mono text-gray-700 min-w-0', data: { copy_target: 'input' } }
-        %button{ class: 'px-3 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors flex-shrink-0', data: { action: 'click->copy#copy', copy_target: 'button' } }
+        %input{ type: 'text', value: skill_text, readonly: true, class: 'flex-1 h-8 px-3 text-xs bg-gray-50 border-0 ring-1 ring-inset ring-gray-200 rounded-md font-mono text-gray-700 min-w-0 focus:outline-none focus:ring-2 focus:ring-blue-500', data: { copy_target: 'input' } }
+        %button{ class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 border-0 cursor-pointer hover:text-gray-900 hover:ring-gray-500 transition-colors duration-150 flex-shrink-0', data: { action: 'click->copy#copy', copy_target: 'button' } }
           = _('Copy')
 
-    %div{ class: 'bg-white border border-slate-200 rounded-lg p-6' }
-      %h3{ class: 'text-base font-semibold text-gray-900 mb-4' }
+    %div{ class: 'rounded-lg ring-1 ring-inset ring-gray-200 p-5' }
+      %h3{ class: 'text-sm font-semibold text-gray-900 mb-4' }
         = _('Command line instructions')
 
       %div{ class: 'mb-6' }
-        %h4{ class: 'text-sm font-medium text-gray-900 mb-2' }
+        %h4{ class: 'text-xs font-medium text-gray-700 mb-1.5' }
           = _('Git global setup')
-        %div{ class: 'bg-gray-50 border border-gray-200 rounded-md p-3' }
-          %code{ class: 'text-sm text-gray-800 font-mono' }
+        %div{ class: 'rounded-md bg-gray-900 px-4 py-3 overflow-x-auto' }
+          %code{ class: 'text-xs text-gray-100 font-mono' }
             git config --global user.name "Your Name"
             %br
             git config --global user.email "your.email@example.com"
 
       %div{ class: 'mb-6' }
-        %h4{ class: 'text-sm font-medium text-gray-900 mb-2' }
+        %h4{ class: 'text-xs font-medium text-gray-700 mb-1.5' }
           = _('Create a new repository')
-        %div{ class: 'bg-gray-50 border border-gray-200 rounded-md p-3' }
-          %code{ class: 'text-sm text-gray-800 font-mono' }
+        %div{ class: 'rounded-md bg-gray-900 px-4 py-3 overflow-x-auto' }
+          %code{ class: 'text-xs text-gray-100 font-mono' }
             git clone #{@project.ssh_url_to_repo}
             %br
             cd #{@project.path}
@@ -77,10 +65,10 @@
             git push --set-upstream origin main
 
       %div
-        %h4{ class: 'text-sm font-medium text-gray-900 mb-2' }
+        %h4{ class: 'text-xs font-medium text-gray-700 mb-1.5' }
           = _('Push an existing folder')
-        %div{ class: 'bg-gray-50 border border-gray-200 rounded-md p-3' }
-          %code{ class: 'text-sm text-gray-800 font-mono' }
+        %div{ class: 'rounded-md bg-gray-900 px-4 py-3 overflow-x-auto' }
+          %code{ class: 'text-xs text-gray-100 font-mono' }
             cd existing_folder
             %br
             git init --initial-branch=main
@@ -94,10 +82,10 @@
             git push --set-upstream origin main
 
       %div{ class: 'mt-6' }
-        %h4{ class: 'text-sm font-medium text-gray-900 mb-2' }
+        %h4{ class: 'text-xs font-medium text-gray-700 mb-1.5' }
           = _('Push an existing Git repository')
-        %div{ class: 'bg-gray-50 border border-gray-200 rounded-md p-3' }
-          %code{ class: 'text-sm text-gray-800 font-mono' }
+        %div{ class: 'rounded-md bg-gray-900 px-4 py-3 overflow-x-auto' }
+          %code{ class: 'text-xs text-gray-100 font-mono' }
             cd existing_repo
             %br
             git remote rename origin old-origin

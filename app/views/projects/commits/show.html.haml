@@ -3,31 +3,20 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Repository'), path: project_path(@project) }, { label: _('Commits'), path: namespace_project_commits_path(@project.namespace.parent.full_path, @project.path, @ref, ref_type: @ref_type) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    = render layout: 'shared/page_header', locals: { icon: 'git-commit', gradient: 'from-cyan-400 to-cyan-600', title: _('Commits'), subtitle: @ref.present? ? _('History of %{ref}') % { ref: @ref } : nil } do
+      - nil
 
-    %div{ class: '' }
-      %div{ class: 'flex items-center justify-between mb-2 border-b  border-gray-100' }
-        %div
-          %h1{ class: 'text-2xl font-bold text-slate-900 mb-2' }
-            = _('Commits')
-          - unless @ref.present?
-            %p{ class: 'text-slate-600' }
-              %span{ class: 'font-mono text-slate-700 bg-slate-100 px-2 py-1 rounded' }= @ref
-              = _('branch history')
-
-
-    %div{ class: 'space-y-6' }
-      - if @commits&.any?
-        %div{ class: 'overflow-hidden' }
-          = render 'commits'
-      - else
-        %div{ class: 'text-center py-16 bg-white border border-slate-200 rounded-lg' }
-          %div{ class: 'mx-auto w-16 h-16 flex items-center justify-center rounded-2xl bg-slate-100 mb-6' }
-            = icon 'git-commit', class: 'w-8 h-8 text-slate-400'
-          %h3{ class: 'text-lg font-semibold text-slate-900 mb-2' }= _('No commits found')
-          %p{ class: 'text-slate-500 max-w-sm mx-auto leading-relaxed' }
-            - if @path.present?
-              = _('No commits found for this file path.')
-            - else
-              = _("This branch doesn't have any commits yet.")
+    - if @commits&.any?
+      = render 'commits'
+    - else
+      %div{ class: 'text-center py-16' }
+        %div{ class: 'w-16 h-16 rounded-full bg-cyan-50 flex items-center justify-center mx-auto mb-4' }
+          = icon 'git-commit', class: 'w-8 h-8 text-cyan-500'
+        %h3{ class: 'text-lg font-medium text-gray-900 mb-2' }= _('No commits found')
+        %p{ class: 'text-gray-500 max-w-sm mx-auto' }
+          - if @path.present?
+            = _('No commits found for this file path.')
+          - else
+            = _("This branch doesn't have any commits yet.")

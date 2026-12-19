@@ -2,7 +2,7 @@
 - select_options = prompt_val ? { prompt: prompt_val } : { selected: local_assigns[:selected] }
 
 %div
-  = f.label field_name, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+  = f.label field_name, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
     - if local_assigns[:icon_name]
       = icon icon_name, class: 'w-4 h-4 text-orange-500'
     = label_text

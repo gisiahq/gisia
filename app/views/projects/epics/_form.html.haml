@@ -1,43 +1,37 @@
 - url = @epic.persisted? ? namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic) : namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path)
+- cancel_path = @epic.persisted? ? namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, @epic) : namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path)
+
 = form_with model: @epic, url: url, local: true, class: "epic-form", data: { turbo: false } do |f|
   - if @epic.errors.any?
-    %div{ class: 'bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6' }
-      %h4{ class: 'font-semibold mb-2' }
-        = pluralize(@epic.errors.count, "error")
-        prohibited this epic from being saved:
-      %ul{ class: 'list-disc list-inside space-y-1' }
+    %div{ class: 'rounded-md ring-1 ring-inset ring-red-200 bg-red-50 p-3 mb-2' }
+      %h3{ class: 'text-sm font-semibold text-red-800 mb-1' }
+        = n_('%{count} error prohibited this epic from being saved:', '%{count} errors prohibited this epic from being saved:', @epic.errors.count) % { count: @epic.errors.count }
+      %ul{ class: 'list-disc list-inside text-red-700 text-sm space-y-0.5' }
         - @epic.errors.full_messages.each do |message|
           %li= message
 
-  %div{ class: 'grid grid-cols-1 lg:grid-cols-4 gap-6' }
+  = render layout: 'shared/forms/section', locals: { title: _('Details'), description: _('A clear title and description help others understand the epic.') } do
+    %div
+      = f.label :title, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5' do
+        = icon 'text-t', class: 'w-4 h-4 text-blue-500'
+        = _('Title')
+      = f.text_field :title, class: 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', placeholder: _('e.g., Redesign the onboarding flow'), required: true
 
-    %div{ class: 'lg:col-span-3' }
-      %div{ class: 'space-y-4' }
-        %div
-          %label{ for: 'epic_title', class: 'block text-sm font-medium text-slate-900 mb-1' } Title
-          = f.text_field :title, class: "w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm", placeholder: "", required: true
+    %div
+      = f.label :description, class: 'flex items-center gap-1.5 text-sm text-gray-900 mb-1.5', for: 'epic-description-editor' do
+        = icon 'note', class: 'w-4 h-4 text-purple-500'
+        = _('Description')
+      = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Write your description here...'), min_height: 'min-h-64', initial_content: @epic.description || '', textarea_id: 'epic-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}"
 
-        %div
-          %label{ for: 'epic_description', class: 'block text-sm font-medium text-slate-900 mb-1' } Description
-          = render 'shared/markdown_editor', f: f, field: :description, placeholder: 'Write your description here...', min_height: 'min-h-64', initial_content: @epic.description || '', textarea_id: 'epic-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}"
+  = render layout: 'shared/forms/section', locals: { title: _('Access'), description: _('Who can see this epic.') } do
+    %div{ class: 'flex items-start gap-2' }
+      = f.check_box :confidential, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+      %div
+        = f.label :confidential, class: 'flex items-center gap-1.5 text-sm text-gray-900 cursor-pointer' do
+          = icon 'eye-slash', class: 'w-4 h-4 text-amber-500'
+          = _('Confidential')
+        %p{ class: 'text-xs text-gray-500 mt-0.5' }= _('Limit visibility to project members with at least the Reporter role.')
 
-        %div
-          %div{ class: 'flex items-start gap-2' }
-            = f.check_box :confidential, class: "mt-0.5 w-4 h-4 text-blue-600 bg-white border-slate-300 rounded focus:ring-blue-500 focus:ring-2"
-            %label{ for: 'epic_confidential', class: 'text-sm text-slate-700 cursor-pointer' }
-              Turn on confidentiality: Limit visibility to project members with at least the Reporter role.
-
-    %div{ class: 'lg:col-span-1' }
-      %aside{ class: 'lg:pl-4' }
-        %div
-          %div{ class: 'flex items-center justify-between mb-2 hidden' }
-            %h3{ class: 'text-sm font-medium text-slate-900' } Assignees
-            %button{ type: 'button', class: 'text-xs text-blue-600 hover:text-blue-800' } Edit
-          %div{ class: 'text-sm text-slate-500 hidden' }
-            None -
-            %button{ type: 'button', class: 'text-xs text-blue-600 hover:text-blue-800' } assign yourself
-
-  %div{ class: 'mt-6 pt-4 border-t border-slate-200' }
-    %div{ class: 'flex items-center gap-2' }
-      = f.submit (@epic.persisted? ? "Update Epic" : "Create Epic"), class: "inline-flex items-center px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition-colors duration-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-offset-1"
-      = link_to "Cancel", namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path), class: "inline-flex items-center px-3 py-2 bg-white border border-slate-300 text-slate-700 text-sm font-medium rounded-md hover:bg-slate-50 transition-colors duration-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-offset-1"
+  = render layout: 'shared/forms/actions' do
+    = f.submit (@epic.persisted? ? _('Update Epic') : _('Create Epic')), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+    = link_to _('Cancel'), cancel_path, class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'

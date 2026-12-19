@@ -1,13 +1,17 @@
 - content_for :title, _('New Issue')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Issues', path: project_issues_path(@project) }, { label: 'New', path: new_project_issue_path(@project) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Issues'), path: project_issues_path(@project) }, { label: _('New'), path: new_project_issue_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full' }
 
-    .new-issue-page
-      .page-header.mb-6
-        %h1.text-xl.font-bold.text-slate-900= _('New Issue')
+    %div{ class: 'pt-2 pb-5' }
+      %div{ class: 'flex items-center gap-3' }
+        %div{ class: 'w-10 h-10 flex-shrink-0 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 text-white ring-1 ring-inset ring-white/15 flex items-center justify-center' }
+          = icon 'note', class: 'w-5 h-5'
+        %div{ class: 'min-w-0' }
+          %h1{ class: 'text-xl font-semibold text-gray-900' }= _('New Issue')
+          %p{ class: 'text-sm text-gray-500' }= _('Describe a task, bug or feature request')
 
-      = render 'form'
+    = render 'form'

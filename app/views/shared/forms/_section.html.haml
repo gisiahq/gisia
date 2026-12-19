@@ -1,9 +1,13 @@
--# Two-column form section: title and description on the left, fields on the right.
+-# Form section: title and description stacked above the fields, full width.
 -# Usage: = render layout: 'shared/forms/section', locals: { title: _('General'), description: _('...') } do
-%section{class: 'grid grid-cols-1 lg:grid-cols-[11rem_minmax(0,1fr)] gap-x-8 gap-y-4 py-6 border-b border-gray-100 first:pt-2'}
-  %div
-    %h2{class: 'text-sm font-semibold text-gray-900'}= title
+-# Pass optional: true to append a light "(optional)" hint to the title.
+%section{class: 'py-6 border-b border-gray-100 first:pt-2'}
+  %div{class: 'mb-4'}
+    %h2{class: 'text-sm font-semibold text-gray-900'}
+      = title
+      - if local_assigns[:optional]
+        %span{class: 'font-normal text-gray-400'}= _('(optional)')
     - if local_assigns[:description].present?
-      %p{class: 'text-xs text-gray-500 mt-1 leading-relaxed'}= description
+      %p{class: 'text-xs text-gray-500 mt-0.5'}= description
   %div{class: 'space-y-5 min-w-0'}
     = yield

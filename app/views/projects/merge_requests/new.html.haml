@@ -1,12 +1,11 @@
 - content_for :title, _('New Merge Request')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Merge Requests', path: namespace_project_merge_requests_path(@project.namespace.parent.full_path, @project.path) }, { label: 'New', path: nil }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Merge Requests'), path: namespace_project_merge_requests_path(@project.namespace.parent.full_path, @project.path) }, { label: _('New'), path: nil }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    %div{ class: 'mb-8' }
-      %h1{ class: 'text-2xl font-bold text-slate-900 mb-2' }= _('New Merge Request')
-      %p{ class: 'text-slate-600' }= _('Create a new merge request by selecting source and target projects and branches.')
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    = render layout: 'shared/page_header', locals: { icon: 'git-merge', gradient: 'from-cyan-400 to-cyan-600', title: _('New Merge Request'), subtitle: _('Propose changes from one branch to another') } do
+      - nil
 
     = render 'form'

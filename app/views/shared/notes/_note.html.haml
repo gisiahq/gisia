@@ -2,7 +2,7 @@
 - collapsed = note.resolved? && !thread_expanded
 - note_has_project = note.noteable.try(:project).present?
 %div{ id: "note_#{note.id}" }
-  %div{ class: "flex gap-3 p-4 border border-slate-200 rounded-lg" }
+  %div{ class: "flex gap-3 p-4 rounded-lg ring-1 ring-inset ring-gray-200" }
     = render 'shared/user_avatar', user: note.author, size: 32, css_class: 'w-8 h-8 rounded-full flex-shrink-0'
 
     %div{ class: "flex-1 min-w-0", data: { controller: "reply-form" } }

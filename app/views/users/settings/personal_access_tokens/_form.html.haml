@@ -9,21 +9,21 @@
   %div{class: 'space-y-5 mb-6'}
 
     %div
-      = f.label :name, _('Token name'), class: 'text-sm font-medium text-gray-700 mb-1'
+      = f.label :name, _('Token name'), class: 'text-sm text-gray-700 mb-1'
       = f.text_field :name, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm', placeholder: 'e.g., my-script-token', required: true
 
     %div
-      = f.label :expires_at, _('Expiration date'), class: 'text-sm font-medium text-gray-700 mb-1'
+      = f.label :expires_at, _('Expiration date'), class: 'text-sm text-gray-700 mb-1'
       = f.date_field :expires_at, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm', min: Date.tomorrow.to_s
 
     %div
-      = f.label :description, class: 'text-sm font-medium text-gray-700 mb-1' do
+      = f.label :description, class: 'text-sm text-gray-700 mb-1' do
         = _('Description')
-        %span{class: 'text-gray-400 font-normal'}= _('(optional)')
+        %span{class: 'text-gray-400'}= _('(optional)')
       = f.text_area :description, class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm', rows: 2, placeholder: 'What is this token for?', maxlength: 255
 
     %div
-      %label{class: 'text-sm font-medium text-gray-700 mb-2'}= _('Scopes')
+      %label{class: 'text-sm text-gray-700 mb-2'}= _('Scopes')
       %div{class: 'space-y-2'}
         - PersonalAccessToken::AVAILABLE_SCOPES.each do |scope|
           %label{class: 'flex items-start gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer'}

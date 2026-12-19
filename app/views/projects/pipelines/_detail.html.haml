@@ -1,51 +1,47 @@
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
-    %div{ class: 'flex justify-between items-center mb-6' }
-      %div
-        %div{ class: 'flex items-center gap-3 mb-1' }
-          %h1{ class: 'text-2xl font-semibold text-gray-800' }
-            = pipeline_title(@pipeline)
-          - jobs_title = _('Jobs (%{count})') % { count: @pipeline.builds.count }
-          %span{ class: 'text-lg text-slate-500' }
-            #{jobs_title}
-        %div{ class: 'flex items-center gap-3 text-sm text-gray-500' }
-          - badge_colors = { 'success' => 'bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20', 'failed' => 'bg-rose-500/10 text-rose-700 ring-1 ring-rose-500/20', 'running' => 'bg-blue-500/10 text-blue-700 ring-1 ring-blue-500/20', 'pending' => 'bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20' }
-          %span{ class: "inline-flex items-center px-2 py-0.5 text-xs font-medium rounded #{badge_colors.fetch(@pipeline.status, 'bg-slate-500/10 text-slate-700 ring-1 ring-slate-500/20')}" }
-            = _('Status %{status}') % { status: @pipeline.status.titleize }
+- link_class = 'text-gray-700 hover:text-gray-900 hover:underline'
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    %div{ class: 'pt-2 pb-5 mb-4 border-b border-gray-100' }
+      %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1' }
+        %h1{ class: 'text-xl font-semibold text-gray-900 break-words' }= pipeline_title(@pipeline)
+        = render 'shared/ci_status', status: @pipeline.status
+        %span{ class: 'text-sm text-gray-500' }= _('Jobs (%{count})') % { count: @pipeline.builds.count }
+      %div{ class: 'flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-sm text-gray-500' }
+        %span{ class: 'sr-only' }= _('Status %{status}') % { status: @pipeline.status.titleize }
+        %span{ class: 'text-gray-700' }= @pipeline.user.username
+        = link_to @pipeline.short_sha, namespace_project_commit_path(@project.namespace.parent.full_path, @project.path, @pipeline.sha), class: 'font-mono text-xs text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded hover:bg-gray-200 transition-colors', target: '_blank'
+        %span= _('%{time} ago') % { time: time_ago_in_words(@pipeline.created_at) }
+        - if @pipeline.complete? && @pipeline.duration.present?
+          %span ·
+          %span{ class: 'inline-flex items-center gap-1 tabular-nums' }
+            = icon 'clock', class: 'w-3.5 h-3.5'
+            = time_interval_in_words(@pipeline.duration)
+        %span ·
+        - if @pipeline.merge_request?
           %span
-            = @pipeline.user.username
-          = link_to @pipeline.short_sha, namespace_project_commit_path(@project.namespace.parent.full_path, @project.path, @pipeline.sha), class: 'font-mono text-xs bg-gray-100 px-1 rounded hover:bg-gray-200 transition-colors', target: '_blank'
+            = _('For Merge Request')
+            = link_to " !#{@pipeline.merge_request.iid}", merge_request_path(@pipeline.merge_request), class: 'text-blue-600 hover:text-blue-700'
+        - else
+          %span= _('For %{ref}') % { ref: @pipeline.ref }
+        - if @pipeline.protected?
+          %span{ class: 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-normal bg-gray-100 text-gray-600' }
+            = icon 'shield', class: 'w-3 h-3'
+            = _('Protected')
+        - if @pipeline.source_pipeline.present?
+          - upstream = @pipeline.source_pipeline.source_pipeline
+          %span ·
           %span
-            = _('%{time} ago') % { time: time_ago_in_words(@pipeline.created_at) }
-          - if @pipeline.complete? && @pipeline.duration.present?
-            %span •
-            %span{ class: 'flex items-center gap-1' }
-              = icon 'clock', class: 'w-3.5 h-3.5'
-              = time_interval_in_words(@pipeline.duration)
-          %span •
-          - if @pipeline.merge_request?
-            %span
-              = _('For Merge Request')
-              = link_to " !#{@pipeline.merge_request.iid}", merge_request_path(@pipeline.merge_request), class: 'text-blue-600 hover:text-blue-700 font-medium transition-colors'
-          - else
-            %span= _('For %{ref}') % { ref: @pipeline.ref }
-          - if @pipeline.protected?
-            %span Protected
-          - if @pipeline.source_pipeline.present?
-            - upstream = @pipeline.source_pipeline.source_pipeline
-            %span •
-            %span
-              = _('Upstream')
-              = link_to "##{upstream.id}", pipeline_jobs_path(upstream), class: 'text-gray-700 hover:text-gray-900 font-medium transition-colors'
+            = _('Upstream')
+            = link_to "##{upstream.id}", pipeline_jobs_path(upstream), class: link_class
+            = _('in')
+            = link_to upstream.project.full_path, namespace_project_path(upstream.project.namespace.parent.full_path, upstream.project.path), class: link_class
+        - if @pipeline.sourced_pipelines.any?
+          %span ·
+          %span
+            = _('Downstream')
+            - @pipeline.sourced_pipelines.includes(pipeline: :project).each do |sp|
+              = link_to "##{sp.pipeline.id}", pipeline_jobs_path(sp.pipeline), class: link_class
               = _('in')
-              = link_to upstream.project.full_path, namespace_project_path(upstream.project.namespace.parent.full_path, upstream.project.path), class: 'text-gray-700 hover:text-gray-900 font-medium transition-colors'
-          - if @pipeline.sourced_pipelines.any?
-            %span •
-            %span
-              = _('Downstream')
-              - @pipeline.sourced_pipelines.includes(pipeline: :project).each do |sp|
-                = link_to "##{sp.pipeline.id}", pipeline_jobs_path(sp.pipeline), class: 'text-gray-700 hover:text-gray-900 font-medium transition-colors'
-                = _('in')
-                = link_to sp.pipeline.project.full_path, namespace_project_path(sp.pipeline.project.namespace.parent.full_path, sp.pipeline.project.path), class: 'text-gray-700 hover:text-gray-900 font-medium transition-colors'
+              = link_to sp.pipeline.project.full_path, namespace_project_path(sp.pipeline.project.namespace.parent.full_path, sp.pipeline.project.path), class: link_class
 
     = yield :pipeline_content

@@ -33,7 +33,7 @@
           %div{class: 'flex items-start gap-3'}
             = f.check_box :version_check_enabled, class: 'mt-1 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
             %div
-              = f.label :version_check_enabled, _('Enable version check'), class: 'text-sm font-medium text-gray-900'
+              = f.label :version_check_enabled, _('Enable version check'), class: 'text-sm text-gray-900'
               %p{class: 'text-sm text-gray-500 mt-1'}
                 = _('This Gisia instance periodically checks for newer versions. It will not upgrade automatically.')
                 = link_to _('Learn more'), 'https://gisia.dev/docs/admin/settings/metrics#version_check', target: '_blank', class: 'text-blue-600 hover:underline'

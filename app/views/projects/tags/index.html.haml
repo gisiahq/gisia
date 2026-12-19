@@ -1,72 +1,57 @@
 - content_for :title, _('Tags')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Tags', path: namespace_project_tags_path(@project.namespace.parent.full_path, @project.namespace.path) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Tags'), path: namespace_project_tags_path(@project.namespace.parent.full_path, @project.namespace.path) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-6'}
-  %div{class: 'w-full max-w-6xl mx-auto flex flex-col px-4'}
+- action_class = 'inline-flex items-center gap-1 h-7 px-2 rounded-md text-xs text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-150'
 
-    %div{class: 'flex justify-between items-center mb-6'}
-      %div
-        %h1{class: 'text-2xl font-semibold text-gray-800'}
-          = _('Tags for Project:')
-          = @project.name
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
+    = render layout: 'shared/page_header', locals: { icon: 'tag-simple', gradient: 'from-cyan-400 to-cyan-600', title: _('Tags'), subtitle: _('Named points in the repository history') } do
+      - nil
 
-    %div{class: 'bg-gray-50 rounded-lg p-4 mb-6'}
-      = form_tag namespace_project_tags_path(@project.namespace.parent.full_path, @project.namespace.path), method: :get, local: true, class: 'flex gap-4 items-end', data: { turbo_frame: 'tags-list' } do
-        %div{class: 'flex-1'}
-          = label_tag :search, _('Search tags'), class: 'block text-sm font-medium text-gray-700 mb-1'
-          = text_field_tag :search, params[:search], placeholder: _('e.g., v1.0, release, beta...'), class: 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', data: { controller: 'debounced-search', action: 'input->debounced-search#input keypress->debounced-search#keypress' }
+    %div{ class: 'relative mb-2' }
+      = form_tag namespace_project_tags_path(@project.namespace.parent.full_path, @project.namespace.path), method: :get, local: true, data: { turbo_frame: 'tags-list' } do
+        = label_tag :search, _('Search tags'), class: 'sr-only'
+        = icon 'magnifying-glass', class: 'w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none'
+        = text_field_tag :search, params[:search], placeholder: _('e.g., v1.0, release, beta...'), class: 'block w-full h-9 pl-8 pr-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', data: { controller: 'debounced-search', action: 'input->debounced-search#input keypress->debounced-search#keypress' }
 
     = turbo_frame_tag 'tags-list' do
-      %div{class: 'space-y-4'}
-        - if @tags.any?
-          %div{class: 'bg-white rounded-lg border border-gray-200 overflow-hidden'}
-            - @tags.each do |tag|
-              %div{class: "group flex items-center gap-4 px-6 py-4 hover:bg-slate-50/50 transition-all duration-200 border-b border-slate-100"}
-                %div{class: 'flex-shrink-0 w-10'}
-                  %div{class: "w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 bg-emerald-50 text-emerald-600 border-emerald-200"}
-                    = icon 'tag', class: 'w-4 h-4 font-medium'
+      - if @tags.any?
+        %div{ class: 'bg-white' }
+          - @tags.each do |tag|
+            - tree_path = namespace_project_tree_path(@project.namespace.parent.full_path, @project.namespace.path, tag.name, ref_type: 'tags')
+            %div{ class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
+              %div{ class: 'flex-1 min-w-0' }
+                %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
+                  = link_to tag.name, tree_path, class: 'text-sm font-medium text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors', data: { turbo: false }
+                  - if @releases.find { |r| r.tag == tag.name }
+                    %span{ class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-purple-100 text-purple-700' }= _('release')
+                - if tag.message.present?
+                  %p{ class: 'text-xs text-gray-600 mt-0.5 truncate' }= truncate(strip_signature(tag.message).strip, length: 100)
+                %div{ class: 'flex flex-wrap items-center gap-x-1.5 mt-0.5 text-xs text-gray-500' }
+                  - if tag.dereferenced_target
+                    = link_to tag.dereferenced_target.short_id, namespace_project_commit_path(@project.namespace.parent.full_path, @project.path, tag.dereferenced_target.id), class: 'font-mono text-gray-600 hover:text-gray-900 hover:underline', data: { turbo: false }
+                    %span ·
+                    %span{ class: 'truncate max-w-md' }= truncate(tag.dereferenced_target.message.to_s.lines.first.to_s.strip, length: 80)
+                    %span ·
+                    %span{ class: 'whitespace-nowrap' }= _('%{time} ago') % { time: time_ago_in_words(tag.dereferenced_target.committed_date) }
 
-                %div{class: 'flex-1 min-w-0'}
-                  %div{class: 'flex items-center gap-3 mb-1'}
-                    %h3{class: 'text-base font-semibold text-slate-900 truncate'}
-                      = link_to tag.name, namespace_project_tree_path(@project.namespace.parent.full_path, @project.namespace.path, tag.name, ref_type: 'tags'), class: 'hover:text-blue-600 transition-colors duration-200', data: { turbo: false }
-                    - if @releases.find { |r| r.tag == tag.name }
-                      %span{class: 'text-xs text-purple-700 bg-purple-100 px-2 py-0.5 rounded font-medium'}
-                        = _('release')
+              %div{ class: 'flex-shrink-0 flex items-center gap-1' }
+                = link_to tree_path, class: action_class, data: { turbo: false } do
+                  = icon 'folder-open', class: 'w-3.5 h-3.5'
+                  = _('Browse')
+                = link_to namespace_project_commits_path(@project.namespace.parent.full_path, @project.namespace.path, tag.name, ref_type: 'tags'), class: action_class, data: { turbo: false } do
+                  = icon 'git-commit', class: 'w-3.5 h-3.5'
+                  = _('Commits')
 
-                  - if tag.message.present?
-                    %div{class: 'text-sm text-slate-600 mb-2'}
-                      = truncate(strip_signature(tag.message).strip, length: 100)
-
-                  %div{class: 'flex items-center gap-4 text-sm'}
-                    %div{class: 'flex items-center gap-1.5 text-slate-500'}
-                      = icon 'git-commit', class: 'w-3.5 h-3.5'
-                      %span{class: 'text-xs'}
-                        = tag.dereferenced_target.short_id if tag.dereferenced_target
-                    - if tag.dereferenced_target
-                      %div{class: 'flex items-center gap-1.5 text-slate-500'}
-                        = icon 'clock', class: 'w-3.5 h-3.5'
-                        %span{class: 'text-xs'}
-                          = time_ago_in_words(tag.dereferenced_target.committed_date) + ' ago'
-
-                %div{class: 'flex-shrink-0 w-48'}
-                  %div{class: 'flex items-center gap-1 justify-end'}
-                    = link_to namespace_project_tree_path(@project.namespace.parent.full_path, @project.namespace.path, tag.name, ref_type: 'tags'), class: 'inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-all duration-200', data: { turbo: false } do
-                      = icon 'eye', class: 'w-3.5 h-3.5'
-                      %span= _('Browse')
-                    = link_to namespace_project_commits_path(@project.namespace.parent.full_path, @project.namespace.path, tag.name, ref_type: 'tags'), class: 'inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-all duration-200 ml-1', data: { turbo: false } do
-                      = icon 'git-commit', class: 'w-3.5 h-3.5'
-                      %span= _('Commits')
-
-        - else
-          %div{class: 'text-center py-16 bg-slate-50'}
-            %div{class: 'mx-auto w-16 h-16 flex items-center justify-center rounded-2xl bg-slate-100 mb-6 shadow-sm'}
-              = icon 'tag', class: 'w-8 h-8 text-slate-400'
-            %h3{class: 'text-lg font-semibold text-slate-900 mb-2'}= _('No tags found')
-            %p{class: 'text-slate-500 max-w-sm mx-auto leading-relaxed'}
-              - if params[:search].present?
-                = _('No tags match your search for "%{search}". Try a different search term.') % { search: params[:search] }
-              - else
-                = _("This repository doesn't have any tags yet.")
+      - else
+        %div{ class: 'text-center py-16' }
+          %div{ class: 'w-16 h-16 rounded-full bg-cyan-50 flex items-center justify-center mx-auto mb-4' }
+            = icon 'tag-simple', class: 'w-8 h-8 text-cyan-500'
+          %h3{ class: 'text-lg font-medium text-gray-900 mb-2' }= _('No tags found')
+          %p{ class: 'text-gray-500 max-w-sm mx-auto' }
+            - if params[:search].present?
+              = _('No tags match your search for "%{search}". Try a different search term.') % { search: params[:search] }
+            - else
+              = _("This repository doesn't have any tags yet.")

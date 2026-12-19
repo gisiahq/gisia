@@ -1,92 +1,97 @@
 - content_for :title, _('Epics')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Epics', path: namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Epics'), path: namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full max-w-6xl mx-auto flex flex-col px-4' }
+- ns_path = @project.namespace.parent.full_path
+- closed_tab = params[:status] == 'closed'
+- filtered = params.values_at(:search, :author, :assignee, :label).any?(&:present?)
+- show_empty_state = @epics.blank? && !filtered
+- tab_base = 'inline-flex items-center gap-1.5 h-9 -mb-px border-b-2 text-sm transition-colors duration-150'
+- tab_active = "#{tab_base} border-gray-900 text-gray-900 font-medium"
+- tab_idle = "#{tab_base} border-transparent text-gray-500 font-normal hover:text-gray-900"
+- count_class = 'px-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-normal tabular-nums'
+- primary_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
 
-    %div{ class: 'border-b border-slate-200 mb-6' }
-      %div{ class: 'flex items-center justify-between' }
-        %nav{ class: 'flex space-x-8' }
-          - opened_class = (params[:status].blank? || params[:status] == 'opened') ? 'border-b-2 border-blue-600 pb-4 px-1 text-sm font-medium text-blue-600' : 'border-b-2 border-transparent pb-4 px-1 text-sm font-medium text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors'
-          = link_to namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path, status: 'opened'), class: opened_class do
-            Open
-            %span{ class: 'ml-2 px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-xs font-medium' }= @opened_count
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full' }
+    = render layout: 'shared/page_header', locals: { icon: 'shield-chevron', gradient: 'from-emerald-400 to-teal-600', title: _('Epics'), subtitle: _('Group related issues into larger features and initiatives') } do
+      - nil
 
-          - closed_class = params[:status] == 'closed' ? 'border-b-2 border-blue-600 pb-4 px-1 text-sm font-medium text-blue-600' : 'border-b-2 border-transparent pb-4 px-1 text-sm font-medium text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors'
-          = link_to namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path, status: 'closed'), class: closed_class do
-            Closed
-            %span{ class: 'ml-2 px-2 py-0.5 bg-slate-100 text-slate-500 rounded-full text-xs font-medium' }= @closed_count
+    %div{ class: 'flex items-center justify-between border-b border-gray-100 mb-4' }
+      %nav{ class: 'flex items-center gap-6' }
+        = link_to namespace_project_epics_path(ns_path, @project.namespace.path, status: 'opened'), class: closed_tab ? tab_idle : tab_active do
+          = _('Open')
+          %span{ class: count_class }= @opened_count
+        = link_to namespace_project_epics_path(ns_path, @project.namespace.path, status: 'closed'), class: closed_tab ? tab_active : tab_idle do
+          = _('Closed')
+          %span{ class: count_class }= @closed_count
+      - if current_user && !show_empty_state
+        = link_to new_namespace_project_epic_path(ns_path, @project.namespace.path), class: "#{primary_button} mb-1" do
+          = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+          = _('New epic')
 
-        - if @epics&.any?
-          %div{ class: 'pb-2' }
-            - if current_user
-              = link_to new_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path), class: 'inline-flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition-all duration-200' do
-                = icon 'plus', class: 'w-4 h-4'
-                %span New epic
-
-    / -- Search Filter --
-    %div{ class: 'bg-gray-50 rounded-lg p-4 mb-6' }
-      %div{ class: 'relative',
-            data: { controller: 'search-token',
-                    search_token_status_options_value: ['Open', 'Closed'].to_json,
-                    search_token_label_options_value: @label_options.map(&:title).to_json,
-                    search_token_author_options_value: @user_options.map(&:username).to_json,
-                    search_token_assignee_options_value: @user_options.map(&:username).to_json,
-                    search_token_sort_scopes_value: @sort_scopes.to_json,
-                    search_token_initial_value: { status: params[:status], label: Array(params[:label]), author: params[:author], assignee: params[:assignee], sort: params[:sort], search: params[:search] }.to_json } }
-        = form_tag namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path), method: :get, local: true, data: { search_token_target: 'form' } do
-          %div{ data: { search_token_target: 'hiddenFields' } }
-          %div{ class: 'flex flex-wrap gap-2 items-center border border-gray-300 rounded-lg px-3 py-2 bg-white focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500',
-                data: { search_token_target: 'box' } }
-            %input{ type: 'text', autocomplete: 'off', placeholder: 'Search or filter epics...',
-                    class: 'flex-1 min-w-[120px] outline-none text-sm px-1 py-0.5 bg-transparent',
-                    data: { search_token_target: 'input',
-                            action: 'focus->search-token#open click->search-token#open input->search-token#onInput keydown->search-token#onKeydown' } }
-        %div{ class: 'hidden absolute left-0 right-0 top-full mt-1 z-10 bg-white border border-slate-200 rounded-lg shadow-lg max-h-64 overflow-y-auto',
-              data: { search_token_target: 'dropdown' } }
+    %div{ class: 'relative mb-2',
+          data: { controller: 'search-token',
+                  search_token_status_options_value: ['Open', 'Closed'].to_json,
+                  search_token_label_options_value: @label_options.map(&:title).to_json,
+                  search_token_author_options_value: @user_options.map(&:username).to_json,
+                  search_token_assignee_options_value: @user_options.map(&:username).to_json,
+                  search_token_sort_scopes_value: @sort_scopes.to_json,
+                  search_token_initial_value: { status: params[:status], label: Array(params[:label]), author: params[:author], assignee: params[:assignee], sort: params[:sort], search: params[:search] }.to_json } }
+      = form_tag namespace_project_epics_path(ns_path, @project.namespace.path), method: :get, local: true, data: { search_token_target: 'form' } do
+        %div{ data: { search_token_target: 'hiddenFields' } }
+        %div{ class: 'flex flex-wrap gap-1.5 items-center min-h-9 px-3 py-1 rounded-md bg-white ring-1 ring-inset ring-gray-200 hover:ring-gray-300 focus-within:ring-2 focus-within:ring-blue-500 transition-colors duration-150',
+              data: { search_token_target: 'box' } }
+          = icon 'magnifying-glass', class: 'w-3.5 h-3.5 text-gray-400 flex-shrink-0'
+          %input{ type: 'text', autocomplete: 'off', placeholder: _('Search or filter epics...'), 'aria-label': _('Search or filter epics'),
+                  class: 'flex-1 min-w-[120px] p-0 border-0 bg-transparent text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0',
+                  data: { search_token_target: 'input',
+                          action: 'focus->search-token#open click->search-token#open input->search-token#onInput keydown->search-token#onKeydown' } }
+      %div{ class: 'hidden absolute left-0 right-0 top-full mt-1 z-10 bg-white border border-gray-200 rounded-lg max-h-64 overflow-y-auto',
+            data: { search_token_target: 'dropdown' } }
 
     - if @epics&.any?
-      %div{ class: 'space-y-0' }
-        - @epics.each_with_index do |epic, index|
-          %div{ class: "group flex items-start gap-4 px-6 py-2 hover:bg-slate-50/50 transition-all duration-200 #{'border-t border-slate-100' if index > 0}" }
+      %div{ class: '@container bg-white' }
+        - @epics.each do |epic|
+          %div{ id: "epic-#{epic.id}", class: 'group flex items-start gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
             %div{ class: 'flex-1 min-w-0' }
-              %div{ class: 'mb-2' }
-                %h3{ class: 'text-base font-semibold text-slate-900 hover:text-blue-600 transition-colors cursor-pointer' }
-                  = link_to epic.title, namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path, epic), class: 'hover:text-blue-600 transition-colors'
-                  - if epic.confidential?
-                    %span{ class: 'ml-2 px-2 py-0.5 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium' } Confidential
-
-              - if epic.description.present?
-                %p{ class: 'text-sm text-slate-600 mb-3 line-clamp-2' }= truncate(strip_markdown(epic.description), length: 120)
-
-              %div{ class: 'flex items-center gap-4 text-sm mb-3' }
+              %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
+                = link_to epic.title, namespace_project_epic_path(ns_path, @project.namespace.path, epic), title: epic.description.present? ? truncate(strip_markdown(epic.description), length: 200) : epic.title, class: 'text-sm text-gray-800 hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+                - if epic.confidential?
+                  %span{ class: 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-normal bg-yellow-100 text-yellow-700 flex-shrink-0' }
+                    = icon 'eye-slash', class: 'w-2.5 h-2.5'
+                    = _('Confidential')
+                - epic.labels.each do |label|
+                  - link_params = { label: [label.title] }
+                  - link_params[:search] = params[:search] if params[:search].present?
+                  = link_to label.title, namespace_project_epics_path(ns_path, @project.namespace.path, link_params), id: "epic_#{epic.id}_label_#{label.id}", class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal hover:opacity-80 transition-opacity flex-shrink-0', style: "background-color: #{label.color}20; color: #{label.color}"
+              %div{ class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500' }
+                %span{ class: 'tabular-nums' }= epic.to_reference
+                %span ·
                 = render 'projects/issues/meta', issuable: epic
-
                 - if epic.due_date
-                  %div{ class: 'flex items-center gap-1 text-slate-500' }
-                    = icon 'calendar', class: 'w-3 h-3'
-                    %span due #{epic.due_date.strftime("%b %d, %Y")}
+                  %span ·
+                  %span{ class: "inline-flex items-center gap-1 #{epic.due_date < Date.current && epic.opened? ? 'text-red-600' : ''}" }
+                    = icon 'calendar-blank', class: 'w-3 h-3'
+                    = _('due %{date}') % { date: epic.due_date.strftime("%b %d, %Y") }
 
-              - if epic.labels.any?
-                %div{ class: 'flex flex-wrap gap-2' }
-                  - epic.labels.each do |label|
-                    - link_params = { label: [label.title] }
-                    - link_params[:search] = params[:search] if params[:search].present?
-                    = link_to namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path, link_params), id: "epic_#{epic.id}_label_#{label.id}", class: 'inline-flex items-center px-2 py-1 rounded-full text-xs font-medium hover:opacity-80 transition-opacity', style: "background-color: #{label.color}20; color: #{label.color}" do
-                      = label.title
+            %time{ class: 'hidden @4xl:block w-48 flex-shrink-0 pt-0.5 text-right text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: epic.updated_at.iso8601, title: format_datetime(epic.updated_at, current_user) }= _('Updated %{time} ago') % { time: time_ago_in_words(epic.updated_at) }
 
       = render 'shared/pagination', collection: @epics, url_params: @pagination_params, turbo_frame: nil
 
+    - elsif filtered
+      %div{ class: 'text-center py-16' }
+        %p{ class: 'text-gray-500 mb-4' }= _('No matching epics.')
+        = link_to _('Clear filters'), namespace_project_epics_path(ns_path, @project.namespace.path, status: params[:status]), class: 'text-sm font-medium text-blue-600 hover:text-blue-700'
+
     - else
-      %div{ class: 'text-center py-16 bg-white border border-slate-200 rounded-lg' }
-        %div{ class: 'mx-auto w-16 h-16 flex items-center justify-center rounded-2xl bg-slate-100 mb-6' }
-          = icon 'notepad', class: 'w-8 h-8 text-slate-400'
-        %h3{ class: 'text-lg font-semibold text-slate-900 mb-2' } Organize large features and initiatives
-        %p{ class: 'text-slate-500 max-w-sm mx-auto leading-relaxed mb-6' }
-          Track high-level work that spans multiple issues and teams.
+      %div{ class: 'text-center py-16' }
+        %div{ class: 'w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-4' }
+          = icon 'shield-chevron', class: 'w-8 h-8 text-emerald-400'
+        %h3{ class: 'text-lg font-medium text-gray-900 mb-2' }= _('Organize large features and initiatives')
+        %p{ class: 'text-gray-500 max-w-sm mx-auto mb-6' }= _('Track high-level work that spans multiple issues and teams.')
         - if current_user
-          = link_to new_namespace_project_epic_path(@project.namespace.parent.full_path, @project.namespace.path), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200' do
-            = icon 'plus', class: 'w-4 h-4'
-            %span New epic
+          = link_to new_namespace_project_epic_path(ns_path, @project.namespace.path), class: primary_button do
+            = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+            = _('New epic')

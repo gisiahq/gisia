@@ -1,78 +1,67 @@
-%div{ class: 'w-full bg-white p-6' }
-  %div{ class: 'w-full md:max-w-6xl mx-auto flex flex-col' }
+- target = @merge_request.target_project
+- mr_ns = target.namespace.parent.full_path
+- neutral_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 border-0 cursor-pointer hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
+- primary_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+- branch_class = 'font-mono text-xs text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded'
+- mr_status = @merge_request.merged? ? 'merged' : (@merge_request.closed? ? 'closed' : 'open')
 
-    %div{ class: 'mb-8' }
-      %div{ class: 'flex items-start justify-between mb-4' }
-        %div{ class: 'flex-1 min-w-0' }
-          %div{ class: 'flex items-center gap-3 mb-3' }
-            - mr_status = @merge_request.merged? ? 'merged' : (@merge_request.closed? ? 'closed' : 'open')
-            - status_colors = { 'open' => 'bg-emerald-100 text-emerald-800', 'merged' => 'bg-violet-100 text-violet-800', 'closed' => 'bg-rose-100 text-rose-800' }
-            - icon_colors = { 'open' => 'text-emerald-600', 'merged' => 'text-violet-600', 'closed' => 'text-rose-600' }
+%div{ class: 'w-full bg-white px-14 py-2' }
+  %div{ class: 'w-full flex flex-col' }
 
-            %div{ class: "inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium #{status_colors.fetch(mr_status, 'bg-slate-100 text-slate-800')}" }
-              - case mr_status
-              - when 'open'
-                = icon 'git-pull-request', class: "w-4 h-4 #{icon_colors['open']}"
-                %span= _('Open')
-              - when 'merged'
-                = icon 'git-merge', class: "w-4 h-4 #{icon_colors['merged']}"
-                %span= _('Merged')
-              - when 'closed'
-                = icon 'archive', class: "w-4 h-4 #{icon_colors['closed']}"
-                %span= _('Closed')
-
-            %h1{ class: 'text-2xl font-bold text-slate-900' }= @merge_request.title
-
-          %div{ class: 'flex items-center gap-3 text-sm mt-4' }
-            %div{ class: 'flex items-center gap-2 text-slate-500' }
-              - if @merge_request.author&.avatar&.present?
-                = image_tag @merge_request.author.avatar_url, class: 'w-5 h-5 rounded-full'
-              - else
-                %div{ class: 'w-5 h-5 rounded-full bg-gradient-to-br from-slate-400 to-slate-500 flex items-center justify-center text-xs font-bold text-white' }
-                  = @merge_request.author&.name&.first&.upcase || '?'
-              %span
-                = link_to @merge_request.author&.name, namespace_show_path(@merge_request.author&.username), class: 'font-medium text-slate-700 hover:underline'
-                = _('opened %{time} ago') % { time: time_ago_in_words(@merge_request.created_at) }
-
-            %div{ class: 'flex items-center gap-2 ml-6' }
-              %span{ class: 'text-xs font-mono text-slate-700 bg-slate-100 px-2 py-1 rounded-md' }= @merge_request.source_branch
-              = icon 'arrow-right', class: 'w-4 h-4 text-slate-400'
-              %span{ class: 'text-xs font-mono text-slate-700 bg-slate-100 px-2 py-1 rounded-md' }= @merge_request.target_branch
-
-
-        %div{ class: 'flex items-center gap-3' }
-          - if @merge_request.open?
-            = link_to edit_namespace_project_merge_request_path(@merge_request.target_project.namespace.parent.full_path, @merge_request.target_project.path, @merge_request), class: 'inline-flex items-center gap-2 px-3 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-md text-sm font-medium transition-colors' do
-              = icon 'pencil-simple-line', class: 'w-4 h-4'
-              %span= _('Edit')
-
-          - if @merge_request.open?
-            = button_to merge_namespace_project_merge_request_path(@merge_request.target_project.namespace.parent.full_path, @merge_request.target_project.path, @merge_request), method: :post, class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-medium transition-colors', data: { turbo: false, turbo_confirm: _('Are you sure you want to merge this merge request?') } do
-              = icon 'git-merge', class: 'w-4 h-4'
-              %span= _('Merge')
-
-            = button_to namespace_project_merge_request_path(@merge_request.target_project.namespace.parent.full_path, @merge_request.target_project.path, @merge_request), method: :put, params: { merge_request: { state_event: 'close' } }, class: 'inline-flex items-center gap-2 px-3 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-md text-sm font-medium transition-colors', data: { turbo: false, turbo_confirm: _('Are you sure you want to close this merge request?') } do
-              = icon 'archive', class: 'w-4 h-4'
-              %span= _('Close')
-
-          - if @merge_request.closed?
-            = button_to namespace_project_merge_request_path(@merge_request.target_project.namespace.parent.full_path, @merge_request.target_project.path, @merge_request), method: :put, params: { merge_request: { state_event: 'reopen' } }, class: 'inline-flex items-center gap-2 px-3 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-md text-sm font-medium transition-colors', data: {} do
-              = icon 'arrow-counter-clockwise', class: 'w-4 h-4'
-              %span= _('Reopen')
-
-    %div{ class: 'border-b border-slate-200' }
-      %nav{ class: 'flex space-x-8' }
-        - commits_title = _('Commits (%{count})') % { count: @merge_request.commits_count }
-        - pipelines_title = _('Pipelines (%{count})') % { count: @merge_request.pipelines.count }
-        - diffs_title = _('Diffs (%{count})') % { count: @merge_request.diffs.count }
-        - tabs = { _('Overview') => namespace_project_merge_request_path, commits_title => commits_namespace_project_merge_request_path, pipelines_title => pipelines_namespace_project_merge_request_path, diffs_title => diffs_namespace_project_merge_request_path }
-        - current_path = request.path
-
-        - tabs.each do |(label, path)|
-          - is_active = current_path == path
-          - if is_active
-            %a{ href: path, class: 'border-b-2 border-blue-600 text-blue-600 pb-4 px-1 text-sm font-medium transition-colors' }= label
+    %div{ class: 'flex items-start justify-between gap-4 pt-2 pb-4' }
+      %div{ class: 'min-w-0' }
+        %h1{ class: 'text-xl font-semibold text-gray-900 break-words' }= @merge_request.title
+        %div{ class: 'flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-sm text-gray-500' }
+          - case mr_status
+          - when 'merged'
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-violet-100 text-violet-700' }
+              = icon 'git-merge', class: 'w-3 h-3'
+              = _('Merged')
+          - when 'closed'
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-rose-100 text-rose-700' }
+              = icon 'archive', class: 'w-3 h-3'
+              = _('Closed')
           - else
-            %a{ href: path, class: 'border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 pb-4 px-1 text-sm font-medium transition-colors' }= label
+            %span{ class: 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-normal bg-emerald-100 text-emerald-700' }
+              = icon 'git-pull-request', class: 'w-3 h-3'
+              = _('Open')
+          %span{ class: 'tabular-nums' }= @merge_request.to_reference
+          %span ·
+          %span
+            - if @merge_request.author
+              = link_to @merge_request.author.name, namespace_show_path(@merge_request.author.username), class: 'text-gray-700 hover:text-gray-900 hover:underline'
+            = _('opened %{time} ago') % { time: time_ago_in_words(@merge_request.created_at) }
+          %span ·
+          %span{ class: 'inline-flex items-center gap-1' }
+            %span{ class: branch_class }= @merge_request.source_branch
+            = icon 'arrow-right', class: 'w-3 h-3 text-gray-400'
+            %span{ class: branch_class }= @merge_request.target_branch
+
+      %div{ class: 'flex items-center gap-2 flex-shrink-0' }
+        - if @merge_request.open?
+          = link_to edit_namespace_project_merge_request_path(mr_ns, target.path, @merge_request), class: neutral_button do
+            = icon 'pencil-simple', class: 'w-3.5 h-3.5'
+            = _('Edit')
+          = button_to namespace_project_merge_request_path(mr_ns, target.path, @merge_request), method: :put, params: { merge_request: { state_event: 'close' } }, class: neutral_button, data: { turbo: false, turbo_confirm: _('Are you sure you want to close this merge request?') } do
+            = icon 'archive', class: 'w-3.5 h-3.5'
+            = _('Close')
+          = button_to merge_namespace_project_merge_request_path(mr_ns, target.path, @merge_request), method: :post, class: primary_button, data: { turbo: false, turbo_confirm: _('Are you sure you want to merge this merge request?') } do
+            = icon 'git-merge', class: 'w-3.5 h-3.5'
+            = _('Merge')
+        - if @merge_request.closed?
+          = button_to namespace_project_merge_request_path(mr_ns, target.path, @merge_request), method: :put, params: { merge_request: { state_event: 'reopen' } }, class: neutral_button do
+            = icon 'arrow-counter-clockwise', class: 'w-3.5 h-3.5'
+            = _('Reopen')
+
+    %div{ class: 'border-b border-gray-100' }
+      %nav{ class: 'flex items-center gap-6' }
+        - tab_base = 'inline-flex items-center gap-1.5 h-9 -mb-px border-b-2 text-sm transition-colors duration-150'
+        - tabs = { _('Overview') => namespace_project_merge_request_path,
+                   _('Commits (%{count})') % { count: @merge_request.commits_count } => commits_namespace_project_merge_request_path,
+                   _('Pipelines (%{count})') % { count: @merge_request.pipelines.count } => pipelines_namespace_project_merge_request_path,
+                   _('Diffs (%{count})') % { count: @merge_request.diffs.count } => diffs_namespace_project_merge_request_path }
+        - tabs.each do |label, path|
+          - active = request.path == path
+          %a{ href: path, class: active ? "#{tab_base} border-gray-900 text-gray-900 font-medium" : "#{tab_base} border-transparent text-gray-500 font-normal hover:text-gray-900" }= label
 
     = yield :mr_content

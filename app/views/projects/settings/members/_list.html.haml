@@ -1,44 +1,46 @@
+- icon_button = 'flex items-center justify-center w-7 h-7 rounded-md text-gray-400 border-0 bg-transparent cursor-pointer hover:text-gray-700 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
 - if @members.any?
-  %table{class: 'w-full'}
-    %thead
-      %tr{class: 'border-b border-gray-200'}
-        %th{class: 'text-left py-3 px-4 text-sm font-semibold text-gray-600'}= _('User')
-        %th{class: 'text-left py-3 px-4 text-sm font-semibold text-gray-600'}= _('Role')
-        %th{class: 'text-left py-3 px-4 text-sm font-semibold text-gray-600'}= _('Source')
-        %th{class: 'text-left py-3 px-4 text-sm font-semibold text-gray-600'}= _('Expiration')
-        %th{class: 'text-right py-3 px-4 text-sm font-semibold text-gray-600'}= _('Actions')
-    %tbody
-      - @members.each do |member|
-        - direct = member.namespace_id == @project.namespace.id
-        %tr{id: "member-#{member.id}", class: 'border-b border-gray-100 hover:bg-gray-50'}
-          %td{class: 'py-3 px-4'}
-            %div{class: 'flex items-center gap-3'}
-              = render 'shared/user_avatar', user: member.user, size: 32, css_class: 'w-8 h-8 rounded-full'
-              %div
-                %p{class: 'text-sm font-medium text-gray-900'}= member.user.name
-                %p{class: 'text-xs text-gray-500'}= "@#{member.user.username}"
-          %td{class: 'py-3 px-4'}
-            %span{class: 'inline-block bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium'}
-              = Gitlab::Access.human_access(member.access_level_before_type_cast)
-          %td{class: 'py-3 px-4 text-sm text-gray-600'}
+  %div{class: '@container space-y-0 bg-white'}
+    - @members.each do |member|
+      - direct = member.namespace_id == @project.namespace.id
+      - role = Gitlab::Access.human_access(member.access_level_before_type_cast)
+      - expires_text = member.expires_at.present? ? _('Expires %{date}') % { date: member.expires_at.strftime('%b %d, %Y') } : _('No expiration')
+      %div{id: "member-#{member.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
+        = render 'shared/user_avatar', user: member.user, size: 32, css_class: 'w-8 h-8 flex-shrink-0 rounded-full'
+
+        %div{class: 'flex-1 min-w-0'}
+          %div{class: 'flex items-center gap-2 min-w-0'}
+            %span{class: 'text-sm font-medium text-gray-900 truncate', title: member.user.name}= member.user.name
+            %span{class: 'text-xs text-gray-500 truncate'}= "@#{member.user.username}"
+          %p{class: '@4xl:hidden text-gray-500 text-xs truncate mt-0.5'}
             - if direct
               = _('Direct member')
             - else
-              = link_to member.namespace.name, namespace_settings_members_path(member.namespace.full_path), class: 'text-blue-600 hover:underline', data: { turbo: false }
-          %td{class: 'py-3 px-4 text-sm text-gray-600'}
-            - if member.expires_at.present?
-              = member.expires_at.strftime('%b %d, %Y')
-            - else
-              = _('No expiration')
-          %td{class: 'py-3 px-4 text-right'}
-            - if direct
-              %div{class: 'flex items-center justify-end gap-2'}
-                = button_to edit_member_form_path(@project, member), method: :post, id: "edit-member-#{member.id}", class: 'px-3 py-2 text-gray-600 hover:text-blue-600 text-sm font-medium border-none bg-none cursor-pointer' do
-                  = icon 'pencil-simple', class: 'w-4 h-4'
-                = button_to delete_member_path(@project, member), method: :delete, id: "delete-member-#{member.id}", class: 'px-3 py-2 text-gray-600 hover:text-red-600 text-sm font-medium border-none bg-none cursor-pointer', data: { turbo_confirm: _('Are you sure you want to remove this member?') } do
-                  = icon 'trash', class: 'w-4 h-4'
+              = link_to member.namespace.name, namespace_settings_members_path(member.namespace.full_path), class: 'hover:text-gray-900 hover:underline underline-offset-2', data: { turbo: false }
+            ·
+            = expires_text
+
+        %div{class: 'flex-shrink-0 @4xl:w-28'}
+          %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-gray-100 text-gray-700'}= role
+
+        %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 truncate'}
+          - if direct
+            = _('Direct member')
+          - else
+            = link_to member.namespace.name, namespace_settings_members_path(member.namespace.full_path), title: member.namespace.full_name, class: 'hover:text-gray-900 hover:underline underline-offset-2', data: { turbo: false }
+
+        %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate'}= expires_text
+
+        - if direct
+          %div{class: 'flex items-center gap-0.5 w-16 flex-shrink-0 justify-end'}
+            = button_to edit_member_form_path(@project, member), method: :post, id: "edit-member-#{member.id}", class: icon_button, title: _('Edit'), 'aria-label': _('Edit') do
+              = icon 'pencil-simple', class: 'w-4 h-4'
+            = button_to delete_member_path(@project, member), method: :delete, id: "delete-member-#{member.id}", class: icon_button, title: _('Remove'), 'aria-label': _('Remove'), data: { turbo_confirm: _('Are you sure you want to remove this member?') } do
+              = icon 'trash', class: 'w-4 h-4'
+        - else
+          %div{class: 'w-16 flex-shrink-0'}
 - else
-  %div{class: 'text-center py-12 border border-gray-200 rounded-lg bg-gray-50'}
-    = icon 'users', class: 'w-12 h-12 text-gray-400 mx-auto mb-4'
-    %p{class: 'text-gray-600'}
-      = _('No members found.')
+  %div{class: 'text-center py-16'}
+    %div{class: 'w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4'}
+      = icon 'users', class: 'w-8 h-8 text-blue-400'
+    %h3{class: 'text-lg font-medium text-gray-900 mb-2'}= _('No members found.')

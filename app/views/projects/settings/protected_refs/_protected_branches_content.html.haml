@@ -1,14 +1,14 @@
 - protected_branches = @project.protected_branches
 
 %div{id: 'protected_branches_content', class: 'mb-6'}
-  %div{class: 'border border-gray-200 rounded-lg p-4 mb-6'}
+  %div{class: 'rounded-lg ring-1 ring-inset ring-gray-200 p-4 mb-6'}
     %div{class: 'flex items-start gap-3'}
-      %div{class: 'flex-shrink-0 w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center'}
+      %div{class: 'flex-shrink-0 w-8 h-8 bg-gray-50 ring-1 ring-inset ring-gray-200 rounded-lg flex items-center justify-center'}
         = icon 'shield-check', class: 'w-4 h-4 text-gray-600'
       %div{class: 'flex-1'}
-        %h3{class: 'text-base font-semibold text-gray-900 mb-1'}
+        %h3{class: 'text-sm font-semibold text-gray-900 mb-0.5'}
           = _('Add Protection Rule')
-        %p{class: 'text-sm text-gray-600 mb-4'}
+        %p{class: 'text-xs text-gray-500 mb-4'}
           = _('Protect important branches by restricting who can push to them and how')
 
         = form_with model: ProtectedBranch.new, url: namespace_project_settings_protected_branches_path(@project.namespace.parent.full_path, @project.namespace.path), html: { class: 'space-y-3' }, data: { turbo_frame: 'protected_branches_frame' } do |f|
@@ -17,51 +17,51 @@
           - branch_options = @project.repository.exists? ? @project.repository.branch_names.map { |b| [b, b] } : []
           %div{class: 'grid grid-cols-1 lg:grid-cols-2 gap-4'}
             %div{'data-controller': 'branch-select'}
-              = f.label :name, _('Branch pattern'), class: 'block text-sm font-medium text-gray-900 mb-1', for: 'protected_branch_name_select'
-              = f.select :name, options_for_select([[_('Select branch...'), ''], [_('Custom pattern...'), 'custom']] + branch_options), {}, { id: 'protected_branch_name_select', class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-branch-select-target': 'select', 'data-action': 'change->branch-select#handleChange' }
-              = f.text_field :name, placeholder: 'e.g., main, develop, release/*', id: 'protected_branch_name_input', class: 'hidden w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500', 'data-branch-select-target': 'customInput', disabled: true
+              = f.label :name, _('Branch pattern'), class: 'block text-sm text-gray-900 mb-1.5', for: 'protected_branch_name_select'
+              = f.select :name, options_for_select([[_('Select branch...'), ''], [_('Custom pattern...'), 'custom']] + branch_options), {}, { id: 'protected_branch_name_select', class: 'block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', 'data-branch-select-target': 'select', 'data-action': 'change->branch-select#handleChange' }
+              = f.text_field :name, placeholder: 'e.g., main, develop, release/*', id: 'protected_branch_name_input', class: 'hidden block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150', 'data-branch-select-target': 'customInput', disabled: true
 
             %div
-              = f.label :access_level, _('Required access level'), class: 'block text-sm font-medium text-gray-900 mb-1'
-              = f.select :access_level, options_for_select([[_('Developer'), 'developer'], [_('Maintainer'), 'maintainer'], [_('Owner'), 'owner']], 'developer'), {}, { class: 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500' }
+              = f.label :access_level, _('Required access level'), class: 'block text-sm text-gray-900 mb-1.5'
+              = f.select :access_level, options_for_select([[_('Developer'), 'developer'], [_('Maintainer'), 'maintainer'], [_('Owner'), 'owner']], 'developer'), {}, { class: 'block w-full h-9 py-0 pl-3 pr-8 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150' }
 
-          %div{class: 'border-t border-gray-200 pt-3'}
+          %div{class: 'border-t border-gray-100 pt-3'}
             %h4{class: 'text-sm font-medium text-gray-900 mb-2'}
               = _('Additional permissions')
             %div{class: 'grid grid-cols-1 md:grid-cols-3 gap-3'}
-              %label{class: 'flex items-center p-2 border border-gray-200 rounded-md hover:bg-gray-50 cursor-pointer'}
+              %label{class: 'flex items-center p-2.5 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 has-[:checked]:ring-blue-300 has-[:checked]:bg-blue-50/40 cursor-pointer transition-colors'}
                 = f.check_box :allow_push, class: 'mr-2 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
                 %div
                   %span{class: 'text-sm font-medium text-gray-900'}= _('Allow push')
                   %p{class: 'text-xs text-gray-500'}= _('Users can push commits')
 
-              %label{class: 'flex items-center p-2 border border-gray-200 rounded-md hover:bg-gray-50 cursor-pointer'}
+              %label{class: 'flex items-center p-2.5 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 has-[:checked]:ring-blue-300 has-[:checked]:bg-blue-50/40 cursor-pointer transition-colors'}
                 = f.check_box :allow_force_push, class: 'mr-2 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
                 %div
                   %span{class: 'text-sm font-medium text-gray-900'}= _('Force push')
                   %p{class: 'text-xs text-gray-500'}= _('Allow rewriting history')
 
-              %label{class: 'flex items-center p-2 border border-gray-200 rounded-md hover:bg-gray-50 cursor-pointer'}
+              %label{class: 'flex items-center p-2.5 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 has-[:checked]:ring-blue-300 has-[:checked]:bg-blue-50/40 cursor-pointer transition-colors'}
                 = f.check_box :allow_merge_to, class: 'mr-2 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500'
                 %div
                   %span{class: 'text-sm font-medium text-gray-900'}= _('Allow merge')
                   %p{class: 'text-xs text-gray-500'}= _('Can merge pull requests')
 
           %div{class: 'flex justify-end pt-3'}
-            = f.submit _('Protect Branch'), class: 'px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors'
+            = f.submit _('Protect Branch'), class: 'inline-flex items-center gap-1 h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
 
   - if protected_branches.any?
-    %div{class: 'border-t border-gray-200 pt-6'}
-      %h3{class: 'text-base font-medium text-gray-900 mb-4'}
+    %div{class: 'border-t border-gray-100 pt-5'}
+      %h3{class: 'text-sm font-semibold text-gray-900 mb-3'}
         = _('Protected Branches (%{count})') % { count: protected_branches.count }
 
       %div{id: 'protected_branches_list', class: 'space-y-3'}
         - protected_branches.each do |protected_branch|
           = render 'projects/settings/protected_refs/protected_branch_row', project: @project, protected_ref: protected_branch
   - else
-    %div{class: 'border-t border-gray-200 pt-6'}
+    %div{class: 'border-t border-gray-100 pt-5'}
       %div{class: 'text-center py-8 text-gray-500'}
-        %div{class: 'w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center'}
-          = icon 'shield', class: 'w-8 h-8 text-gray-400'
+        %div{class: 'w-12 h-12 mx-auto mb-3 bg-gray-50 rounded-full flex items-center justify-center'}
+          = icon 'shield', class: 'w-6 h-6 text-gray-400'
         %p{class: 'text-sm font-medium text-gray-700'}= _('No protected branches configured')
         %p{class: 'text-xs text-gray-500'}= _('Add protection rules above to secure important branches')
