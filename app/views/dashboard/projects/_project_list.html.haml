@@ -15,6 +15,18 @@
         %div{class: 'flex-1 min-w-0'}
           %div{class: 'flex items-center gap-2 min-w-0'}
             = link_to project.name, project.web_url, target: '_blank', title: project.name, class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate'
+            - if project.private?
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-gray-100 text-gray-700', title: _('Private')}
+                = icon 'lock', class: 'w-2.5 h-2.5 @lg:mr-0.5'
+                %span{class: 'hidden @lg:inline'}= _('Private')
+            - elsif project.internal?
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-yellow-100 text-yellow-700', title: _('Internal')}
+                = icon 'users', class: 'w-2.5 h-2.5 @lg:mr-0.5'
+                %span{class: 'hidden @lg:inline'}= _('Internal')
+            - elsif project.public?
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-green-100 text-green-700', title: _('Public')}
+                = icon 'globe', class: 'w-2.5 h-2.5 @lg:mr-0.5'
+                %span{class: 'hidden @lg:inline'}= _('Public')
             - if pinnable
               = render 'dashboard/pins/button', namespace_id: project.namespace_id, pinned: project.pin_id.present?, page: projects.current_page, filters: filters
           - if project.description.present?
@@ -25,20 +37,6 @@
             %time{datetime: project.updated_at.iso8601, title: updated_title}= updated_text
 
         %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 truncate', title: parent_title}= parent_name
-
-        %div{class: 'flex-shrink-0 @4xl:w-24'}
-          - if project.private?
-            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700', title: _('Private')}
-              = icon 'lock', class: 'w-2.5 h-2.5 @lg:mr-0.5'
-              %span{class: 'hidden @lg:inline'}= _('Private')
-          - elsif project.internal?
-            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700', title: _('Internal')}
-              = icon 'users', class: 'w-2.5 h-2.5 @lg:mr-0.5'
-              %span{class: 'hidden @lg:inline'}= _('Internal')
-          - elsif project.public?
-            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700', title: _('Public')}
-              = icon 'globe', class: 'w-2.5 h-2.5 @lg:mr-0.5'
-              %span{class: 'hidden @lg:inline'}= _('Public')
 
         %time{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: project.updated_at.iso8601, title: updated_title}= updated_text
 

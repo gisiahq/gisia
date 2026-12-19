@@ -4,35 +4,40 @@
   = render 'shared/breadcrumb', nodes: nodes
 
 - can_admin = current_user&.can?(:admin_group_runners, @namespace)
+- primary_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center justify-between mb-6'}
-        %div{class: 'flex items-center gap-4'}
-          %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl font-bold'}
-            = icon 'gear', class: 'w-8 h-8'
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
+
+    %div{class: 'pt-2 pb-5'}
+      %div{class: 'flex items-center gap-3'}
+        %div{class: 'w-10 h-10 flex-shrink-0 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 text-white ring-1 ring-inset ring-white/15 flex items-center justify-center'}
+          = icon 'gear', class: 'w-5 h-5'
+        %div{class: 'min-w-0'}
+          %h1{class: 'text-xl font-semibold text-gray-900'}= _('Runners')
+          %p{class: 'text-sm text-gray-500'}= _('Runners available to this group — instance, inherited, and its own')
+
+    - if can_admin
+      - ancestor_disabled = @ancestor_shared_runners_disabled
+      = form_with url: namespace_settings_ci_cd_path(@namespace.full_path), method: :patch, local: true, class: 'mb-8 rounded-lg ring-1 ring-inset ring-gray-200 bg-white p-5' do |f|
+        %h2{class: 'text-sm font-semibold text-gray-900 mb-3'}= _('Shared runners')
+        %div{class: 'flex items-start gap-2'}
+          = hidden_field_tag 'namespace_setting[shared_runners_enabled]', '0'
+          = check_box_tag 'namespace_setting[shared_runners_enabled]', '1', !ancestor_disabled && @namespace.namespace_settings&.shared_runners_enabled, disabled: ancestor_disabled, class: 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:opacity-50'
           %div
-            %h1{class: 'text-2xl font-bold text-gray-900'}= _('Runners')
-            %p{class: 'text-gray-600'}= _('Runners available to this group — instance, inherited, and its own')
-        - if can_admin
-          = link_to new_namespace_settings_runner_path(@namespace.full_path), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200' do
-            = icon 'plus', class: 'w-4 h-4'
-            = _('New group runner')
-
-      - if can_admin
-        - ancestor_disabled = @ancestor_shared_runners_disabled
-        %div{class: 'bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6'}
-          %h3{class: 'text-lg font-semibold text-gray-900 mb-4'}= _('Shared runners')
-          = form_with url: namespace_settings_ci_cd_path(@namespace.full_path), method: :patch, local: true do |f|
-            %div{class: 'flex items-center mb-4'}
-              = hidden_field_tag 'namespace_setting[shared_runners_enabled]', '0'
-              = check_box_tag 'namespace_setting[shared_runners_enabled]', '1', !ancestor_disabled && @namespace.namespace_settings&.shared_runners_enabled, disabled: ancestor_disabled, class: 'h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
-              %label{class: 'ml-2 block text-sm text-gray-900'}= _('Enable instance runners for all projects in this group')
+            = label_tag 'namespace_setting[shared_runners_enabled]', _('Enable instance runners for all projects in this group'), class: 'block text-sm text-gray-900'
             - if ancestor_disabled
-              %p{class: 'text-xs text-gray-500 mb-4'}= _('Instance runners are disabled by a parent group and cannot be enabled here.')
+              %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Instance runners are disabled by a parent group and cannot be enabled here.')
             - else
-              %p{class: 'text-xs text-gray-500 mb-4'}= _('When disabled, projects in this group and its subgroups cannot use instance runners.')
-              = f.submit _('Save changes'), class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200'
+              %p{class: 'text-xs text-gray-500 mt-0.5'}= _('When disabled, projects in this group and its subgroups cannot use instance runners.')
+        - unless ancestor_disabled
+          = f.submit _('Save changes'), class: "#{primary_button} px-2.5 mt-3 ml-6"
 
-      = render 'list', can_admin: can_admin
+    %div{class: 'flex items-center justify-between pb-3 mb-2 border-b border-gray-100'}
+      %h2{class: 'text-sm font-semibold text-gray-900'}= _('Available runners')
+      - if can_admin
+        = link_to new_namespace_settings_runner_path(@namespace.full_path), class: primary_button do
+          = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+          = _('New group runner')
+
+    = render 'list', can_admin: can_admin

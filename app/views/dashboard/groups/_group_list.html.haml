@@ -10,25 +10,23 @@
         %div{class: 'flex-1 min-w-0'}
           %div{class: 'flex items-center gap-2 min-w-0'}
             = link_to group.full_name, namespace_show_path(group.namespace.full_path), class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate', title: group.full_name, data: { turbo_frame: "_top" }
+            - if group.private?
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-gray-100 text-gray-700', title: _('Private')}
+                = icon 'lock', class: 'w-2.5 h-2.5 @lg:mr-0.5'
+                %span{class: 'hidden @lg:inline'}= _('Private')
+            - elsif group.internal?
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-yellow-100 text-yellow-700', title: _('Internal')}
+                = icon 'users', class: 'w-2.5 h-2.5 @lg:mr-0.5'
+                %span{class: 'hidden @lg:inline'}= _('Internal')
+            - elsif group.public?
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0 bg-green-100 text-green-700', title: _('Public')}
+                = icon 'globe', class: 'w-2.5 h-2.5 @lg:mr-0.5'
+                %span{class: 'hidden @lg:inline'}= _('Public')
             = render 'dashboard/pins/button', namespace_id: group.namespace_id, pinned: group.pin_id.present?, page: groups.current_page
           - if group.description.present?
             %p{class: 'hidden @4xl:block text-gray-500 text-xs truncate mt-0.5', title: group.description}= group.description
           %p{class: '@4xl:hidden text-gray-500 text-xs truncate mt-0.5'}
             %time{datetime: group.updated_at.iso8601, title: updated_title}= updated_text
-
-        %div{class: 'flex-shrink-0 @4xl:w-24'}
-          - if group.private?
-            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700', title: _('Private')}
-              = icon 'lock', class: 'w-2.5 h-2.5 @lg:mr-0.5'
-              %span{class: 'hidden @lg:inline'}= _('Private')
-          - elsif group.internal?
-            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700', title: _('Internal')}
-              = icon 'users', class: 'w-2.5 h-2.5 @lg:mr-0.5'
-              %span{class: 'hidden @lg:inline'}= _('Internal')
-          - elsif group.public?
-            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700', title: _('Public')}
-              = icon 'globe', class: 'w-2.5 h-2.5 @lg:mr-0.5'
-              %span{class: 'hidden @lg:inline'}= _('Public')
 
         %time{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: group.updated_at.iso8601, title: updated_title}= updated_text
 

@@ -1,75 +1,73 @@
+- text_button = 'inline-flex items-center h-7 px-2 rounded-md text-xs font-normal text-gray-600 border-0 bg-transparent cursor-pointer hover:text-gray-900 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
+- tile_colors = ['bg-blue-50 text-blue-600 ring-blue-200', 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'bg-amber-50 text-amber-600 ring-amber-200', 'bg-rose-50 text-rose-600 ring-rose-200', 'bg-violet-50 text-violet-600 ring-violet-200', 'bg-cyan-50 text-cyan-600 ring-cyan-200', 'bg-slate-100 text-slate-600 ring-slate-300']
+- badge = 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal flex-shrink-0'
 - if @runners&.any?
-  %div{class: 'space-y-0 bg-white border border-gray-200 rounded-lg overflow-hidden'}
-    %div{class: 'bg-gray-100 px-6 py-3 border-b border-gray-200'}
-      %div{class: 'flex items-center justify-between'}
-        %div{class: 'flex items-center gap-3 flex-1 min-w-0'}
-          %div{class: 'flex-1 min-w-0'}
-            %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider'}= _('Runner')
-        %div{class: 'flex items-center gap-3 flex-shrink-0'}
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-32'}= _('Source')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Tags')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-32'}= _('Last Contact')
-          %div{class: 'text-xs font-medium text-gray-500 uppercase tracking-wider w-24'}= _('Actions')
+  %div{class: '@container space-y-0 bg-white'}
     - @runners.each do |runner|
       - owned_here = @manageable_runner_ids.include?(runner.id)
       - manageable = can_admin && owned_here
-      %div{class: 'px-6 py-4 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200 last:border-b-0'}
-        %div{class: 'flex items-center justify-between'}
-          %div{class: 'flex items-center gap-3 flex-1 min-w-0'}
-            %div{class: 'flex-shrink-0 h-8 w-8'}
-              = icon 'gear', class: 'w-8 h-8 text-gray-400'
-            %div{class: 'flex-1 min-w-0'}
-              %div{class: 'flex items-center gap-2'}
-                %span{class: 'font-medium text-gray-900 truncate'}= "##{runner.id}"
-                - if runner.instance_type?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium flex-shrink-0 bg-purple-100 text-purple-700'}= _('Instance')
-                - elsif runner.group_type?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium flex-shrink-0 bg-blue-100 text-blue-700'}= _('Group')
-                - elsif runner.project_type?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium flex-shrink-0 bg-green-100 text-green-700'}= _('Project')
-                - if runner.online?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 flex-shrink-0'}= _('Online')
-                - elsif runner.stale?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700 flex-shrink-0'}= _('Stale')
-                - elsif runner.contacted_at.nil?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 flex-shrink-0'}= _('Never contacted')
-                - else
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 flex-shrink-0'}= _('Offline')
-                - unless runner.active?
-                  %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700 flex-shrink-0'}= _('Paused')
-              %p{class: 'text-gray-500 text-xs truncate mt-0.5'}= runner.description.presence || _('No description')
-          %div{class: 'flex items-center gap-3 flex-shrink-0'}
-            %div{class: 'text-xs w-32 truncate'}
-              - source = @runner_source[runner]
-              - if source
-                = link_to source[:name], source[:path], class: 'text-blue-600 hover:underline', data: { turbo: false }
-              - else
-                %span{class: 'text-gray-600'}= _('Instance')
-            %div{class: 'w-24'}
-              - if runner.tags.any?
-                %div{class: 'flex flex-wrap gap-1'}
-                  - runner.tags.take(2).each do |tag|
-                    %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700'}= tag.name
-                  - if runner.tags.size > 2
-                    %span{class: 'text-xs text-gray-500'}= "+#{runner.tags.size - 2}"
-              - else
-                %span{class: 'text-xs text-gray-500'}= _('None')
-            %div{class: 'text-xs text-gray-400 w-32'}
-              = format_datetime(runner.contacted_at, current_user) || _('Never')
-            %div{class: 'flex items-center gap-1 w-24'}
-              - if manageable
-                = link_to _('Edit'), edit_namespace_settings_runner_path(@namespace.full_path, runner), class: 'p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg text-xs'
-                - if runner.active?
-                  = button_to _('Pause'), pause_namespace_settings_runner_path(@namespace.full_path, runner), method: :post, class: 'p-2 text-orange-600 hover:text-orange-800 hover:bg-orange-50 rounded-lg text-xs border-none bg-transparent cursor-pointer'
-                - else
-                  = button_to _('Resume'), resume_namespace_settings_runner_path(@namespace.full_path, runner), method: :post, class: 'p-2 text-green-600 hover:text-green-800 hover:bg-green-50 rounded-lg text-xs border-none bg-transparent cursor-pointer'
-              - elsif !owned_here
-                %span{class: 'text-xs text-gray-400'}= _('Inherited')
+      - source = @runner_source[runner]
+      - contacted = format_datetime(runner.contacted_at, current_user) || _('Never')
+      %div{id: "runner-#{runner.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
+        %span{class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset #{tile_colors[runner.id % tile_colors.size]}", 'aria-hidden': true}
+          = icon 'gear', class: 'w-4 h-4'
+
+        %div{class: 'flex-1 min-w-0'}
+          %div{class: 'flex items-center gap-1.5 min-w-0'}
+            %span{class: 'text-sm font-medium text-gray-900 tabular-nums mr-0.5'}= "##{runner.id}"
+            - if runner.instance_type?
+              %span{class: "#{badge} bg-purple-100 text-purple-700"}= _('Instance')
+            - elsif runner.group_type?
+              %span{class: "#{badge} bg-blue-100 text-blue-700"}= _('Group')
+            - elsif runner.project_type?
+              %span{class: "#{badge} bg-green-100 text-green-700"}= _('Project')
+            - if runner.online?
+              %span{class: "#{badge} bg-green-100 text-green-700"}= _('Online')
+            - elsif runner.stale?
+              %span{class: "#{badge} bg-yellow-100 text-yellow-700"}= _('Stale')
+            - elsif runner.contacted_at.nil?
+              %span{class: "#{badge} bg-gray-100 text-gray-700"}= _('Never contacted')
+            - else
+              %span{class: "#{badge} bg-red-100 text-red-700"}= _('Offline')
+            - unless runner.active?
+              %span{class: "#{badge} bg-orange-100 text-orange-700"}= _('Paused')
+          %p{class: 'text-gray-500 text-xs truncate mt-0.5', title: runner.description}= runner.description.presence || _('No description')
+          %p{class: '@4xl:hidden text-gray-500 text-xs truncate mt-0.5'}
+            = source ? source[:name] : _('Instance')
+            ·
+            = contacted
+
+        %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 truncate'}
+          - if source
+            = link_to source[:name], source[:path], title: source[:name], class: 'hover:text-gray-900 hover:underline underline-offset-2', data: { turbo: false }
+          - else
+            = _('Instance')
+
+        %div{class: 'hidden @4xl:flex w-32 flex-shrink-0 flex-wrap gap-1'}
+          - if runner.tags.any?
+            - runner.tags.take(2).each do |tag|
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded text-xs font-normal bg-gray-100 text-gray-700 max-w-full truncate', title: tag.name}= tag.name
+            - if runner.tags.size > 2
+              %span{class: 'text-xs text-gray-500', title: runner.tags.map(&:name).join(', ')}= "+#{runner.tags.size - 2}"
+          - else
+            %span{class: 'text-xs text-gray-400'}= _('No tags')
+
+        %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', title: _('Last contact')}= contacted
+
+        %div{class: 'flex items-center justify-end gap-0.5 w-32 flex-shrink-0'}
+          - if manageable
+            = link_to _('Edit'), edit_namespace_settings_runner_path(@namespace.full_path, runner), class: text_button
+            - if runner.active?
+              = button_to _('Pause'), pause_namespace_settings_runner_path(@namespace.full_path, runner), method: :post, class: text_button
+            - else
+              = button_to _('Resume'), resume_namespace_settings_runner_path(@namespace.full_path, runner), method: :post, class: text_button
+          - elsif !owned_here
+            %span{class: 'text-xs text-gray-400'}= _('Inherited')
 
   = render 'shared/pagination', collection: @runners, url_params: {}
 - else
-  %div{class: 'bg-white border border-gray-200 rounded-lg p-16 text-center'}
-    %div{class: 'w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center mx-auto mb-4'}
-      = icon 'gear', class: 'w-8 h-8 text-gray-500'
+  %div{class: 'text-center py-16'}
+    %div{class: 'w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4'}
+      = icon 'gear', class: 'w-8 h-8 text-blue-400'
     %h3{class: 'text-lg font-medium text-gray-900 mb-2'}= _('No runners available')
-    %p{class: 'text-gray-500 text-sm'}= _('Create a group runner to run jobs for all projects in this group.')
+    %p{class: 'text-gray-500'}= _('Create a group runner to run jobs for all projects in this group.')
