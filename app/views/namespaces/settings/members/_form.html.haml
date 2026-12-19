@@ -4,28 +4,32 @@
 - method = editing ? :patch : :post
 - field = 'block w-full h-9 py-0 px-3 border-0 rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-150'
 
-%div{class: 'flex items-center justify-between pb-3 mb-4 border-b border-gray-100'}
-  %h2{class: 'text-sm font-semibold text-gray-900'}= editing ? _('Edit member') : _('New member')
+= form_with(model: member, url: url, method: method, local: false, scope: :member, class: 'pt-2') do |form|
+  = render layout: 'shared/forms/section', locals: { title: editing ? _('Edit member') : _('New member'), description: _('Choose who joins the group, their role, and when access ends.') } do
+    %div
+      = form.label :user_id, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+        = icon 'user', class: 'w-4 h-4 text-blue-500'
+        = _('User')
+      - if editing
+        %div{class: 'flex items-center gap-2 h-9 px-3 rounded-md ring-1 ring-inset ring-gray-200 bg-gray-50'}
+          = render 'shared/user_avatar', user: @member.user, size: 20, css_class: 'w-5 h-5 rounded-full'
+          %span{class: 'text-sm text-gray-700 truncate'}
+            = "#{@member.user.name} (@#{@member.user.username})"
+      - else
+        = form.select :user_id, @users.map { |u| ["#{u.name} (@#{u.username})", u.id] }, { prompt: _('Select a user') }, class: "#{field} pr-8 cursor-pointer"
 
-= form_with(model: member, url: url, method: method, local: false, scope: :member, class: 'max-w-xl space-y-5') do |form|
-  %div
-    = form.label :user_id, _('User'), class: 'block text-sm font-medium text-gray-900 mb-1.5'
-    - if editing
-      %div{class: 'flex items-center gap-2 h-9 px-3 rounded-md ring-1 ring-inset ring-gray-200 bg-gray-50'}
-        = render 'shared/user_avatar', user: @member.user, size: 20, css_class: 'w-5 h-5 rounded-full'
-        %span{class: 'text-sm text-gray-700 truncate'}
-          = "#{@member.user.name} (@#{@member.user.username})"
-    - else
-      = form.select :user_id, @users.map { |u| ["#{u.name} (@#{u.username})", u.id] }, { prompt: _('Select a user') }, class: "#{field} pr-8 cursor-pointer"
+    %div
+      = form.label :access_level, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+        = icon 'shield-check', class: 'w-4 h-4 text-indigo-500'
+        = _('Role')
+      = form.select :access_level, assignable_access_levels.map { |k, _| [Gitlab::Access.human_access(_), k] }, {}, class: "#{field} pr-8 cursor-pointer"
 
-  %div
-    = form.label :access_level, _('Role'), class: 'block text-sm font-medium text-gray-900 mb-1.5'
-    = form.select :access_level, assignable_access_levels.map { |k, _| [Gitlab::Access.human_access(_), k] }, {}, class: "#{field} pr-8 cursor-pointer"
+    %div
+      = form.label :expires_at, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+        = icon 'calendar-blank', class: 'w-4 h-4 text-orange-500'
+        = _('Expiration date (optional)')
+      = form.date_field :expires_at, class: field
 
-  %div
-    = form.label :expires_at, _('Expiration date (optional)'), class: 'block text-sm font-medium text-gray-900 mb-1.5'
-    = form.date_field :expires_at, class: field
-
-  %div{class: 'flex items-center gap-2 pt-2'}
+  = render layout: 'shared/forms/actions' do
     = form.submit(editing ? _('Update Member') : _('Add Member'), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150')
     = link_to _('Cancel'), namespace_settings_members_path(@namespace.full_path), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'

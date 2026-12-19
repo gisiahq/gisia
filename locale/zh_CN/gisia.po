@@ -2807,3 +2807,90 @@ msgstr "移除"
 
 msgid "The runner stops picking up jobs and cannot be restored."
 msgstr "Runner 将停止接收作业，且无法恢复。"
+
+msgid "Brief description of your group"
+msgstr "简要描述您的群组"
+
+msgid "Brief description of your project"
+msgstr "简要描述您的项目"
+
+msgid "Create a new group to organize projects and collaborate"
+msgstr "创建新群组来组织项目并协作"
+
+msgid "Create a new project to organize your work"
+msgstr "创建新项目来组织您的工作"
+
+msgid "Group Path"
+msgstr "群组路径"
+
+msgid "No Parent Group"
+msgstr "无父群组"
+
+msgid "Parent Group"
+msgstr "父群组"
+
+msgid "Update your group details"
+msgstr "更新群组详情"
+
+msgid "e.g., Development Team"
+msgstr "例如：Development Team"
+
+msgid "e.g., My Awesome Project"
+msgstr "例如：My Awesome Project"
+
+msgid "e.g., development, staging"
+msgstr "例如：development, staging"
+
+msgid "e.g., development-team"
+msgstr "例如：development-team"
+
+msgid "e.g., my-awesome-project"
+msgstr "例如：my-awesome-project"
+
+msgid "Access"
+msgstr "访问"
+
+msgid "Any signed-in user can see it."
+msgstr "任何已登录用户都可以看到。"
+
+msgid "Anyone can see it without signing in."
+msgstr "任何人无需登录即可看到。"
+
+msgid "Choose who joins the group, their role, and when access ends."
+msgstr "选择加入群组的用户、其角色以及访问截止时间。"
+
+msgid "Edit label"
+msgstr "编辑标记"
+
+msgid "How labels behave on issues."
+msgstr "标记在议题上的行为。"
+
+msgid "Labels help you organize and filter issues and merge requests."
+msgstr "标记可帮助您组织和筛选议题与合并请求。"
+
+msgid "New label"
+msgstr "新标记"
+
+msgid "Only members of this group can see it."
+msgstr "仅此群组的成员可以看到。"
+
+msgid "Only members of this project can see it."
+msgstr "仅此项目的成员可以看到。"
+
+msgid "Pause the runner or limit how long its jobs can run."
+msgstr "暂停 Runner 或限制其作业的运行时长。"
+
+msgid "The name, URL path and description of the group."
+msgstr "群组的名称、URL 路径和描述。"
+
+msgid "The name, URL path and description of the project."
+msgstr "项目的名称、URL 路径和描述。"
+
+msgid "Where the group lives and who can see it."
+msgstr "群组所在位置以及谁可以看到它。"
+
+msgid "Where the project lives and who can see it."
+msgstr "项目所在位置以及谁可以看到它。"
+
+msgid "Which jobs the runner picks up and how it is described."
+msgstr "Runner 接收哪些作业以及如何描述它。"

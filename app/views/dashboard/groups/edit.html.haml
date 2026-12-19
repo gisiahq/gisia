@@ -1,15 +1,18 @@
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+- content_for :title, _('Edit Group')
+- content_for :breadcrumb do
+  - nodes = [{ label: _('Your work'), path: '/' }, { label: _('Groups'), path: dashboard_groups_path }, { label: @group.name_was.presence || @group.name, path: namespace_show_path(@group.namespace.full_path) }, { label: _('Edit'), path: edit_dashboard_group_path(@group) }]
+  = render 'shared/breadcrumb', nodes: nodes
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-6'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center text-white text-xl font-bold shadow-lg'}
-          = icon 'circles-three', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}
-            = @group.new_record? ? 'Create Group' : 'Edit Group'
-          %p{class: 'text-gray-600'}
-            = @group.new_record? ? 'Create a new group to organize projects and collaborate' : 'Update your group details'
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
+
+    %div{class: 'pt-2 pb-5'}
+      %div{class: 'flex items-center gap-3'}
+        %div{class: 'w-10 h-10 flex-shrink-0 rounded-lg bg-gradient-to-br from-fuchsia-500 to-violet-600 text-white ring-1 ring-inset ring-white/15 flex items-center justify-center'}
+          = icon 'circles-three', class: 'w-5 h-5'
+        %div{class: 'min-w-0'}
+          %h1{class: 'text-xl font-semibold text-gray-900'}= _('Edit Group')
+          %p{class: 'text-sm text-gray-500'}= _('Update your group details')
 
     = turbo_frame_tag 'show_group' do
       = render 'form'

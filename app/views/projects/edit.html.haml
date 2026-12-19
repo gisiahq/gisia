@@ -1,20 +1,18 @@
 - content_for :title, _('Settings')
 - content_for :breadcrumb do
-  - nodes = [*project_breadcrumb_nodes(@project), { label: 'Settings', path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }]
+  - nodes = [*project_breadcrumb_nodes(@project), { label: _('Settings'), path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+%div{class: 'w-full bg-white px-14 py-2'}
+  %div{class: 'w-full'}
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-6'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-lg'}
-          = icon 'briefcase', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}
-            = _('Edit Project')
-          %p{class: 'text-gray-600'}
-            = _('Update your project details')
+    %div{class: 'pt-2 pb-5'}
+      %div{class: 'flex items-center gap-3'}
+        %div{class: 'w-10 h-10 flex-shrink-0 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 text-white ring-1 ring-inset ring-white/15 flex items-center justify-center'}
+          = icon 'briefcase', class: 'w-5 h-5'
+        %div{class: 'min-w-0'}
+          %h1{class: 'text-xl font-semibold text-gray-900'}= _('Edit Project')
+          %p{class: 'text-sm text-gray-500'}= _('Update your project details')
 
     = turbo_frame_tag 'show_project' do
       = render 'form'

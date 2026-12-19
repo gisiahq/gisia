@@ -1,0 +1,9 @@
+-# Two-column form section: title and description on the left, fields on the right.
+-# Usage: = render layout: 'shared/forms/section', locals: { title: _('General'), description: _('...') } do
+%section{class: 'grid grid-cols-1 lg:grid-cols-[11rem_minmax(0,1fr)] gap-x-8 gap-y-4 py-6 border-b border-gray-100 first:pt-2'}
+  %div
+    %h2{class: 'text-sm font-semibold text-gray-900'}= title
+    - if local_assigns[:description].present?
+      %p{class: 'text-xs text-gray-500 mt-1 leading-relaxed'}= description
+  %div{class: 'space-y-5 min-w-0'}
+    = yield

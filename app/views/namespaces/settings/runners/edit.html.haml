@@ -18,12 +18,12 @@
           %p{class: 'text-sm text-gray-500'}= _('Update runner configuration and settings')
 
     = form_with model: @runner, url: namespace_settings_runner_path(@namespace.full_path, @runner), method: :patch, local: true do |f|
-      %div{class: 'max-w-xl space-y-5 mb-8'}
-        %div{class: 'pb-3 mb-4 border-b border-gray-100'}
-          %h2{class: 'text-sm font-semibold text-gray-900'}= _('Basic Configuration')
+      = render layout: 'shared/forms/section', locals: { title: _('Basic Configuration'), description: _('Which jobs the runner picks up and how it is described.') } do
 
         %div
-          = f.label :tags, _('Tags'), class: 'block text-sm font-medium text-gray-900 mb-0.5'
+          = f.label :tags, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-0.5' do
+            = icon 'tag', class: 'w-4 h-4 text-blue-500'
+            = _('Tags')
           %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Add tags to specify jobs that the runner can run.')
           = f.text_field :tags, value: @runner.tags.pluck(:name).join(", "), class: field
           %p{class: 'text-xs text-gray-500 mt-1'}
@@ -37,12 +37,12 @@
             %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Use the runner for jobs without tags in addition to tagged jobs.')
 
         %div
-          = f.label :description, _('Runner description'), class: 'block text-sm font-medium text-gray-900 mb-1.5'
+          = f.label :description, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-1.5' do
+            = icon 'note', class: 'w-4 h-4 text-purple-500'
+            = _('Runner description')
           = f.text_field :description, class: field
 
-      %div{class: 'max-w-xl space-y-5 mb-8'}
-        %div{class: 'pb-3 mb-4 border-b border-gray-100'}
-          %h2{class: 'text-sm font-semibold text-gray-900'}= _('Advanced Configuration')
+      = render layout: 'shared/forms/section', locals: { title: _('Advanced Configuration'), description: _('Pause the runner or limit how long its jobs can run.') } do
 
         %div{class: 'flex items-start gap-2'}
           = f.check_box :paused, checked: !@runner.active?, class: checkbox
@@ -51,16 +51,18 @@
             %p{class: 'text-xs text-gray-500 mt-0.5'}= _('Stop the runner from accepting new jobs.')
 
         %div
-          = f.label :maximum_timeout, _('Maximum job timeout'), class: 'block text-sm font-medium text-gray-900 mb-0.5'
+          = f.label :maximum_timeout, class: 'flex items-center gap-1.5 text-sm font-medium text-gray-900 mb-0.5' do
+            = icon 'timer', class: 'w-4 h-4 text-orange-500'
+            = _('Maximum job timeout')
           %p{class: 'text-xs text-gray-500 mb-1.5'}= _('Maximum amount of time the runner can run before it terminates.')
           = f.number_field :maximum_timeout, class: field
           %p{class: 'text-xs text-gray-500 mt-1'}= _('Enter the job timeout in seconds. Must be a minimum of 600 seconds.')
 
-      %div{class: 'flex items-center gap-2'}
+      = render layout: 'shared/forms/actions' do
         = f.submit _('Update Runner'), class: 'inline-flex items-center gap-1 h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
         = link_to _('Cancel'), namespace_settings_runners_path(@namespace.full_path), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
 
-    %div{class: 'max-w-xl mt-10 pt-4 border-t border-gray-100 flex items-center justify-between gap-4'}
+    %div{class: 'mt-10 pt-6 border-t border-gray-100 grid grid-cols-1 lg:grid-cols-[11rem_minmax(0,1fr)] gap-x-8 gap-y-3 items-start'}
       %div
         %h2{class: 'text-sm font-semibold text-gray-900'}= _('Delete runner')
         %p{class: 'text-xs text-gray-500 mt-0.5'}= _('The runner stops picking up jobs and cannot be restored.')
