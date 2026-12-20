@@ -19,7 +19,7 @@ class Projects::JobsController < Projects::ApplicationController
   before_action :job, only: [:show, :raw, :retry, :cancel]
 
   def index
-    @jobs = project.builds
+    @jobs = project.builds.preload(:user)
     @jobs = @jobs.where(status: job_params[:status]) if job_params[:status].present?
     @jobs = @jobs.order(id: :desc).page(params[:page]).per(20)
     @statuses = Ci::HasStatus::AVAILABLE_STATUSES

@@ -1,21 +1,43 @@
+- tile_colors = { 'success' => 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'failed' => 'bg-rose-50 text-rose-600 ring-rose-200', 'running' => 'bg-blue-50 text-blue-600 ring-blue-200', 'pending' => 'bg-amber-50 text-amber-600 ring-amber-200', 'created' => 'bg-slate-50 text-slate-500 ring-slate-200' }
+- tile_icons = { 'success' => 'check', 'failed' => 'x', 'running' => 'circle-notch', 'pending' => 'hourglass-medium', 'created' => 'circle' }
+- view_button = 'inline-flex items-center h-7 px-2 rounded-md text-gray-600 text-xs font-normal hover:text-gray-900 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150 flex-shrink-0'
+- show_pipeline = local_assigns.fetch(:show_pipeline, false)
 - if @jobs.any?
-  %div{ class: 'bg-white' }
+  %div{ class: '@container bg-white' }
     - @jobs.each do |job|
       - job_path = namespace_project_job_path(@project.namespace.parent.full_path, @project.namespace.path, job)
       %div{ class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
+        %span{ class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-full ring-1 ring-inset #{tile_colors.fetch(job.status, 'bg-slate-100 text-slate-500 ring-slate-200')}", 'aria-hidden': true }
+          = icon tile_icons.fetch(job.status, 'minus'), class: "w-4 h-4 #{'animate-spin' if job.status == 'running'}"
+
         %div{ class: 'flex-1 min-w-0' }
-          %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
+          %div{ class: 'flex items-center gap-2 min-w-0' }
             = link_to job.name, job_path, class: 'text-sm font-medium text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
-            = render 'shared/ci_status', status: job.status
+            %span{ class: 'inline-flex items-center px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-normal flex-shrink-0' }= job.ci_stage&.name || 'test'
           %div{ class: 'flex flex-wrap items-center gap-x-1.5 mt-1 text-xs text-gray-500' }
-            %span{ class: 'inline-flex items-center px-1.5 py-0.5 rounded bg-gray-100 text-gray-600' }= job.ci_stage&.name || 'test'
-            %span ·
             %span= _('%{time} ago') % { time: time_ago_in_words(job.created_at) }
             - if job.complete? && job.duration.present?
               %span ·
               %span{ class: 'inline-flex items-center gap-1 tabular-nums' }
                 = icon 'clock', class: 'w-3 h-3'
                 = time_interval_in_words(job.duration)
+
+        - if show_pipeline
+          %div{ class: 'hidden @3xl:block w-36 flex-shrink-0 text-xs truncate' }
+            - if job.pipeline_id
+              = link_to jobs_namespace_project_pipeline_path(@project.namespace.parent.full_path, @project.path, job.pipeline_id), class: 'inline-flex items-center gap-1 max-w-full text-gray-600 hover:text-blue-600 hover:underline underline-offset-2 transition-colors', title: _('Pipeline') do
+                = icon 'tree-structure', class: 'w-3.5 h-3.5 flex-shrink-0'
+                %span{ class: 'truncate' }= "Pipeline ##{job.pipeline_id}"
+
+        %div{ class: 'hidden @2xl:block w-24 flex-shrink-0' }
+          = render 'shared/ci_status', status: job.status
+
+        %div{ class: 'hidden @3xl:flex w-32 flex-shrink-0 items-center gap-1.5 min-w-0' }
+          - if job.user
+            = render 'shared/user_avatar', user: job.user, size: 20, css_class: 'w-5 h-5 flex-shrink-0 rounded-full'
+            %span{ class: 'text-xs text-gray-600 truncate', title: job.user.name }= job.user.name
+
+        = link_to _('View'), job_path, class: view_button
 
 - else
   %div{ class: 'text-center py-16' }

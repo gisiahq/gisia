@@ -13,6 +13,6 @@
       clear_url: namespace_project_jobs_path(@project.namespace.parent.full_path, @project.namespace.path),
       statuses: @statuses
     %div{id: 'jobs-list'}
-      = render 'projects/pipelines/jobs'
+      = render 'projects/pipelines/jobs', show_pipeline: true
 
       = render 'shared/pagination', collection: @jobs, url_params: @pagination_params, turbo_frame: nil if respond_to?(:render)
