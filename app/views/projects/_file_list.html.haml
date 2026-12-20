@@ -6,7 +6,7 @@
           - path = "/#{@path}" if @path.present? && @path != '/'
           - if file.type == :tree
             - file_url = namespace_project_tree_url(@project.namespace.parent.full_path, @project.path, "#{@current_ref}#{path}/#{file.name}", ref_type: @ref_type)
-            = icon('folder', class: 'w-4 h-4 text-sky-500 flex-shrink-0')
+            = icon('folder', class: 'w-4 h-4 text-blue-500 flex-shrink-0')
           - else
             - file_url = namespace_project_blob_url(@project.namespace.parent.full_path, @project.path, "#{@current_ref}#{path}/#{file.name}", ref_type: @ref_type)
             = icon('file', class: 'w-4 h-4 text-gray-400 flex-shrink-0')
