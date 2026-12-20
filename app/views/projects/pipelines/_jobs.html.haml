@@ -7,8 +7,8 @@
     - @jobs.each do |job|
       - job_path = namespace_project_job_path(@project.namespace.parent.full_path, @project.namespace.path, job)
       %div{ class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
-        %span{ class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-full ring-1 ring-inset #{tile_colors.fetch(job.status, 'bg-slate-100 text-slate-500 ring-slate-200')}", 'aria-hidden': true }
-          = icon tile_icons.fetch(job.status, 'minus'), class: "w-4 h-4 #{'animate-spin' if job.status == 'running'}"
+        %span{ class: "flex items-center justify-center w-7 h-7 flex-shrink-0 rounded-full ring-1 ring-inset #{tile_colors.fetch(job.status, 'bg-slate-100 text-slate-500 ring-slate-200')}", 'aria-hidden': true }
+          = icon tile_icons.fetch(job.status, 'minus'), class: "w-3.5 h-3.5 #{'animate-spin' if job.status == 'running'}"
 
         %div{ class: 'flex-1 min-w-0' }
           %div{ class: 'flex items-center gap-2 min-w-0' }

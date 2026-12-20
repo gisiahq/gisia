@@ -62,7 +62,7 @@
           - updated_title = format_datetime(issue.updated_at, current_user)
           %div{ id: "issue-#{issue.id}", class: 'group flex items-start gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
             - status_style = issue.closed? ? ['check-circle', 'bg-blue-50 text-blue-600 ring-blue-200'] : ['note', 'bg-emerald-50 text-emerald-600 ring-emerald-200']
-            %span{ class: "flex items-center justify-center w-6 h-6 mt-0.5 flex-shrink-0 rounded-full ring-1 ring-inset #{status_style[1]}", 'aria-hidden': true }
+            %span{ class: "flex items-center justify-center w-7 h-7 self-center flex-shrink-0 rounded-full ring-1 ring-inset #{status_style[1]}", 'aria-hidden': true }
               = icon status_style[0], class: 'w-3.5 h-3.5'
             %div{ class: 'flex-1 min-w-0' }
               %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
