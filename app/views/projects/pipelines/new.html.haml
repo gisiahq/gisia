@@ -5,11 +5,11 @@
 
 %div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
-    = render layout: 'shared/page_header', locals: { icon: 'play', gradient: 'from-amber-400 to-orange-600', title: _('Run pipeline'), subtitle: _('Start a new pipeline for a branch or tag') } do
+    = render layout: 'shared/page_header', locals: { icon: 'tree-structure', gradient: 'from-amber-400 to-orange-600', title: _('Run pipeline'), subtitle: _('Start a new pipeline for a branch or tag') } do
       - nil
 
     = form_tag(pipelines_path(@project), method: :post, data: { turbo: false }) do
-      = render layout: 'shared/forms/section', locals: { title: _('Ref'), description: _('The branch or tag to run the pipeline on.') } do
+      %div{ class: 'pt-2' }
         %div
           %label{ for: 'ref', class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5' }
             = icon 'git-branch', class: 'w-4 h-4 text-green-600'
