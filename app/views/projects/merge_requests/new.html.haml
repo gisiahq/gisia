@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Merge Requests'), path: namespace_project_merge_requests_path(@project.namespace.parent.full_path, @project.path) }, { label: _('New'), path: nil }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
     = render layout: 'shared/page_header', locals: { icon: 'git-merge', gradient: 'from-cyan-400 to-cyan-600', title: _('New Merge Request'), subtitle: _('Propose changes from one branch to another') } do
       - nil

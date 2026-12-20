@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Settings'), path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: _('Repository'), path: edit_namespace_project_settings_repository_path(@project.namespace.parent.full_path, @project.namespace.path) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full space-y-3' }
     = render layout: 'shared/page_header', locals: { icon: 'folder', gradient: 'from-sky-400 to-blue-600', title: _('Repository Settings'), subtitle: _('Configure repository defaults and settings') } do
       - nil

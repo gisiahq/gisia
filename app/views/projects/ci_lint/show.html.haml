@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('CI Lint'), path: ci_lint_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
     = render layout: 'shared/page_header', locals: { icon: 'check-circle', gradient: 'from-amber-400 to-orange-600', title: _('CI Lint'), subtitle: _('Validate your CI/CD configuration') } do
       - nil

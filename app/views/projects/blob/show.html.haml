@@ -6,7 +6,7 @@
 - commit_path = namespace_project_commit_path(@project.namespace.parent.full_path, @project.path, @commit.id)
 - history_path = namespace_project_commits_path(@project.namespace.parent.full_path, @project.path, "#{@ref}/#{@path}")
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
     = render layout: 'shared/page_header', locals: { icon: 'file', gradient: 'from-cyan-400 to-cyan-600', title: @project.name, subtitle: _('%{path} on %{ref}') % { path: "#{@project.full_path}/#{@path}", ref: @ref } } do
       - nil

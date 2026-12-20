@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Jobs'), path: namespace_project_jobs_path(@project.namespace.parent.full_path, @project.namespace.path) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
     = render layout: 'shared/page_header', locals: { icon: 'briefcase', gradient: 'from-amber-400 to-orange-600', title: _('Jobs'), subtitle: _('CI/CD jobs for %{project}') % { project: @project.name } } do
       - nil

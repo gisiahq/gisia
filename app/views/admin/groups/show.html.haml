@@ -7,7 +7,7 @@
 - projects_count = @group.namespace.descendant_projects.count
 - tile_colors = ['bg-blue-50 text-blue-600 ring-blue-200', 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'bg-amber-50 text-amber-600 ring-amber-200', 'bg-rose-50 text-rose-600 ring-rose-200', 'bg-violet-50 text-violet-600 ring-violet-200', 'bg-cyan-50 text-cyan-600 ring-cyan-200', 'bg-slate-100 text-slate-600 ring-slate-300']
 
-%div{class: 'w-full bg-white px-14 py-2'}
+%div{class: 'w-full bg-white px-27.5 py-2'}
   %div{class: 'w-full'}
 
     = render layout: 'shared/page_header', locals: { icon: 'circles-three', gradient: 'from-sky-400 to-indigo-600', title: @group.name, subtitle: @group.namespace.full_path } do

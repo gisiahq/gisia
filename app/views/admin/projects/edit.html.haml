@@ -7,7 +7,7 @@
 - label = 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5'
 - error = 'text-xs text-red-600 mt-1'
 
-%div{class: 'w-full bg-white px-14 py-2'}
+%div{class: 'w-full bg-white px-27.5 py-2'}
   %div{class: 'w-full'}
 
     = render layout: 'shared/page_header', locals: { icon: 'briefcase', gradient: 'from-sky-400 to-indigo-600', title: _('Edit Project'), subtitle: format(_('Project ID: %{id} • Created %{date}'), id: @project.id, date: @project.created_at.strftime('%b %d, %Y')) } do

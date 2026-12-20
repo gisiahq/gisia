@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Pipelines'), path: pipelines_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
     = render layout: 'shared/page_header', locals: { icon: 'tree-structure', gradient: 'from-amber-400 to-orange-600', title: _('Pipelines'), subtitle: _('CI/CD pipelines for %{project}') % { project: @project.name } } do
       - if current_user&.can?(:create_pipeline, @project)

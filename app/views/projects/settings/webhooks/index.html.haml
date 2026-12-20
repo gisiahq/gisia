@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Settings'), path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: _('Webhooks'), path: webhooks_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full' }
     = render layout: 'shared/page_header', locals: { icon: 'flow-arrow', gradient: 'from-indigo-400 to-blue-600', title: _('Webhooks'), subtitle: _('Send notifications to external applications in response to events') } do
       - nil

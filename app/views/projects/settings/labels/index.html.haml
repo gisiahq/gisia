@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Settings'), path: edit_namespace_project_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: _('Labels'), path: labels_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full' }
     = render layout: 'shared/page_header', locals: { icon: 'tag', gradient: 'from-purple-500 to-pink-600', title: _('Labels'), subtitle: _('Create and manage project labels') } do
       - nil

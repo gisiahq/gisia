@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Repository'), path: project_path(@project) }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
     %div{ class: 'pt-2 pb-5 mb-6 border-b border-gray-100' }
       %h1{ class: 'text-xl font-semibold text-gray-900 break-words' }= @commit.title

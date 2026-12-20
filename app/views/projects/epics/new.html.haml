@@ -3,7 +3,7 @@
   - nodes = [*project_breadcrumb_nodes(@project), { label: _('Epics'), path: namespace_project_epics_path(@project.namespace.parent.full_path, @project.namespace.path) }, { label: _('New'), path: nil }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{ class: 'w-full bg-white px-14 py-2' }
+%div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full' }
     = render layout: 'shared/page_header', locals: { icon: 'shield-chevron', gradient: 'from-emerald-400 to-teal-600', title: _('New Epic'), subtitle: _('Organize large features and initiatives') } do
       - nil

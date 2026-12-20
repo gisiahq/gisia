@@ -3,7 +3,7 @@
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Runners'), path: admin_runners_path }, { label: "Runner ##{@runner.id}", path: '#' }, { label: _('Register'), path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white px-14 py-2'}
+%div{class: 'w-full bg-white px-27.5 py-2'}
   %div{class: 'w-full'}
 
     = render layout: 'shared/page_header', locals: { icon: 'computer-tower', gradient: 'from-amber-400 to-orange-600', title: _('Register Your Runner'), subtitle: _('Connect a runner to Gisia and start executing CI/CD pipelines. Complete the setup by following these simple steps.') } do

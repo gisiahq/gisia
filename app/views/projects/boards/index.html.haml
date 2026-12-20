@@ -4,11 +4,11 @@
   = render 'shared/breadcrumb', nodes: nodes
 
 %div{ class: 'w-full bg-white flex flex-col', style: 'height: calc(100vh - 50px)' }
-  %div{ class: 'px-14 pt-2 flex-shrink-0' }
+  %div{ class: 'px-27.5 pt-2 flex-shrink-0' }
     = render layout: 'shared/page_header', locals: { icon: 'kanban', gradient: 'from-emerald-400 to-teal-600', title: _('Board'), subtitle: _('Move issues across stages as work progresses') } do
       - nil
   - if @stages_with_issues&.any?
-    %div{ class: 'flex-1 min-h-0 px-14 pb-4 overflow-x-auto' }
+    %div{ class: 'flex-1 min-h-0 px-27.5 pb-4 overflow-x-auto' }
       %div{ class: 'flex gap-3 h-full', data: { controller: 'board-drag' } }
         - @stages_with_issues.each do |stage_data|
           - stage = stage_data[:stage]

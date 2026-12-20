@@ -3,7 +3,7 @@
   - nodes = [{ label: _('Admin'), path: admin_root_path }, { label: _('Jobs'), path: '#' }]
   = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white px-14 py-2'}
+%div{class: 'w-full bg-white px-27.5 py-2'}
   %div{class: 'w-full'}
 
     = render layout: 'shared/page_header', locals: { icon: 'play-circle', gradient: 'from-amber-400 to-orange-600', title: _('Jobs'), subtitle: _('Manage and monitor CI/CD jobs across all projects') } do
