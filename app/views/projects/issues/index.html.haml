@@ -74,8 +74,6 @@
                   - link_params[:search] = params[:search] if params[:search].present?
                   = link_to label.title, namespace_project_issues_path(@project.namespace.parent.full_path, @project.path, link_params), id: "issue_#{issue.id}_label_#{label.id}", class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal hover:opacity-80 transition-opacity flex-shrink-0', style: "background-color: #{label.color}20; color: #{label.color}"
               %div{ class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500' }
-                %span{ class: 'tabular-nums' }= issue.to_reference
-                %span ·
                 = render 'meta', issuable: issue
                 - if issue.due_date
                   %span ·
