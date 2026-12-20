@@ -19,5 +19,6 @@ class Projects::TagsController < Projects::ApplicationController
     end
     
     @releases = []
+    @protected_tags = @tags.map(&:name).select { |name| ProtectedTag.protected?(project, name) }.to_set
   end
 end
