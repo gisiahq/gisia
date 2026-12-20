@@ -1,53 +1,46 @@
+- danger_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-red-600 text-sm font-medium ring-1 ring-inset ring-red-200 border-0 cursor-pointer hover:bg-red-50 hover:text-red-700 active:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-150'
 - if @tokens.any?
-  %div
+  %div{class: 'bg-white'}
     - @tokens.each do |token|
-      %div{class: 'flex items-center justify-between py-3'}
+      %div{class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
+        %span{class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset #{token.active? ? 'bg-blue-50 text-blue-600 ring-blue-200' : 'bg-slate-100 text-slate-400 ring-slate-200'}", 'aria-hidden': true}
+          = icon 'shield-check', class: 'w-4 h-4'
         %div{class: 'flex-1 min-w-0'}
-          %div{class: 'flex items-center gap-3 mb-1'}
-            = icon 'shield-check', class: "w-4 h-4 #{token.active? ? 'text-blue-500' : 'text-gray-400'}", variant: 'regular'
-            %span{class: "font-medium #{token.active? ? 'text-gray-900' : 'text-gray-500'}"}= token.name
+          %div{class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0'}
+            %span{class: "text-sm font-medium truncate #{token.active? ? 'text-gray-900' : 'text-gray-500'}"}= token.name
             - token.scopes.each do |scope|
-              %span{class: 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600'}= scope
+              %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-gray-100 text-gray-600 flex-shrink-0'}= scope
           - if token.description.present?
-            %p{class: "text-sm #{token.active? ? 'text-gray-500' : 'text-gray-400'} mb-1"}= token.description
-          %div{class: "text-sm #{token.active? ? 'text-gray-600' : 'text-gray-500'}"}
-            %div{class: 'flex items-center gap-4'}
-              %span{class: 'flex items-center gap-1'}
-                = icon 'calendar', class: 'w-4 h-4'
-                = format(_('Created %{date}'), date: token.created_at.strftime('%b %d, %Y'))
-              - if token.last_used_at.present?
-                %span{class: 'flex items-center gap-1'}
-                  = icon 'clock', class: 'w-4 h-4'
-                  = format(_('Last used %{time} ago'), time: time_ago_in_words(token.last_used_at))
-              - if token.expires_at.present?
-                %span{class: 'flex items-center gap-1'}
-                  = icon 'hourglass', class: 'w-4 h-4'
-                  - if token.expires_at < Date.current
-                    %span{class: 'text-red-600 font-medium'}= _('Expired')
-                  - elsif token.expires_at < 7.days.from_now.to_date
-                    %span{class: 'text-amber-600 font-medium'}
-                      = format(_('Expires %{date}'), date: token.expires_at.strftime('%b %d, %Y'))
-                  - else
-                    = format(_('Expires %{date}'), date: token.expires_at.strftime('%b %d, %Y'))
-              - else
-                %span{class: 'flex items-center gap-1'}
-                  = icon 'hourglass', class: 'w-4 h-4'
-                  = _('No expiration')
-        %div{class: 'ml-4 shrink-0'}
+            %p{class: 'text-xs text-gray-500 truncate mt-0.5', title: token.description}= token.description
+          %div{class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500'}
+            %span= format(_('Created %{date}'), date: token.created_at.strftime('%b %d, %Y'))
+            - if token.last_used_at.present?
+              %span ·
+              %span= format(_('Last used %{time} ago'), time: time_ago_in_words(token.last_used_at))
+            %span ·
+            - if token.expires_at.blank?
+              %span= _('No expiration')
+            - elsif token.expires_at < Date.current
+              %span{class: 'text-red-600'}= _('Expired')
+            - elsif token.expires_at < 7.days.from_now.to_date
+              %span{class: 'text-amber-600'}= format(_('Expires %{date}'), date: token.expires_at.strftime('%b %d, %Y'))
+            - else
+              %span= format(_('Expires %{date}'), date: token.expires_at.strftime('%b %d, %Y'))
+        %div{class: 'flex items-center flex-shrink-0'}
           - if token.revoked?
-            %span{class: 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700'}= _('Revoked')
+            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-red-100 text-red-700'}= _('Revoked')
           - elsif !token.active?
-            %span{class: 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-700'}= _('Expired')
+            %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-amber-100 text-amber-700'}= _('Expired')
           - else
-            = button_to revoke_users_settings_personal_access_token_path(token), method: :put, data: { turbo_confirm: format(_('Are you sure you want to revoke "%{name}"?'), name: token.name) }, class: 'inline-flex items-center gap-1 px-3 py-1.5 text-sm text-red-600 font-medium rounded hover:bg-red-50 transition-colors' do
-              = icon 'prohibit', class: 'w-4 h-4'
+            = button_to revoke_users_settings_personal_access_token_path(token), method: :put, data: { turbo_confirm: format(_('Are you sure you want to revoke "%{name}"?'), name: token.name) }, class: danger_button do
+              = icon 'prohibit', class: 'w-3.5 h-3.5'
               = _('Revoke')
 - else
-  %div{class: 'text-center py-12'}
-    %div{class: 'w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4'}
-      = icon 'shield-check', class: 'w-8 h-8 text-gray-400'
+  %div{class: 'text-center py-16'}
+    %div{class: 'w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4'}
+      = icon 'shield-check', class: 'w-8 h-8 text-blue-400'
     %h3{class: 'text-lg font-medium text-gray-900 mb-2'}= _('No tokens found')
     %p{class: 'text-gray-500 mb-4'}= _('Add your first personal access token to get started')
-    = link_to new_users_settings_personal_access_token_path, class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors' do
-      = icon 'plus', class: 'w-4 h-4'
+    = link_to new_users_settings_personal_access_token_path, class: 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150' do
+      = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
       = _('Add Your First Token')

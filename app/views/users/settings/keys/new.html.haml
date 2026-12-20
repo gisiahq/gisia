@@ -1,16 +1,11 @@
 - content_for :title, _('New SSH Key')
-- nodes = [{ label: _('User Settings'), path: users_settings_profile_path }, { label: _('New SSH Key'), path: new_users_settings_key_path}]
-= render 'shared/breadcrumb', nodes: nodes
+- content_for :breadcrumb do
+  - nodes = [{ label: _('User Settings'), path: users_settings_profile_path }, { label: _('SSH Keys'), path: users_settings_keys_path }, { label: _('New SSH Key'), path: new_users_settings_key_path }]
+  = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
-
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-6'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-xl font-bold'}
-          = icon 'key', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}= _('Add SSH Key')
-          %p{class: 'text-gray-600'}= _('Add a new SSH key for secure access')
+%div{class: 'w-full bg-white px-27.5 py-2'}
+  %div{class: 'w-full'}
+    = render layout: 'shared/page_header', locals: { icon: 'key', gradient: 'from-sky-400 to-indigo-600', title: _('Add SSH Key'), subtitle: _('Add a new SSH key for secure access') } do
+      - nil
 
     = render 'form'

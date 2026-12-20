@@ -1,66 +1,51 @@
 - content_for :title, _('SSH Keys')
-- nodes = [{ label: _('User Settings'), path: users_settings_profile_path }, { label: _('SSH Keys'), path: users_settings_keys_path}]
-= render 'shared/breadcrumb', nodes: nodes
+- content_for :breadcrumb do
+  - nodes = [{ label: _('User Settings'), path: users_settings_profile_path }, { label: _('SSH Keys'), path: users_settings_keys_path }]
+  = render 'shared/breadcrumb', nodes: nodes
 
-%div{class: 'w-full bg-white p-2 rounded-lg'}
-  %div{class: 'w-full max-w-6xl mx-auto'}
+- primary_button = 'inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'
+- icon_button = 'flex items-center justify-center w-7 h-7 rounded-md text-gray-400 border-0 bg-transparent cursor-pointer hover:text-gray-700 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
 
-    %div{class: 'py-6'}
-      %div{class: 'flex items-center gap-4 mb-6'}
-        %div{class: 'w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-xl font-bold'}
-          = icon 'key', class: 'w-8 h-8'
-        %div
-          %h1{class: 'text-2xl font-bold text-gray-900'}= _('SSH Keys')
-          %p{class: 'text-gray-600'}= _('Manage your SSH keys for secure access')
+%div{class: 'w-full bg-white px-27.5 py-2'}
+  %div{class: 'w-full'}
+    = render layout: 'shared/page_header', locals: { icon: 'key', gradient: 'from-sky-400 to-indigo-600', title: _('SSH Keys'), subtitle: _('Manage your SSH keys for secure access') } do
+      - nil
 
-    %div{class: 'mb-6'}
-      %div{class: 'flex items-center justify-between'}
-        %h2{class: 'text-lg font-semibold text-gray-900'}= _('Your Keys')
-        = link_to new_users_settings_key_path, class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200', data: { turbo_frame: "project_form", turbo_action: "advance" } do
-          = icon 'plus', class: 'w-4 h-4'
-          = _('Add Key')
+    %div{class: 'flex items-center justify-between pb-3 mb-2 border-b border-gray-100'}
+      %h2{class: 'text-sm font-semibold text-gray-900'}= _('Your Keys')
+      = link_to new_users_settings_key_path, class: primary_button, data: { turbo_frame: "project_form", turbo_action: "advance" } do
+        = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
+        = _('Add Key')
 
     - if @keys.any?
-      %div{class: 'space-y-3'}
+      %div{class: 'bg-white'}
         - @keys.each do |key|
-          %div{ id: dom_id(key), class: 'flex items-center justify-between py-4 border-b border-gray-100 last:border-b-0' }
+          %div{ id: dom_id(key), class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
+            %span{class: 'flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset bg-blue-50 text-blue-600 ring-blue-200', 'aria-hidden': true}
+              = icon 'key', class: 'w-4 h-4'
             %div{class: 'flex-1 min-w-0'}
-              %div{class: 'flex items-center gap-3 mb-2'}
-                = icon 'key', class: 'w-5 h-5 text-blue-500', variant: 'regular'
-                = link_to key.title, users_settings_key_path(key), class: 'font-medium text-gray-900 hover:text-blue-600'
-                %span{class: 'inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800'}
-                  = key.usage_type
-              %div{class: 'text-sm text-gray-600 space-y-1'}
-                %div{class: 'flex items-center gap-4'}
-                  %span{class: 'flex items-center gap-1'}
-                    = icon 'fingerprint', class: 'w-4 h-4'
-                    %span{class: 'font-mono truncate max-w-md'}= key.fingerprint
-                  - if key.last_used_at.present?
-                    %span{class: 'flex items-center gap-1'}
-                      = icon 'clock', class: 'w-4 h-4'
-                      = format(_('Last used %{time} ago'), time: time_ago_in_words(key.last_used_at))
-                  - if key.expires_at.present?
-                    %span{class: 'flex items-center gap-1'}
-                      = icon 'calendar', class: 'w-4 h-4'
-                      = format(_('Expires %{date}'), date: key.expires_at.strftime('%b %d, %Y'))
-
-            %div{class: 'flex items-center', data: { controller: "users--settings--keys" }}
-              %div{class: 'relative'}
-                = link_to '#', class: 'p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-50 block', data: { action: "click->users--settings--keys#toggleMenu" } do
-                  = icon 'dots-three-vertical', class: 'w-4 h-4'
-                %div{class: 'absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded-lg hidden z-10 py-1 min-w-24', data: { "users--settings--keys-target": "menu" }}
-                  = link_to edit_users_settings_key_path(key), class: 'flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50' do
-                    = icon 'pencil', class: 'w-4 h-4'
-                    = _('Edit')
-                  = button_to users_settings_key_path(key), method: :delete, form: { data: { turbo_confirm: _('Are you sure?') } }, class: 'flex items-center gap-2 px-3 py-2 text-sm text-red-700 hover:bg-red-50 w-full text-left' do
-                    = icon 'trash', class: 'w-4 h-4'
-                    = _('Delete')
+              %div{class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0'}
+                = link_to key.title, users_settings_key_path(key), class: 'text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors truncate'
+                %span{class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-gray-100 text-gray-600 flex-shrink-0'}= key.usage_type.humanize
+              %div{class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500'}
+                %span{class: 'font-mono truncate max-w-md', title: key.fingerprint}= key.fingerprint
+                - if key.last_used_at.present?
+                  %span ·
+                  %span= format(_('Last used %{time} ago'), time: time_ago_in_words(key.last_used_at))
+                - if key.expires_at.present?
+                  %span ·
+                  %span= format(_('Expires %{date}'), date: key.expires_at.strftime('%b %d, %Y'))
+            %div{class: 'flex items-center gap-0.5 flex-shrink-0'}
+              = link_to edit_users_settings_key_path(key), class: icon_button, title: _('Edit'), 'aria-label': _('Edit') do
+                = icon 'pencil-simple', class: 'w-4 h-4'
+              = button_to users_settings_key_path(key), method: :delete, form: { data: { turbo_confirm: _('Are you sure?') } }, class: icon_button, title: _('Delete'), 'aria-label': _('Delete') do
+                = icon 'trash', class: 'w-4 h-4'
     - else
-      %div{class: 'text-center py-12'}
-        %div{class: 'w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4'}
-          = icon 'key', class: 'w-8 h-8 text-gray-400'
+      %div{class: 'text-center py-16'}
+        %div{class: 'w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4'}
+          = icon 'key', class: 'w-8 h-8 text-blue-400'
         %h3{class: 'text-lg font-medium text-gray-900 mb-2'}= _('No SSH keys found')
         %p{class: 'text-gray-500 mb-4'}= _('Add your first SSH key to get started with secure access')
-        = link_to new_users_settings_key_path, class: 'inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200', data: { turbo_frame: "project_form", turbo_action: "advance" } do
-          = icon 'plus', class: 'w-4 h-4'
+        = link_to new_users_settings_key_path, class: primary_button, data: { turbo_frame: "project_form", turbo_action: "advance" } do
+          = icon 'plus', class: 'w-3.5 h-3.5 stroke-2'
           = _('Add Your First Key')
