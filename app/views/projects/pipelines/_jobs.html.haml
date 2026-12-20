@@ -12,7 +12,7 @@
 
         %div{ class: 'flex-1 min-w-0' }
           %div{ class: 'flex items-center gap-2 min-w-0' }
-            = link_to job.name, job_path, class: 'text-sm font-medium text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+            = link_to job.name, job_path, data: { testid: 'job-name' }, class: 'text-sm font-medium text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
             %span{ class: 'inline-flex items-center px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-normal flex-shrink-0' }= job.ci_stage&.name || 'test'
           %div{ class: 'flex flex-wrap items-center gap-x-1.5 mt-1 text-xs text-gray-500' }
             %span= _('%{time} ago') % { time: time_ago_in_words(job.created_at) }
