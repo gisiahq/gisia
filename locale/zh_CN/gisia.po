@@ -3294,3 +3294,6 @@ msgstr "此 Runner 尚未运行任何作业。"
 
 msgid "What the user can do on this instance."
 msgstr "用户在此实例上可以执行的操作。"
+
+msgid "Random"
+msgstr "随机"

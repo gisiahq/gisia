@@ -1,7 +1,7 @@
 - icon_button = 'flex items-center justify-center w-7 h-7 rounded-md text-gray-400 border-0 bg-transparent cursor-pointer hover:text-gray-700 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150'
 %div{id: "label-#{label.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
   %span{class: 'flex items-center justify-center w-8 h-8 flex-shrink-0', 'aria-hidden': true}
-    %span{class: 'w-3.5 h-3.5 rounded-full ring-1 ring-inset ring-black/10', style: "background-color: #{label.color}"}
+    %span{class: 'w-3.5 h-3.5 rounded-full', style: "background-color: #{label.color}"}
 
   %div{class: 'flex-1 min-w-0'}
     %p{class: 'text-sm font-medium text-gray-900 truncate', title: label.title}= label.title

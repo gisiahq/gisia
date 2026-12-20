@@ -2771,3 +2771,6 @@ msgstr ""
 
 msgid "VisibilityLevel|Unknown"
 msgstr ""
+
+msgid "Random"
+msgstr ""
