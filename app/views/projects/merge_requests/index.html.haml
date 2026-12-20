@@ -56,6 +56,9 @@
         - @merge_requests.each do |merge_request|
           - updated_text = _('Updated %{time} ago') % { time: time_ago_in_words(merge_request.updated_at) }
           %div{ id: "merge-request-#{merge_request.id}", class: 'group flex items-start gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
+            - status_style = { 'merged' => ['git-merge', 'bg-violet-50 text-violet-600 ring-violet-200'], 'closed' => ['archive', 'bg-rose-50 text-rose-600 ring-rose-200'] }.fetch(merge_request.status, ['git-pull-request', 'bg-emerald-50 text-emerald-600 ring-emerald-200'])
+            %span{ class: "flex items-center justify-center w-6 h-6 mt-0.5 flex-shrink-0 rounded-full ring-1 ring-inset #{status_style[1]}", 'aria-hidden': true }
+              = icon status_style[0], class: 'w-3.5 h-3.5'
             %div{ class: 'flex-1 min-w-0' }
               %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
                 %span{ title: merge_request.description.present? ? truncate(strip_markdown(merge_request.description), length: 200) : merge_request.title }

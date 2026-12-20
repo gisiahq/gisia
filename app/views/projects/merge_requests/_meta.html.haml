@@ -1,10 +1,17 @@
+- user_link = 'inline-flex items-center gap-1 align-middle text-gray-700 hover:text-gray-900 hover:underline underline-offset-2'
 - if merge_request.closed?
   - if merge_request.metrics&.latest_closed_at
     - closed_by = merge_request.metrics.latest_closed_by
     %span
       = _('closed %{time} ago by') % { time: time_ago_in_words(merge_request.metrics.latest_closed_at) }
-      = link_to closed_by.name, user_homepage_path(closed_by), class: 'text-gray-700 hover:text-gray-900 hover:underline' if closed_by
+      - if closed_by
+        = link_to user_homepage_path(closed_by), class: user_link do
+          = render 'shared/user_avatar', user: closed_by, size: 16, css_class: 'w-4 h-4 rounded-full flex-shrink-0'
+          = closed_by.name
 - else
   %span
     = _('opened %{time} ago by') % { time: time_ago_in_words(merge_request.created_at) }
-    = link_to merge_request.author.name, user_homepage_path(merge_request.author), class: 'text-gray-700 hover:text-gray-900 hover:underline' if merge_request.author
+    - if merge_request.author
+      = link_to user_homepage_path(merge_request.author), class: user_link do
+        = render 'shared/user_avatar', user: merge_request.author, size: 16, css_class: 'w-4 h-4 rounded-full flex-shrink-0'
+        = merge_request.author.name

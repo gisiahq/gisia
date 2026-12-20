@@ -22,6 +22,8 @@
           - @tags.each do |tag|
             - tree_path = namespace_project_tree_path(@project.namespace.parent.full_path, @project.namespace.path, tag.name, ref_type: 'tags')
             %div{ class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
+              %span{ class: 'flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-full ring-1 ring-inset bg-emerald-50 text-emerald-600 ring-emerald-200', 'aria-hidden': true }
+                = icon 'tag-simple', class: 'w-4 h-4'
               %div{ class: 'flex-1 min-w-0' }
                 %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
                   = link_to tag.name, tree_path, class: 'text-sm font-medium text-gray-900 truncate hover:text-blue-600 hover:underline underline-offset-2 transition-colors', data: { turbo: false }
