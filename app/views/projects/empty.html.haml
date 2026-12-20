@@ -4,7 +4,7 @@
 
 %div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full' }
-    = render layout: 'shared/page_header', locals: { icon: 'folder', gradient: 'from-cyan-400 to-cyan-600', title: @project.name, subtitle: @project.description.presence || @project.full_path } do
+    = render layout: 'shared/page_header', locals: { icon: 'folder', gradient: 'from-sky-400 to-indigo-600', title: @project.name, subtitle: @project.description.presence || @project.full_path } do
       - nil
 
     %div{ class: 'rounded-lg ring-1 ring-inset ring-gray-200 px-8 py-12 text-center mb-4' }

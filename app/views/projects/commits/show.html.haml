@@ -5,7 +5,7 @@
 
 %div{ class: 'w-full bg-white px-27.5 py-2' }
   %div{ class: 'w-full flex flex-col' }
-    = render layout: 'shared/page_header', locals: { icon: 'git-commit', gradient: 'from-cyan-400 to-cyan-600', title: _('Commits'), subtitle: @ref.present? ? _('History of %{ref}') % { ref: @ref } : nil } do
+    = render layout: 'shared/page_header', locals: { icon: 'git-commit', gradient: 'from-sky-400 to-indigo-600', title: _('Commits'), subtitle: @ref.present? ? _('History of %{ref}') % { ref: @ref } : nil } do
       - nil
 
     - if @commits&.any?
