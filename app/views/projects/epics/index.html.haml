@@ -71,7 +71,7 @@
                   - link_params[:search] = params[:search] if params[:search].present?
                   = link_to label.title, namespace_project_epics_path(ns_path, @project.namespace.path, link_params), id: "epic_#{epic.id}_label_#{label.id}", class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal hover:opacity-80 transition-opacity flex-shrink-0', style: "background-color: #{label.color}20; color: #{label.color}"
               - if epic.description.present?
-                %p{ class: 'my-1.5 text-xs text-gray-500 line-clamp-1 break-words' }= truncate(strip_markdown(epic.description), length: 160)
+                %p{ class: 'my-1.5 text-xs text-slate-600 line-clamp-1 break-words' }= truncate(strip_markdown(epic.description), length: 160)
               %div{ class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500' }
                 = render 'projects/issues/meta', issuable: epic
                 - if epic.due_date

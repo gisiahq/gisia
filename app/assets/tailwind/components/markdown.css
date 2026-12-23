@@ -1,6 +1,6 @@
 /* Markdown content styling */
 .markdown {
-  @apply text-sm text-gray-700 leading-relaxed;
+  @apply text-sm text-gray-800 leading-relaxed;
 }
 
 .markdown h1 {
@@ -50,7 +50,7 @@
 }
 
 .markdown li {
-  @apply text-gray-700;
+  @apply text-gray-800;
 }
 
 .markdown blockquote {
