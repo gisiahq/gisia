@@ -11,10 +11,11 @@ export default class extends Controller {
     })
   }
 
-  expand(event) {
-    const pre = event.target.closest("pre.code-collapsed")
+  toggle(event) {
+    const header = event.target.closest(".code-fold-header")
+    const pre = header ? header.previousElementSibling : event.target.closest("pre.code-collapsed")
     if (!pre || !this.element.contains(pre)) return
-    pre.classList.remove("code-collapsed")
+    pre.classList.toggle("code-collapsed")
   }
 
   copy(event) {
@@ -61,5 +62,9 @@ export default class extends Controller {
     const label = this.hasCopyTemplateTarget ? this.copyTemplateTarget.dataset.moreLines : "%{count} more lines"
     pre.dataset.foldLabel = label.replace("%{count}", lines - 1)
     pre.classList.add("code-collapsed")
+    if (!pre.parentElement.classList.contains("code-block")) return
+    const header = document.createElement("div")
+    header.className = "code-fold-header"
+    pre.after(header)
   }
 }

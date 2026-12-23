@@ -51,7 +51,7 @@
     %div{ class: 'epic-content flex flex-col lg:flex-row gap-8' }
       %div{ class: 'epic-main flex-1 min-w-0' }
         - if @epic.description_html.present?
-          %div{ data: { controller: 'code-fold', action: 'click->code-fold#expand' } }
+          %div{ data: { controller: 'code-fold', action: 'click->code-fold#toggle' } }
             - if @epic.description_html.include?('<pre')
               = render 'shared/code_block_tools'
             .epic-description.prose.prose-sm.max-w-none.markdown.break-words

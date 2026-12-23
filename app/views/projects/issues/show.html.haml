@@ -52,7 +52,7 @@
     %div{ class: 'issue-content flex flex-col lg:flex-row gap-8' }
       %div{ class: 'issue-main flex-1 min-w-0' }
         - if @issue.description_html.present?
-          %div{ data: { controller: 'code-fold', action: 'click->code-fold#expand' } }
+          %div{ data: { controller: 'code-fold', action: 'click->code-fold#toggle' } }
             - if @issue.description_html.include?('<pre')
               = render 'shared/code_block_tools'
             .issue-description.prose.prose-sm.max-w-none.markdown.break-words

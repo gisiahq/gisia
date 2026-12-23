@@ -62,11 +62,11 @@
 }
 
 .markdown pre {
-  @apply bg-gray-50 text-gray-800 font-mono text-[13px] leading-6 p-4 rounded-md border border-gray-200 mb-4 overflow-x-auto;
+  @apply bg-gray-50 text-gray-800 font-mono text-[13px] leading-5 p-4 rounded-md border border-gray-200 mb-4 overflow-x-auto;
 }
 
 .markdown pre code {
-  @apply bg-transparent px-0 py-0 text-gray-800 leading-6;
+  @apply bg-transparent px-0 py-0 text-gray-800 leading-5;
 }
 
 .markdown a {
@@ -119,12 +119,20 @@
 }
 
 .markdown pre.code-collapsed[data-fold-label]::before {
-  @apply absolute top-4 right-3 h-6 inline-flex items-center gap-1 px-2 rounded-full bg-white text-xs text-gray-500 ring-1 ring-inset ring-gray-200 font-sans;
+  @apply absolute top-4 right-3 h-5 inline-flex items-center gap-1 px-2 rounded-full bg-white text-xs text-gray-500 ring-1 ring-inset ring-gray-200 font-sans;
   content: "⋯ " attr(data-fold-label);
 }
 
 .markdown pre.code-collapsed:hover[data-fold-label]::before {
   @apply text-gray-700 ring-gray-300;
+}
+
+.markdown .code-fold-header {
+  @apply absolute inset-x-0 top-0 h-[calc(1rem+1px)] cursor-pointer;
+}
+
+.markdown pre.code-collapsed + .code-fold-header {
+  @apply hidden;
 }
 
 .code-copied-icon,
