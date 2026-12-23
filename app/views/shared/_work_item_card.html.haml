@@ -1,5 +1,5 @@
 %div{ class: 'p-2.5 bg-white rounded-md ring-1 ring-inset ring-gray-200 hover:ring-gray-300 transition-colors duration-150 cursor-move', draggable: 'true', data: { 'work-item-id': work_item.iid, action: 'dragstart->board-drag#dragStart dragend->board-drag#dragEnd' } }
-  = link_to work_item.title, issue_path(work_item), turbo: false, target: '_blank', class: 'block text-sm text-gray-800 hover:text-blue-600 hover:underline underline-offset-2 transition-colors line-clamp-2'
+  = link_to work_item.title, issue_path(work_item), turbo: false, target: '_blank', class: 'block text-sm font-medium text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors line-clamp-2'
 
   - if work_item.labels.any?
     %div{ class: 'flex flex-wrap gap-1 mt-1.5' }
