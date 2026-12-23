@@ -62,7 +62,7 @@
             %div{ class: 'flex-1 min-w-0' }
               %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
                 %span{ title: merge_request.description.present? ? truncate(strip_markdown(merge_request.description), length: 200) : merge_request.title }
-                  = link_to merge_request.title, namespace_project_merge_request_path(ns_path, @project.path, merge_request), class: 'text-sm font-[450] text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+                  = link_to merge_request.title, namespace_project_merge_request_path(ns_path, @project.path, merge_request), class: 'text-sm font-semibold text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
                 - if merge_request.merged?
                   %span{ class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal bg-violet-100 text-violet-700 flex-shrink-0' }= _('Merged')
                 - elsif merge_request.closed?
@@ -71,6 +71,8 @@
                   - link_params = { label: [label.title] }
                   - link_params[:search] = params[:search] if params[:search].present?
                   = link_to label.title, namespace_project_merge_requests_path(ns_path, @project.namespace.path, link_params), id: "merge_request_#{merge_request.id}_label_#{label.id}", class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal hover:opacity-80 transition-opacity flex-shrink-0', style: "background-color: #{label.color}20; color: #{label.color}"
+              - if merge_request.description.present?
+                %p{ class: 'my-1.5 text-xs text-gray-500 line-clamp-1 break-words' }= truncate(strip_markdown(merge_request.description), length: 160)
               %div{ class: 'flex flex-wrap items-center gap-x-1 gap-y-1 mt-0.5 text-xs text-gray-500' }
                 %span{ class: 'tabular-nums' }= merge_request.to_reference
                 %span ·

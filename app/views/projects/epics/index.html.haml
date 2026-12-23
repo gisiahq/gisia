@@ -61,7 +61,7 @@
             %div{ class: 'flex-1 min-w-0' }
               %div{ class: 'flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0' }
                 %span{ title: epic.description.present? ? truncate(strip_markdown(epic.description), length: 200) : epic.title }
-                  = link_to epic.title, namespace_project_epic_path(ns_path, @project.namespace.path, epic), class: 'text-sm font-[450] text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
+                  = link_to epic.title, namespace_project_epic_path(ns_path, @project.namespace.path, epic), class: 'text-sm font-semibold text-gray-900 hover:text-blue-600 hover:underline underline-offset-2 transition-colors'
                 - if epic.confidential?
                   %span{ class: 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-normal bg-yellow-100 text-yellow-700 flex-shrink-0' }
                     = icon 'eye-slash', class: 'w-2.5 h-2.5'
@@ -70,6 +70,8 @@
                   - link_params = { label: [label.title] }
                   - link_params[:search] = params[:search] if params[:search].present?
                   = link_to label.title, namespace_project_epics_path(ns_path, @project.namespace.path, link_params), id: "epic_#{epic.id}_label_#{label.id}", class: 'inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-normal hover:opacity-80 transition-opacity flex-shrink-0', style: "background-color: #{label.color}20; color: #{label.color}"
+              - if epic.description.present?
+                %p{ class: 'my-1.5 text-xs text-gray-500 line-clamp-1 break-words' }= truncate(strip_markdown(epic.description), length: 160)
               %div{ class: 'flex flex-wrap items-center gap-x-1 mt-0.5 text-xs text-gray-500' }
                 = render 'projects/issues/meta', issuable: epic
                 - if epic.due_date
