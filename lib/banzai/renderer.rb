@@ -19,7 +19,7 @@ module Banzai
 
       # Basic sanitization. Mentions are injected as raw inline HTML above, so
       # this Sanitize pass is the only XSS protection for the rendered output.
-      Sanitize.fragment(html, Sanitize::Config::RELAXED).html_safe
+      highlight_code(Sanitize.fragment(html, Sanitize::Config::RELAXED)).html_safe
     end
 
     def self.post_process(html, context)
@@ -59,5 +59,27 @@ module Banzai
         render(item[:text], item[:context])
       end
     end
+
+    MAX_HIGHLIGHT_SIZE = 100.kilobytes
+
+    def self.highlight_code(html)
+      doc = Nokogiri::HTML::DocumentFragment.parse(html)
+
+      doc.css('pre > code[class*="language-"]').each do |code|
+        language = code['class'][/language-([\w+#.-]+)/, 1]
+        lexer = language && Rouge::Lexer.find(language.downcase)
+        next if lexer.nil? || code.content.bytesize > MAX_HIGHLIGHT_SIZE
+
+        begin
+          code.inner_html = Rouge::Formatters::HTML.new.format(lexer.lex(code.content))
+          code.parent.add_class('highlight')
+        rescue StandardError
+          next
+        end
+      end
+
+      doc.to_html
+    end
+    private_class_method :highlight_code
   end
 end
