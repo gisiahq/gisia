@@ -62,11 +62,11 @@
 }
 
 .markdown pre {
-  @apply bg-gray-100 text-gray-800 p-4 rounded mb-4 overflow-x-auto;
+  @apply bg-gray-50 text-gray-800 font-mono text-[13px] leading-6 p-4 rounded-md border border-gray-200 mb-4 overflow-x-auto;
 }
 
 .markdown pre code {
-  @apply bg-transparent px-0 py-0;
+  @apply bg-transparent px-0 py-0 text-gray-800 leading-6;
 }
 
 .markdown a {
@@ -98,4 +98,41 @@
 
 .markdown th {
   @apply bg-gray-50 font-medium;
+}
+
+.markdown .code-block {
+  @apply relative;
+}
+
+.markdown .code-block pre {
+  @apply pr-10;
+}
+
+.markdown pre.code-collapsed {
+  @apply relative overflow-hidden cursor-pointer;
+  max-height: calc(1lh + 2rem + 2px);
+}
+
+.markdown pre.code-collapsed::after {
+  @apply absolute inset-x-0 bottom-0 h-4 bg-gray-50;
+  content: "";
+}
+
+.markdown pre.code-collapsed[data-fold-label]::before {
+  @apply absolute top-4 right-3 h-6 inline-flex items-center gap-1 px-2 rounded-full bg-white text-xs text-gray-500 ring-1 ring-inset ring-gray-200 font-sans;
+  content: "⋯ " attr(data-fold-label);
+}
+
+.markdown pre.code-collapsed:hover[data-fold-label]::before {
+  @apply text-gray-700 ring-gray-300;
+}
+
+.code-copied-icon,
+.code-copy.code-copied .code-copy-icon,
+.code-block:has(> pre.code-collapsed) .code-copy {
+  display: none;
+}
+
+.code-copy.code-copied .code-copied-icon {
+  display: block;
 }

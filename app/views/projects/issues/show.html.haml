@@ -52,8 +52,11 @@
     %div{ class: 'issue-content flex flex-col lg:flex-row gap-8' }
       %div{ class: 'issue-main flex-1 min-w-0' }
         - if @issue.description_html.present?
-          .issue-description.prose.prose-sm.max-w-none.markdown.break-words
-            = @issue.description_html.html_safe
+          %div{ data: { controller: 'code-fold', action: 'click->code-fold#expand' } }
+            - if @issue.description_html.include?('<pre')
+              = render 'shared/code_block_tools'
+            .issue-description.prose.prose-sm.max-w-none.markdown.break-words
+              = @issue.description_html.html_safe
         - else
           %p{ class: 'no-description text-sm text-gray-500 italic' }= _('No description provided.')
 

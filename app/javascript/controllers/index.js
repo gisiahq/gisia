@@ -35,6 +35,7 @@ import PipelineRefSelectController from "./pipeline_ref_select_controller"
 import CiLintController from "./ci_lint_controller"
 import EmailChangeController from "./email_change_controller"
 import SearchTokenController from "./search_token_controller"
+import CodeFoldController from "./code_fold_controller"
 
 // Register controllers manually to ensure they're loaded
 application.register("search", SearchController)
@@ -71,5 +72,6 @@ application.register("pipeline-ref-select", PipelineRefSelectController)
 application.register("ci-lint", CiLintController)
 application.register("email-change", EmailChangeController)
 application.register("search-token", SearchTokenController)
+application.register("code-fold", CodeFoldController)
 
 eagerLoadControllersFrom("controllers", application)

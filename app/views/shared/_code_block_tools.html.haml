@@ -1,0 +1,4 @@
+%template{ data: { code_fold_target: 'copyTemplate', more_lines: _('%{count} more lines') } }
+  %button{ type: 'button', class: 'code-copy absolute top-2 right-2 inline-flex items-center justify-center w-6 h-6 rounded bg-white text-gray-400 ring-1 ring-inset ring-gray-200 border-0 cursor-pointer shadow-xs hover:text-gray-700 hover:ring-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150', title: _('Copy code'), aria: { label: _('Copy code') }, data: { action: 'code-fold#copy' } }
+    = icon 'copy', class: 'code-copy-icon w-3.5 h-3.5'
+    = icon 'check', class: 'code-copied-icon w-3.5 h-3.5 text-green-600'

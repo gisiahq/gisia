@@ -51,8 +51,11 @@
     %div{ class: 'epic-content flex flex-col lg:flex-row gap-8' }
       %div{ class: 'epic-main flex-1 min-w-0' }
         - if @epic.description_html.present?
-          .epic-description.prose.prose-sm.max-w-none.markdown.break-words
-            = @epic.description_html.html_safe
+          %div{ data: { controller: 'code-fold', action: 'click->code-fold#expand' } }
+            - if @epic.description_html.include?('<pre')
+              = render 'shared/code_block_tools'
+            .epic-description.prose.prose-sm.max-w-none.markdown.break-words
+              = @epic.description_html.html_safe
         - else
           %p{ class: 'no-description text-sm text-gray-500 italic' }= _('No description provided.')
 
