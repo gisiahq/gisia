@@ -17,7 +17,7 @@
   %body{class: 'bg-white text-gray-900'}
     %div{class: 'flex flex-grow h-full'}
       = yield :sidebar
-      %div{class: 'ml-64 flex flex-grow flex-col'}
+      %div{class: 'ml-64 flex flex-grow flex-col min-w-0'}
         = yield :breadcrumb
         %div{class: 'pt-16'}
           = yield
