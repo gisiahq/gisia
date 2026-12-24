@@ -29,11 +29,9 @@ See the [AI Bot Skills guide](https://gisia.dev/docs/ai-bot-skills.html) for a f
 
 
 > [!WARNING]
-> 
-> This project is under active development and may contain bugs or breaking changes between versions.
-
-- **Regularly back up your repositories, configurations, and data — always before upgrading.**
-- Features and APIs may change without notice.
+>
+> - **Regularly back up your repositories, configurations, and data — always before upgrading.**
+> - Features and APIs may change without notice.
 
 
 ## 🛠️ Installation
