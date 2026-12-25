@@ -7,6 +7,9 @@ allowed:
   - mit
   - apache-2.0
   - wtfpl
+  - isc
+  - bsd-3-clause
+  - cc0-1.0
 reviewed:
   bundler:
     - json
@@ -75,6 +78,8 @@ reviewed:
     - device_detector
   yarn:
     - lodash
+    - concat-map
+    - source-map-js
 
 apps:
   - source_path: './'
