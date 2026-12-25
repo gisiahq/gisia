@@ -1,0 +1,26 @@
+- colors = { 'success' => 'bg-emerald-400 group-hover/seg:bg-emerald-500',
+             'failed' => 'bg-rose-400 group-hover/seg:bg-rose-500',
+             'running' => 'bg-blue-400 group-hover/seg:bg-blue-500 animate-pulse',
+             'pending' => 'bg-amber-300 group-hover/seg:bg-amber-400',
+             'waiting_for_resource' => 'bg-amber-300 group-hover/seg:bg-amber-400',
+             'preparing' => 'bg-amber-300 group-hover/seg:bg-amber-400',
+             'waiting_for_callback' => 'bg-amber-300 group-hover/seg:bg-amber-400',
+             'canceling' => 'bg-gray-300 group-hover/seg:bg-gray-400',
+             'canceled' => 'bg-gray-300 group-hover/seg:bg-gray-400',
+             'manual' => 'bg-gray-300 group-hover/seg:bg-gray-400',
+             'scheduled' => 'bg-gray-300 group-hover/seg:bg-gray-400' }
+- jobs = pipeline.processables.latest.includes(:ci_stage).order(:stage_idx, :id).to_a
+- if jobs.any?
+  - counts = jobs.map(&:status).tally.map { |status, count| "#{count} #{status.humanize.downcase}" }.join(', ')
+  - summary = _('%{jobs}: %{statuses}') % { jobs: n_('%{count} job', '%{count} jobs', jobs.size) % { count: jobs.size }, statuses: counts }
+  %div{ class: 'flex w-full items-center gap-1.5', role: 'img', 'aria-label': summary }
+    - jobs.group_by(&:stage_idx).each_value do |stage_jobs|
+      %div{ class: 'flex items-center gap-0.5 min-w-0', style: "flex: #{stage_jobs.size} 1 0%" }
+        - stage_jobs.each do |job|
+          %div{ class: 'group/seg relative flex flex-1 items-center py-1 min-w-0' }
+            %span{ class: "block w-full h-0.5 rounded-full transition-all duration-150 group-hover/seg:h-1 #{colors.fetch(job.status, 'bg-gray-200 group-hover/seg:bg-gray-300')}" }
+            %span{ class: 'pointer-events-none absolute bottom-full left-0 z-20 mb-1 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover/seg:opacity-100', 'aria-hidden': true }
+              %span{ class: 'font-medium' }= job.name
+              - if job.ci_stage
+                %span{ class: 'text-gray-400' }= "· #{job.ci_stage.name}"
+              %span{ class: 'text-gray-300' }= "· #{job.status.humanize}"

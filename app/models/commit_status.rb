@@ -86,6 +86,8 @@ class CommitStatus < Ci::ApplicationRecord
   validates :ref, :target_url, :description, length: { maximum: 255 }
   validates :project, presence: true
 
+  after_commit -> { Ci::BroadcastPipelineProgressJob.schedule(commit_id) }, on: :update, if: :saved_change_to_status?
+
   before_save if: :status_changed?, unless: :importing? do
     # we mark `processed` as always changed:
     # another process might change its value and our object

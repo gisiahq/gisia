@@ -1,0 +1,7 @@
+= turbo_stream.update dom_id(pipeline, :status_tile), partial: 'projects/pipelines/status_tile', locals: { pipeline: pipeline }
+= turbo_stream.update dom_id(pipeline, :status), partial: 'shared/ci_status', locals: { status: pipeline.status }
+- if pipeline.complete?
+  = turbo_stream.update dom_id(pipeline, :progress), ''
+  = turbo_stream.remove dom_id(pipeline, :stream)
+- else
+  = turbo_stream.update dom_id(pipeline, :progress), partial: 'projects/pipelines/progress_bar', locals: { pipeline: pipeline }

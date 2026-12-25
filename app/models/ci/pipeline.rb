@@ -60,6 +60,7 @@ module Ci
     has_many :messages, class_name: 'Ci::PipelineMessage', inverse_of: :pipeline
 
     before_validation :remove_stub_builds
+    after_commit -> { Ci::BroadcastPipelineProgressJob.schedule(id) }, on: :update, if: :saved_change_to_status?
 
     has_one :pipeline_config, class_name: 'Ci::PipelineConfig', inverse_of: :pipeline
     has_one :pipeline_metadata, class_name: 'Ci::PipelineMetadata', inverse_of: :pipeline, dependent: :destroy

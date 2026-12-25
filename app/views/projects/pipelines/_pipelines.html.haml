@@ -1,13 +1,13 @@
 - chip = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-normal max-w-56'
-- tile_colors = { 'success' => 'bg-emerald-50 text-emerald-600 ring-emerald-200', 'failed' => 'bg-rose-50 text-rose-600 ring-rose-200', 'running' => 'bg-blue-50 text-blue-600 ring-blue-200', 'pending' => 'bg-amber-50 text-amber-600 ring-amber-200' }
-- tile_icons = { 'success' => 'check', 'failed' => 'x', 'running' => 'circle-notch', 'pending' => 'hourglass-medium' }
 - view_button = 'inline-flex items-center h-7 px-2 rounded-md text-gray-600 text-xs font-normal hover:text-gray-900 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 transition-colors duration-150 flex-shrink-0'
 - if @pipelines.any?
   %div{ class: '@container bg-white' }
     - @pipelines.each do |pipeline|
-      %div{ class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
-        %span{ class: "flex items-center justify-center w-7 h-7 flex-shrink-0 rounded-full ring-1 ring-inset #{tile_colors.fetch(pipeline.status, 'bg-slate-100 text-slate-500 ring-slate-200')}", 'aria-hidden': true }
-          = icon tile_icons.fetch(pipeline.status, 'minus'), class: "w-3.5 h-3.5 #{'animate-spin' if pipeline.status == 'running'}"
+      %div{ class: 'group relative flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200' }
+        - unless pipeline.complete?
+          = turbo_stream_from pipeline, :progress, channel: Ci::PipelineChannel, id: dom_id(pipeline, :stream), hidden: true
+        %span{ id: dom_id(pipeline, :status_tile), class: 'flex-shrink-0' }
+          = render 'projects/pipelines/status_tile', pipeline: pipeline
 
         %div{ class: 'flex-1 min-w-0' }
           %div{ class: 'flex items-center gap-2 min-w-0' }
@@ -31,7 +31,7 @@
                 = icon 'shield', class: 'w-3 h-3'
                 = _('Protected')
 
-        %div{ class: 'hidden @2xl:block w-24 flex-shrink-0' }
+        %div{ id: dom_id(pipeline, :status), class: 'hidden @2xl:block w-24 flex-shrink-0' }
           = render 'shared/ci_status', status: pipeline.status
 
         %div{ class: 'hidden @3xl:flex w-32 flex-shrink-0 items-center gap-1.5 min-w-0' }
@@ -40,6 +40,10 @@
             %span{ class: 'text-xs text-gray-600 truncate', title: pipeline.user.name }= pipeline.user.name
 
         = link_to _('View'), pipeline_jobs_path(pipeline), class: view_button
+
+        %div{ id: dom_id(pipeline, :progress), class: 'absolute inset-x-0 bottom-0 z-10 flex translate-y-1/2' }
+          - unless pipeline.complete?
+            = render 'projects/pipelines/progress_bar', pipeline: pipeline
 
 - else
   %div{ class: 'text-center py-16' }

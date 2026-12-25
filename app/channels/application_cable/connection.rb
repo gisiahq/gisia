@@ -1,0 +1,44 @@
+# frozen_string_literal: true
+
+# ======================================================
+# Contains code from GitLab FOSS (MIT Licensed)
+# Copyright (c) GitLab Inc.
+# See .licenses/Gisia/others/gitlab-foss.dep.yml for full license
+#
+# Modifications and additions copyright (c) 2025-present Liuming Tan
+# Licensed under AGPLv3 - see LICENSE file in this repository
+# ======================================================
+
+module ApplicationCable
+  class Connection < ActionCable::Connection::Base
+    include Logging
+    include Gitlab::Auth::AuthFinders
+
+    identified_by :current_user
+
+    public :request
+
+    def connect
+      self.current_user = find_user_from_bearer_token || find_user_from_session_store
+    rescue Gitlab::Auth::AuthenticationError
+      reject_unauthorized_connection
+    end
+
+    private
+
+    def find_user_from_session_store
+      session = ActiveSession.sessions_from_ids(Array.wrap(session_id)).first
+      Warden::SessionSerializer.new('rack.session' => session).fetch(:user)
+    end
+
+    def session_id
+      session_cookie = cookies[Gitlab::Application.config.session_options[:key]]
+
+      Rack::Session::SessionId.new(session_cookie).private_id if session_cookie.present?
+    end
+
+    def notification_payload(_)
+      super.merge!(params: request.params)
+    end
+  end
+end

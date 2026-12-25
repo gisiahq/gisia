@@ -11,6 +11,10 @@ def setup_solid_connections
   SolidCache::Record.define_singleton_method(:connection) do
     retrieve_connection
   end
+
+  SolidCable::Record.define_singleton_method(:connection) do
+    retrieve_connection
+  end
 end
 
 Rails.application.config.after_initialize do
