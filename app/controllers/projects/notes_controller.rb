@@ -47,6 +47,7 @@ class Projects::NotesController < Projects::ApplicationController
 
     # Handle discussion_id: nil for root notes, parent note ID for replies
     discussion_id = note_params[:discussion_id].present? ? note_params[:discussion_id].to_i : nil
+    return render_404 if discussion_id && !@noteable.notes.exists?(id: discussion_id)
 
     @note = partition_model.new(note_params.merge(
       noteable: @noteable,
