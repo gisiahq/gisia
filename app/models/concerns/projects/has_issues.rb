@@ -5,7 +5,15 @@ module Projects
     extend ActiveSupport::Concern
 
     def issues_visible_to(user, ids: nil)
-      base = work_items.where(type: 'Issue')
+      work_items_visible_to(user, type: 'Issue', ids: ids)
+    end
+
+    def epics_visible_to(user)
+      work_items_visible_to(user, type: 'Epic')
+    end
+
+    def work_items_visible_to(user, type:, ids: nil)
+      base = work_items.where(type: type)
       base = base.where(id: ids) if ids.present?
       return base if user&.admin? || team.member?(user, Gitlab::Access::PLANNER)
       return base.public_only if user.nil?

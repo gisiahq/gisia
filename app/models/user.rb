@@ -168,6 +168,10 @@ class User < ApplicationRecord
     admin?
   end
 
+  def external?
+    false
+  end
+
   def can_admin_organization?(_organization)
     can_admin_all_resources?
   end

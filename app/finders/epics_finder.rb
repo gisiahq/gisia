@@ -6,6 +6,6 @@ class EpicsFinder
   private
 
   def base_scope
-    project.namespace.work_items.where(type: 'Epic')
+    project.epics_visible_to(current_user)
   end
 end

@@ -19,7 +19,7 @@ module API
 
         def index
           order_column = params[:state] == 'closed' ? { closed_at: :desc } : { created_at: :desc }
-          @epics = paginate(apply_filters(@project.namespace.epics).order(order_column))
+          @epics = paginate(apply_filters(@project.epics_visible_to(current_user)).order(order_column))
         end
 
         def show; end
@@ -77,7 +77,9 @@ module API
 
         def find_epic!
           @epic = @project.namespace.epics.find_by(iid: params[:epic_iid])
-          not_found! unless @epic
+          return not_found! unless @epic
+
+          not_found! if @epic.confidential? && !can?(current_user, :read_issue, @epic)
         end
 
         def handle_add_labels
