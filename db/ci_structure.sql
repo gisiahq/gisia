@@ -127,7 +127,9 @@ CREATE TABLE public.application_settings (
     pipeline_limit_per_user integer DEFAULT 0 NOT NULL,
     default_artifacts_expire_in character varying DEFAULT '30 days'::character varying NOT NULL,
     max_artifacts_size integer DEFAULT 100 NOT NULL,
-    version_check_enabled boolean DEFAULT true NOT NULL
+    version_check_enabled boolean DEFAULT true NOT NULL,
+    session_expire_delay integer DEFAULT 10080 NOT NULL,
+    sign_in_restrictions jsonb DEFAULT '{}'::jsonb NOT NULL
 );
 
 
@@ -7550,6 +7552,7 @@ ALTER TABLE ONLY public.label_links
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261225084522'),
 ('20260713000004'),
 ('20260713000003'),
 ('20260713000002'),
