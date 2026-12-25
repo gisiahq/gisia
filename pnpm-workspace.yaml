@@ -1,0 +1,13 @@
+minimumReleaseAge: 2880
+
+allowBuilds:
+  esbuild: true
+  core-js: false
+
+supportedArchitectures:
+  resolve:
+    - linux-x64
+    - linux-arm64
+  fetch:
+    - linux-x64
+    - linux-arm64

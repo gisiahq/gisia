@@ -15,12 +15,12 @@
     "nodemon": "^3.0.2"
   },
   "scripts": {
-    "build:prd": "yarn build:js && yarn minify:css",
-    "build": "yarn build:js && yarn build:tailwindcss &&  yarn minify:css",
+    "build:prd": "pnpm build:js && pnpm minify:css",
+    "build": "pnpm build:js && pnpm build:tailwindcss &&  pnpm minify:css",
     "build:js": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets --external:@hotwired/turbo-rails --external:@hotwired/stimulus --external:@hotwired/stimulus-loading --minify",
-    "build:js:watch": "yarn build:js --watch",
+    "build:js:watch": "pnpm build:js --watch",
     "build:tailwindcss": "bundle exec rails tailwindcss:build",
     "minify:css": "csso app/assets/stylesheets/rouge.css --output app/assets/builds/rouge.css",
-    "minify:css:watch": "nodemon --watch app/assets/stylesheets --ext css --delay 100 --exec \"yarn minify:css\""
+    "minify:css:watch": "nodemon --watch app/assets/stylesheets --ext css --delay 100 --exec \"pnpm minify:css\""
   }
 }

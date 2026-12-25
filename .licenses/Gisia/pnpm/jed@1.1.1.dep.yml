@@ -1,0 +1,16 @@
+---
+name: jed
+version: 1.1.1
+type: pnpm
+summary: Gettext Style i18n for Modern JavaScript Apps
+homepage: https://github.com/SlexAxton/Jed#readme
+license: mit
+licenses:
+- sources: README.md
+  text: |-
+    Jed is a member project of the [jQuery Foundation](https://jquery.org/)
+
+    You may use this software under the MIT License.
+
+    You may contribute to this software under the jQuery Foundation CLA - <https://contribute.jquery.org/CLA/>
+notices: []

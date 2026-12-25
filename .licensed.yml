@@ -2,7 +2,7 @@ name: 'Gisia'
 sources:
   bundler: true
   cargo: true
-  yarn: true
+  pnpm: true
 allowed:
   - mit
   - apache-2.0
@@ -10,6 +10,8 @@ allowed:
   - isc
   - bsd-3-clause
   - cc0-1.0
+pnpm:
+  production_only: false
 reviewed:
   bundler:
     - json
@@ -76,10 +78,10 @@ reviewed:
     - circuitbox
     - openssl
     - device_detector
-  yarn:
-    - lodash
-    - concat-map
-    - source-map-js
+  pnpm:
+    - lodash@4.18.1
+    - concat-map@0.0.1
+    - source-map-js@1.2.1
 
 apps:
   - source_path: './'
