@@ -100,6 +100,7 @@ gem 'redis-actionpack', '~> 5.5.0'
 gem 'redis-client', '~> 0.25'
 gem 'redis-cluster-client', '~> 0.13'
 gem 'redis-clustering', '~> 5.4.0'
+gem 'device_detector', '~> 1.1.3'
 
 gem 'sidekiq', '~> 7.3', '>= 7.3.9'
 

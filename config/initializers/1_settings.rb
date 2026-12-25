@@ -38,6 +38,7 @@ Settings.gitlab['cdn_host'] ||= ENV['GISIA_CDN_HOST'].presence
 Settings.gitlab['ssh_host'] ||= Settings.gitlab.host
 Settings.gitlab['base_url'] ||= Settings.__send__(:build_base_gitlab_url)
 Settings.gitlab['url'] ||= Settings.__send__(:build_gitlab_url)
+Settings.gitlab['unauthenticated_session_expire_delay'] ||= 2.hours.to_i
 Settings.gitlab['user'] ||= 'git'
 Settings.gitlab['ssh_user'] ||= Settings.gitlab.user
 Settings.gitlab['max_request_duration_seconds'] ||= 57
