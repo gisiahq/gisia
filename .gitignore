@@ -65,3 +65,4 @@ memory/
 skills/
 .mcp.json
 
+/config/redis.yml

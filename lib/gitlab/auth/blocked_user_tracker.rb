@@ -4,6 +4,9 @@
 # Contains code from GitLab FOSS (MIT Licensed)
 # Copyright (c) GitLab Inc.
 # See .licenses/Gisia/others/gitlab-foss.dep.yml for full license
+#
+# Modifications and additions copyright (c) 2025-present Liuming Tan
+# Licensed under AGPLv3 - see LICENSE file in this repository
 # ======================================================
 
 module Gitlab
@@ -21,7 +24,7 @@ module Gitlab
           "Failed login for blocked user: user=#{@user.username} ip=#{@auth.request.ip}")
         INFO
 
-        SystemHooksService.new.execute_hooks_for(@user, :failed_login)
+        # SystemHooksService.new.execute_hooks_for(@user, :failed_login)
       rescue TypeError
       end
     end

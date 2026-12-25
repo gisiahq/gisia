@@ -1,0 +1,15 @@
+---
+development:
+  cache: redis://localhost:6379/0
+  rate_limiting: redis://localhost:6379/1
+  repository_cache: redis://localhost:6379/2
+  sessions: redis://localhost:6379/3
+  shared_state: redis://localhost:6379/4
+
+test:
+  cache: redis://localhost:6379/10
+  rate_limiting: redis://localhost:6379/11
+  repository_cache: redis://localhost:6379/12
+  sessions: redis://localhost:6379/13
+  shared_state: redis://localhost:6379/14
+  queues: redis://localhost:6379/15
