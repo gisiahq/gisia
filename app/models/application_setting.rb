@@ -31,6 +31,14 @@ class ApplicationSetting < ApplicationRecord
     ci_delete_pipelines_in_seconds_limit: [:integer, { default: 1.year.to_i }],
     git_push_pipeline_limit: [:integer, { default: 4 }]
 
+  jsonb_accessor :sign_in_restrictions,
+    disable_password_authentication_for_users_with_sso_identities: [:boolean, { default: false }],
+    root_moved_permanently_redirection: [:boolean, { default: false }],
+    session_expire_from_init: [:boolean, { default: false }],
+    require_minimum_email_based_otp_for_users_with_passwords: [:boolean, { default: false }]
+
+  validates :sign_in_restrictions, json_schema: { filename: 'application_setting_sign_in_restrictions' }
+
   before_validation :normalize_default_branch_name
   before_save :ensure_runners_registration_token
 
@@ -100,7 +108,8 @@ class ApplicationSetting < ApplicationRecord
     }
 
   with_options(numericality: { only_integer: true, greater_than: 0 }) do
-    validates :max_attachment_size
+    validates :max_attachment_size,
+      :session_expire_delay
   end
 
   # Include here so it can override methods from

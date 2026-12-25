@@ -48,6 +48,8 @@ module ApplicationSettingImplementation
         password_authentication_enabled_for_web: Settings.gitlab['signin_enabled'],
         pipeline_limit_per_user: 0,
         version_check_enabled: true,
+        session_expire_delay: Settings.gitlab['session_expire_delay'],
+        session_expire_from_init: false,
       }
     end
 
