@@ -1,4 +1,4 @@
-test-job:
-  script:
-    - echo "Test is running..."
-    - echo "Test done"
+# test-job:
+#  script:
+#    - echo "Test is running..."
+#    - echo "Test done"
