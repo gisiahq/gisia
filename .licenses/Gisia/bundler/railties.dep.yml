@@ -1,6 +1,6 @@
 ---
 name: railties
-version: 8.0.4.1
+version: 8.0.5.1
 type: bundler
 summary: Tools for creating, working with, and running Rails applications.
 homepage: https://rubyonrails.org

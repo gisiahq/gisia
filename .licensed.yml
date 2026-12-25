@@ -72,6 +72,7 @@ reviewed:
     - tsort
     - circuitbox
     - openssl
+    - device_detector
   yarn:
     - lodash
 
