@@ -164,6 +164,10 @@ class User < ApplicationRecord
     can?(:admin_all_resources)
   end
 
+  def can_access_admin_area?
+    admin?
+  end
+
   def can_admin_organization?(_organization)
     can_admin_all_resources?
   end
