@@ -45,6 +45,7 @@ module Gitlab
     require_dependency Rails.root.join('lib/gitlab/redis/cache')
     require_dependency Rails.root.join('lib/gitlab/runtime')
     require_dependency Rails.root.join('lib/gitlab/middleware/request_context')
+    require_dependency Rails.root.join('lib/gitlab/patch/redis_cache_store')
 
     # Add custom autoload/eager load paths
     additional_paths = %W[
@@ -73,6 +74,8 @@ module Gitlab
     end
 
     # Cache store
+    ActiveSupport::Cache::RedisCacheStore.prepend(Gitlab::Patch::RedisCacheStore)
+
     config.cache_store = :redis_cache_store, Gitlab::Redis::Cache.active_support_config
 
     MissionControl::Jobs.base_controller_class = 'Admin::ApplicationController'
