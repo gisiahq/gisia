@@ -182,8 +182,15 @@ module Diffs
     end
 
     def syntax_highlight(content, file_path)
-      # Simple HTML escaping for now - can be enhanced with proper syntax highlighting
+      return ERB::Util.html_escape(content) if content.blank?
+
+      Rouge::Formatters::HTML.new.format(diff_lexer(file_path).lex(content))
+    rescue StandardError
       ERB::Util.html_escape(content)
+    end
+
+    def diff_lexer(file_path)
+      @diff_lexer ||= (Rouge::Lexer.guesses(filename: file_path.to_s).first || Rouge::Lexers::PlainText).new
     end
 
     def extract_raw_diff(diff_file)

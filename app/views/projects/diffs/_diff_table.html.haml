@@ -5,8 +5,8 @@
   %div{ class: 'font-mono text-sm leading-relaxed', id: "diff-viewer-#{diff_file_id(diff_file)}", data: diff_comment_viewer_data(diff_file, @merge_request, _diff_refs) }
     - diff_lines.each do |line|
       - if line[:type] == 'hunk_header'
-        %div{ class: 'bg-gray-50 border-t border-b border-gray-300 min-h-5 flex items-center px-2 py-1' }
-          %div{ class: 'text-gray-600 font-semibold text-sm leading-5' }= line[:content]
+        %div{ class: 'bg-sky-50 border-y border-sky-100 min-h-7 flex items-center pl-[7.5rem] pr-2 py-1' }
+          %div{ class: 'text-sky-700/80 text-xs leading-5 font-mono' }= line[:content]
       - elsif line[:type] == 'expander'
         = render 'projects/diffs/expander', diff_file: diff_file, expander: line
       - else

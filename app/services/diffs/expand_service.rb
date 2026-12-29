@@ -33,7 +33,7 @@ module Diffs
           new_line: new_line,
           line_code: Gitlab::Git.diff_line_code(diff_file.file_path, new_line, old_line),
           discussable: true,
-          rich_text: ERB::Util.html_escape(content)
+          rich_text: syntax_highlight(content)
         }
       end
     end
@@ -41,5 +41,17 @@ module Diffs
     private
 
     attr_reader :diff_file, :since, :to, :offset
+
+    def syntax_highlight(content)
+      return ERB::Util.html_escape(content) if content.blank?
+
+      Rouge::Formatters::HTML.new.format(diff_lexer.lex(content))
+    rescue StandardError
+      ERB::Util.html_escape(content)
+    end
+
+    def diff_lexer
+      @diff_lexer ||= (Rouge::Lexer.guesses(filename: diff_file.file_path.to_s).first || Rouge::Lexers::PlainText).new
+    end
   end
 end
