@@ -18,19 +18,19 @@
       - else
         %div{ class: "h-5" }
   %div{ class: "flex flex-1 min-w-0 leading-5 #{content_bg} group-hover:!bg-blue-50/60" }
-    %span{ class: "w-6 flex-shrink-0 text-center select-none font-mono text-sm leading-5 #{marker_color}" }= marker
-    %span{ class: 'highlight block flex-1 min-w-0 pr-4 whitespace-pre-wrap break-words font-mono text-sm leading-5' }= line[:rich_text].html_safe
+    %span{ class: "w-6 flex-shrink-0 text-center select-none font-mono text-xs leading-5 #{marker_color}" }= marker
+    %span{ class: 'highlight block flex-1 min-w-0 pr-4 whitespace-pre-wrap break-words font-mono text-xs leading-5' }= line[:rich_text].html_safe
 
 - if @merge_request && @grouped_diff_discussions
   - line_notes = @grouped_diff_discussions[line[:line_code]]
   - if line_notes.present?
-    %ul.notes-list{ class: "space-y-4 mt-4" }
+    %ul.notes-list
       - line_notes.each do |note|
         = render partial: 'shared/notes/note', locals: { note: note, draft_reply: true, draft_replies: @grouped_draft_replies && @grouped_draft_replies[note.id] }
 
 - if @merge_request && @grouped_draft_notes
   - line_drafts = @grouped_draft_notes[line[:line_code]]
   - if line_drafts.present?
-    %ul.notes-list{ class: "space-y-4 mt-4", id: "drafts-list-#{line[:line_code]}" }
+    %ul.notes-list{ id: "drafts-list-#{line[:line_code]}" }
       - line_drafts.each do |draft|
         = render partial: 'shared/notes/draft_note', locals: { draft_note: draft }

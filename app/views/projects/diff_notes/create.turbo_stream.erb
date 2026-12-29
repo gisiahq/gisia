@@ -2,7 +2,7 @@
   <% # Root note - create or append to notes list after line %>
   <% notes_list_id = "notes-list-#{@diff_note.line_code}" %>
   <%= turbo_stream.after "#{@diff_note.line_code}" do %>
-    <ul class="notes-list space-y-4 mt-4" id="<%= notes_list_id %>">
+    <ul class="notes-list" id="<%= notes_list_id %>">
       <%= render 'shared/notes/note', note: @diff_note %>
     </ul>
   <% end %>

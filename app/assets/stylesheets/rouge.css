@@ -1,120 +1,202 @@
 /*
-  This CSS was generated using Rouge (https://github.com/rouge-ruby/rouge)
-  License: MIT License
+  Syntax theme for Rouge (https://github.com/rouge-ruby/rouge), token classes MIT License
 */
 
-.highlight table td { padding: 5px; }
-.highlight table pre { margin: 0; }
-.highlight, .highlight .w {
-  color: #24292f;
+.highlight,
+.highlight .w {
+  color: #383a42;
 }
-.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kv {
-  color: #cf222e;
+
+.highlight {
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+  tab-size: 4;
 }
-.highlight .gr {
-  color: #f6f8fa;
-}
-.highlight .gd {
-  color: #82071e;
-  background-color: #ffebe9;
-}
-.highlight .nb {
-  color: #953800;
-}
-.highlight .nc {
-  color: #953800;
-}
-.highlight .no {
-  color: #953800;
-}
-.highlight .nn {
-  color: #953800;
-}
-.highlight .sr {
-  color: #116329;
-}
-.highlight .na {
-  color: #116329;
-}
-.highlight .nt {
-  color: #116329;
-}
-.highlight .gi {
-  color: #116329;
-  background-color: #ecfdf0;
-}
-.highlight .ges {
-  font-weight: bold;
+
+.highlight .c,
+.highlight .ch,
+.highlight .cd,
+.highlight .cm,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs {
+  color: #8b919e;
   font-style: italic;
 }
+
+.highlight .cp {
+  color: #a626a4;
+}
+
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kv,
+.highlight .ow {
+  color: #a626a4;
+}
+
 .highlight .kc {
-  color: #0550ae;
+  color: #0184bc;
 }
-.highlight .l, .highlight .ld, .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
-  color: #0550ae;
-}
-.highlight .sb {
-  color: #0550ae;
-}
-.highlight .bp {
-  color: #0550ae;
-}
+
+.highlight .kt,
+.highlight .nc,
+.highlight .nn,
 .highlight .ne {
-  color: #0550ae;
+  color: #b76b01;
 }
-.highlight .nl {
-  color: #0550ae;
-}
-.highlight .py {
-  color: #0550ae;
-}
-.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm {
-  color: #0550ae;
-}
-.highlight .o, .highlight .ow {
-  color: #0550ae;
-}
-.highlight .gh {
-  color: #0550ae;
-  font-weight: bold;
-}
-.highlight .gu {
-  color: #0550ae;
-  font-weight: bold;
-}
-.highlight .s, .highlight .sa, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .sx, .highlight .s1, .highlight .ss {
-  color: #0a3069;
-}
+
+.highlight .nf,
+.highlight .fm,
 .highlight .nd {
-  color: #8250df;
+  color: #4078f2;
 }
-.highlight .nf, .highlight .fm {
-  color: #8250df;
+
+.highlight .nb,
+.highlight .bp,
+.highlight .no,
+.highlight .ss,
+.highlight .sr,
+.highlight .il {
+  color: #0184bc;
 }
+
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .sd,
+.highlight .s1,
+.highlight .s2,
+.highlight .sh,
+.highlight .sx {
+  color: #50a14f;
+}
+
+.highlight .se,
+.highlight .si {
+  color: #c18401;
+}
+
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .mx {
+  color: #986801;
+}
+
+.highlight .na,
+.highlight .nt,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm {
+  color: #e45649;
+}
+
+.highlight .nl,
+.highlight .py {
+  color: #383a42;
+}
+
+.highlight .o,
+.highlight .p,
+.highlight .pi,
+.highlight .n,
+.highlight .nx,
+.highlight .ni {
+  color: #383a42;
+}
+
+.highlight .gd {
+  color: #b31d28;
+  background-color: #ffeef0;
+}
+
+.highlight .gi {
+  color: #22863a;
+  background-color: #f0fff4;
+}
+
+.highlight .gh,
+.highlight .gu {
+  color: #4078f2;
+  font-weight: 600;
+}
+
+.highlight .ge {
+  font-style: italic;
+}
+
+.highlight .gs {
+  font-weight: 600;
+}
+
 .highlight .err {
   color: inherit;
   background-color: transparent;
 }
-.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cp, .highlight .cpf, .highlight .c1, .highlight .cs {
-  color: #6e7781;
+
+.code-lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.6;
 }
-.highlight .gl {
-  color: #6e7781;
+
+.code-lines pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
 }
-.highlight .gt {
-  color: #6e7781;
+
+.code-lines .code-gutter {
+  width: 1%;
+  min-width: 3.5rem;
+  padding: 0 0.75rem 0 1rem;
+  text-align: right;
+  vertical-align: top;
+  color: #9ca3af;
+  border-right: 1px solid #f0f1f3;
+  font-variant-numeric: tabular-nums;
 }
-.highlight .ni {
-  color: #24292f;
+
+.code-lines .code-gutter pre {
+  color: inherit;
 }
-.highlight .si {
-  color: #24292f;
+
+.code-lines .code-line {
+  padding: 0 1rem;
+  vertical-align: top;
 }
-.highlight .ge {
-  color: #24292f;
-  font-style: italic;
+
+.code-lines tr:first-child td {
+  padding-top: 0.75rem;
 }
-.highlight .gs {
-  color: #24292f;
-  font-weight: bold;
+
+.code-lines tr:last-child td {
+  padding-bottom: 0.75rem;
+}
+
+.code-lines tr:hover td,
+.code-lines tr:target td {
+  background-color: #f6f8fa;
+}
+
+.code-lines tr:target .code-gutter {
+  color: #374151;
+  background-color: #fff8c5;
+}
+
+.markdown pre.highlight {
+  font-size: 12px;
+  line-height: 1.6;
 }

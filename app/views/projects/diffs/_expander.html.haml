@@ -19,4 +19,4 @@
       - unless expander[:bottom]
         = link_to expand_path.call([gap_start, gap_end - 19].max, gap_end), class: button_class, title: 'Show previous 20 lines', data: { turbo_stream: true } do
           = icon 'caret-down', class: 'w-3.5 h-3.5'
-  %div{ class: 'flex-1 px-2 flex items-center text-gray-600 font-semibold text-sm leading-5' }= expander[:content]
+  %div{ class: 'flex-1 px-2 flex items-center text-gray-500 font-mono text-xs leading-5' }= expander[:content]

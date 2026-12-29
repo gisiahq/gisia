@@ -76,7 +76,7 @@
               - draft_replies.each do |draft|
                 = render 'shared/notes/draft_note', draft_note: draft
           .mt-4{ id: "note-#{note.id}-reply-form" }
-            %div{ class: "border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-400 cursor-text bg-white#{' hidden' unless note.diff_note?}", data: { "reply-form-target": "placeholder", action: "click->reply-form#expand" } }
+            %div{ class: "border border-slate-200 rounded-md px-2.5 py-1 text-xs leading-5 text-slate-400 cursor-text bg-white hover:border-slate-300#{' hidden' unless note.diff_note?}", data: { "reply-form-target": "placeholder", action: "click->reply-form#expand" } }
               Write a reply...
             %div{ class: "hidden", data: { "reply-form-target": "editor" } }
               - if local_assigns.fetch(:draft_reply, false) && note.diff_note?

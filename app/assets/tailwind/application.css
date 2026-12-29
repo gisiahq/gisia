@@ -95,6 +95,34 @@
     z-index: 5;
   }
 
+  .diff-content .notes-list {
+    @apply m-0! px-3! py-2! bg-gray-50 border-y border-gray-200;
+
+    & > * + * {
+      @apply mt-2!;
+    }
+
+    [id^="note_"] > div {
+      @apply p-3! bg-white;
+    }
+
+    .markdown p {
+      @apply my-1!;
+    }
+
+    .markdown pre {
+      @apply my-2! px-3! py-2!;
+    }
+
+    .markdown > :last-child {
+      @apply mb-0!;
+    }
+
+    [data-controller="reply-form"] > .mt-4 {
+      @apply mt-2!;
+    }
+  }
+
   .trigger-pipeline {
     .ref-dropdown-group-header {
       @apply px-3 py-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wide bg-gray-50 border-b border-gray-100;

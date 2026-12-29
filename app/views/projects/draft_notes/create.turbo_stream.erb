@@ -7,7 +7,7 @@
   <% end %>
 <% else %>
   <%= turbo_stream.after "#{@draft_note.line_code}" do %>
-    <ul class="notes-list space-y-4 mt-4" id="drafts-list-<%= @draft_note.line_code %>">
+    <ul class="notes-list" id="drafts-list-<%= @draft_note.line_code %>">
       <%= render 'shared/notes/draft_note', draft_note: @draft_note %>
     </ul>
   <% end %>
