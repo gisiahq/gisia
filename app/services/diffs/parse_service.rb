@@ -27,7 +27,7 @@ module Diffs
     def execute
       return [] unless @raw_diff.present?
 
-      parse_diff_lines
+      highlight_lines(parse_diff_lines)
     end
 
     private
@@ -167,7 +167,7 @@ module Diffs
         new_line: type == 'deletion' ? nil : new_line,
         line_code: generate_line_code(old_line, new_line, type),
         discussable: discussable?(type),
-        rich_text: syntax_highlight(content, diff_file.new_path)
+        rich_text: ERB::Util.html_escape(content)
       }
     end
 
@@ -181,16 +181,33 @@ module Diffs
       %w[addition deletion context].include?(type)
     end
 
-    def syntax_highlight(content, file_path)
-      return ERB::Util.html_escape(content) if content.blank?
-
-      Rouge::Formatters::HTML.new.format(diff_lexer(file_path).lex(content))
-    rescue StandardError
-      ERB::Util.html_escape(content)
+    def highlight_lines(lines)
+      lines.slice_before { |line| %w[hunk_header expander].include?(line[:type]) }.each do |hunk|
+        apply_side_highlight(hunk, %w[context deletion], diff_file.old_path, assign: %w[deletion])
+        apply_side_highlight(hunk, %w[context addition], diff_file.new_path, assign: %w[context addition])
+      end
+      lines
     end
 
-    def diff_lexer(file_path)
-      @diff_lexer ||= (Rouge::Lexer.guesses(filename: file_path.to_s).first || Rouge::Lexers::PlainText).new
+    def apply_side_highlight(lines, types, file_path, assign:)
+      side_lines = lines.select { |line| types.include?(line[:type]) }
+      return unless side_lines.any? { |line| assign.include?(line[:type]) }
+
+      highlighted = highlight_contents(file_path, side_lines.map { |line| line[:content] })
+
+      side_lines.zip(highlighted).each do |line, rich_text|
+        line[:rich_text] = rich_text if assign.include?(line[:type])
+      end
+    end
+
+    def highlight_contents(file_path, contents)
+      return [] if contents.empty?
+
+      text = "#{contents.join("\n")}\n"
+      language = Rouge::Lexer.guess(filename: file_path.to_s, source: text) { |lexers| lexers.min_by(&:tag) }.tag
+      highlighted = Gitlab::Highlight.new(nil, text, language: language).highlight(text, used_on: :diff).lines.map(&:chomp)
+
+      highlighted.size == contents.size ? highlighted : contents.map { |content| ERB::Util.html_escape(content) }
     end
 
     def extract_raw_diff(diff_file)

@@ -1,4 +1,4 @@
 %div{class: 'highlight -m-4 overflow-x-auto'}
-  - lexer = Rouge::Lexer.guess_by_filename(viewer.blob.path) rescue Rouge::Lexers::PlainText
+  - lexer = Gitlab::Highlight.too_large?(viewer.blob.size) ? Rouge::Lexers::PlainText : (Rouge::Lexer.guess_by_filename(viewer.blob.path) rescue Rouge::Lexers::PlainText)
   - formatter = Rouge::Formatters::HTMLLineTable.new(Rouge::Formatters::HTML.new, table_class: 'code-lines', gutter_class: 'code-gutter', code_class: 'code-line', line_id: 'L%i', line_class: 'code-row')
   = formatter.format(lexer.lex(viewer.blob.data)).html_safe

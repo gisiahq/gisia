@@ -21,10 +21,12 @@ module Diffs
     def execute
       return [] unless diff_file.respond_to?(:new_blob_lines_between)
 
-      diff_file.new_blob_lines_between(since, to).each_with_index.map do |content, index|
+      contents = diff_file.new_blob_lines_between(since, to).map(&:chomp)
+      rich_texts = highlight_contents(diff_file.file_path, contents)
+
+      contents.each_with_index.map do |content, index|
         new_line = since + index
         old_line = new_line - offset
-        content = content.chomp
 
         {
           type: 'context',
@@ -33,7 +35,7 @@ module Diffs
           new_line: new_line,
           line_code: Gitlab::Git.diff_line_code(diff_file.file_path, new_line, old_line),
           discussable: true,
-          rich_text: syntax_highlight(content)
+          rich_text: rich_texts[index]
         }
       end
     end
@@ -42,16 +44,14 @@ module Diffs
 
     attr_reader :diff_file, :since, :to, :offset
 
-    def syntax_highlight(content)
-      return ERB::Util.html_escape(content) if content.blank?
+    def highlight_contents(file_path, contents)
+      return [] if contents.empty?
 
-      Rouge::Formatters::HTML.new.format(diff_lexer.lex(content))
-    rescue StandardError
-      ERB::Util.html_escape(content)
-    end
+      text = "#{contents.join("\n")}\n"
+      language = Rouge::Lexer.guess(filename: file_path.to_s, source: text) { |lexers| lexers.min_by(&:tag) }.tag
+      highlighted = Gitlab::Highlight.new(nil, text, language: language).highlight(text, used_on: :diff).lines.map(&:chomp)
 
-    def diff_lexer
-      @diff_lexer ||= (Rouge::Lexer.guesses(filename: diff_file.file_path.to_s).first || Rouge::Lexers::PlainText).new
+      highlighted.size == contents.size ? highlighted : contents.map { |content| ERB::Util.html_escape(content) }
     end
   end
 end
