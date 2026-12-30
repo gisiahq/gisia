@@ -160,7 +160,6 @@
 
 .code-lines .code-gutter {
   width: 1%;
-  min-width: 3.5rem;
   padding: 0 0.75rem 0 1rem;
   text-align: right;
   vertical-align: top;
