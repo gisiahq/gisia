@@ -157,3 +157,12 @@
   font-size: 0.875rem;
   line-height: 20px;
 }
+
+[data-controller="markdown-editor"] .TinyMDE {
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+[data-controller="markdown-editor"] .TMBlankLine {
+  height: 20px;
+}
