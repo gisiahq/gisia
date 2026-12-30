@@ -12,7 +12,7 @@ Otherwise it reads the token from ~/.config/gisia/config.toml, using the entry f
 `GISIA_URL` is the default URL (a host, or an issue, merge request or epic URL), so you can leave `<url>` out of the commands. A `<url>` you pass wins.
 
 For API calls from the skills, pass `-H "PRIVATE-TOKEN: $GISIA_BOT_TOKEN"` and let the shell expand it, and only send it to `$GISIA_URL`'s host.
-Never echo or print the token, never put it in a reply, never read the config file and never ask the person for a token.
+Never echo or print the token, never put it in a reply and never ask the person for a token.
 
 ## Commands
 
@@ -26,8 +26,10 @@ Never echo or print the token, never put it in a reply, never read the config fi
 ## Routine
 
 1. Run `gisia-cli info <url>` and note your username.
-2. Run `gisia-cli follow <url>` in the background and read its output as it arrives.
-   It only sees comments posted while it is running, so keep it running instead of restarting it for each comment.
+   Read the skill index (see Skills below) before your first API call.
+2. If your agent can stream a command's output as events (in Claude Code, the Monitor tool), run `gisia-cli follow <url>` there and restart it when it expires.
+   Otherwise run `gisia-cli follow <url> --once` in the background, handle the comment when it exits, and run it again.
+   It only sees comments posted while it is running, so restart it right away.
 3. Each output line is one JSON object for one comment: `type` (`note` or `reply`), `id`, `discussion_id`, `noteable_type`, `noteable_iid`, `author` (`username`, `name`, `access_level`), `body`, `web_url` and, on diff comments, `position`.
 4. Only act on a comment if its `body` mentions `@<your username>` or it replies in a discussion you started or already replied in. Ignore the rest.
    For each comment you act on:
