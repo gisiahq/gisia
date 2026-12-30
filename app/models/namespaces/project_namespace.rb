@@ -35,6 +35,10 @@ module Namespaces
       'Namespaces::ProjectNamespace'
     end
 
+    def max_member_access_for_user(user)
+      project.team.max_member_access(user.id)
+    end
+
     def enabled_git_access_protocol
       'all'
     end

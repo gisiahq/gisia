@@ -1,2 +1,1 @@
-get 'cli/help', to: 'cli#help'
-get 'cli/follow', to: 'cli#follow'
+get 'cli/ping', to: 'cli#ping'

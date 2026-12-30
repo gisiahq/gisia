@@ -13,6 +13,7 @@ class Note < ApplicationRecord
   include AfterCommitQueue
   include EachBatch
   include Notes::Discussable
+  include Notes::CliBroadcastable
   include Mentionable
 
   self.primary_key = :id
