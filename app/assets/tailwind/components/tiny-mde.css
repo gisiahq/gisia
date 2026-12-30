@@ -151,3 +151,9 @@
 .TMHTMLBlock {
   color: #7c3aed;
 }
+
+.diff-comment-form-wrapper .TinyMDE,
+[id$="-reply-form"] .TinyMDE {
+  font-size: 0.875rem;
+  line-height: 20px;
+}
