@@ -2,11 +2,11 @@
 
 %div{ class: 'diff-content' }
   - _diff_refs = @diffs&.diff_refs
-  %div{ id: "diff-viewer-#{diff_file_id(diff_file)}", data: diff_comment_viewer_data(diff_file, @merge_request, _diff_refs) }
+  %div{ class: "grid grid-cols-[auto_auto_minmax(0,1fr)] *:col-span-full", id: "diff-viewer-#{diff_file_id(diff_file)}", data: diff_comment_viewer_data(diff_file, @merge_request, _diff_refs) }
     - diff_lines.each do |line|
       - if line[:type] == 'hunk_header'
-        %div{ class: 'bg-sky-50 border-y border-sky-100 min-h-7 flex items-center pl-[7.5rem] pr-2 py-1' }
-          %div{ class: 'text-sky-700/80 text-xs leading-5 font-mono' }= line[:content]
+        %div{ class: 'bg-sky-50 border-y border-sky-100 min-h-7 grid grid-cols-subgrid items-center pr-2 py-1' }
+          %div{ class: 'col-start-3 pl-6 text-sky-700/80 text-xs leading-5 font-mono' }= line[:content]
       - elsif line[:type] == 'expander'
         = render 'projects/diffs/expander', diff_file: diff_file, expander: line
       - else
