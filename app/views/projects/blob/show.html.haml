@@ -25,7 +25,8 @@
 
         %div{ class: 'flex-shrink-0 flex items-center gap-1' }
           = link_to @commit.short_id, commit_path, target: '_blank', class: 'font-mono text-xs text-gray-600 bg-gray-100 hover:bg-gray-200 px-1.5 py-0.5 rounded transition-colors'
-          %button{ type: 'button', title: _('Copy commit SHA'), 'aria-label': _('Copy commit SHA'), class: 'w-6 h-6 inline-flex items-center justify-center rounded-md text-gray-400 hover:text-gray-900 hover:bg-gray-100 cursor-pointer transition-colors', onclick: "navigator.clipboard.writeText('#{@commit.id}')" }
+          %button{ type: 'button', title: _('Copy commit SHA'), 'aria-label': _('Copy commit SHA'), class: 'w-6 h-6 inline-flex items-center justify-center rounded-md text-gray-400 hover:text-gray-900 hover:bg-gray-100 cursor-pointer transition-colors', data: { controller: 'clipboard', action: 'click->clipboard#copy' } }
+            %span{ class: 'hidden', data: { clipboard_target: 'source' } }= @commit.id
             = icon 'copy', class: 'w-3.5 h-3.5'
           = link_to history_path, target: '_blank', class: 'ml-2 inline-flex items-center gap-1 h-7 pl-2 pr-2.5 rounded-md bg-white text-gray-600 text-sm font-normal ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:ring-gray-500 transition-colors duration-150' do
             = icon 'clock-counter-clockwise', class: 'w-3.5 h-3.5'
