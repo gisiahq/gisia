@@ -11,6 +11,8 @@
 
 module Diffs
   class ExpandService
+    include HighlightContents
+
     def initialize(diff_file, since:, to:, offset:)
       @diff_file = diff_file
       @since = since
@@ -22,7 +24,8 @@ module Diffs
       return [] unless diff_file.respond_to?(:new_blob_lines_between)
 
       contents = diff_file.new_blob_lines_between(since, to).map(&:chomp)
-      rich_texts = highlight_contents(diff_file.file_path, contents)
+      lead_in = since > 1 ? diff_file.new_blob_lines_between(1, since - 1).map(&:chomp) : []
+      rich_texts = highlight_contents(diff_file.file_path, lead_in + contents).last(contents.size)
 
       contents.each_with_index.map do |content, index|
         new_line = since + index
@@ -43,15 +46,5 @@ module Diffs
     private
 
     attr_reader :diff_file, :since, :to, :offset
-
-    def highlight_contents(file_path, contents)
-      return [] if contents.empty?
-
-      text = "#{contents.join("\n")}\n"
-      language = Rouge::Lexer.guess(filename: file_path.to_s, source: text) { |lexers| lexers.min_by(&:tag) }.tag
-      highlighted = Gitlab::Highlight.new(nil, text, language: language).highlight(text, used_on: :diff).lines.map(&:chomp)
-
-      highlighted.size == contents.size ? highlighted : contents.map { |content| ERB::Util.html_escape(content) }
-    end
   end
 end

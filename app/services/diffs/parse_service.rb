@@ -11,6 +11,8 @@
 
 module Diffs
   class ParseService
+    include HighlightContents
+
     DIFF_LINE_TYPES = {
       addition: '+',
       deletion: '-',
@@ -198,16 +200,6 @@ module Diffs
       side_lines.zip(highlighted).each do |line, rich_text|
         line[:rich_text] = rich_text if assign.include?(line[:type])
       end
-    end
-
-    def highlight_contents(file_path, contents)
-      return [] if contents.empty?
-
-      text = "#{contents.join("\n")}\n"
-      language = Rouge::Lexer.guess(filename: file_path.to_s, source: text) { |lexers| lexers.min_by(&:tag) }.tag
-      highlighted = Gitlab::Highlight.new(nil, text, language: language).highlight(text, used_on: :diff).lines.map(&:chomp)
-
-      highlighted.size == contents.size ? highlighted : contents.map { |content| ERB::Util.html_escape(content) }
     end
 
     def extract_raw_diff(diff_file)
