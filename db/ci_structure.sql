@@ -3048,7 +3048,8 @@ CREATE TABLE public.projects (
     build_timeout integer DEFAULT 3600 NOT NULL,
     jobs_cache_index integer,
     workflows character varying DEFAULT 'workflow::'::character varying,
-    public_jobs boolean DEFAULT true NOT NULL
+    public_jobs boolean DEFAULT true NOT NULL,
+    last_activity_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
 
@@ -6609,6 +6610,13 @@ CREATE INDEX index_project_pipeline_settings_on_project_id ON public.project_pip
 
 
 --
+-- Name: index_projects_on_last_activity_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_projects_on_last_activity_at ON public.projects USING btree (last_activity_at);
+
+
+--
 -- Name: index_projects_on_lower_name; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -7552,6 +7560,7 @@ ALTER TABLE ONLY public.label_links
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261230150000'),
 ('20261225084522'),
 ('20260713000004'),
 ('20260713000003'),

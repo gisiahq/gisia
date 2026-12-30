@@ -33,6 +33,7 @@ module Ssh
       push_options = post_received.push_options
       changes = post_received.changes
       expire_ref_caches(project, changes)
+      Projects::TrackLastActivityJob.perform_later(project.id) if changes.any?
 
       process_ref_changes(project, user, push_options: push_options, changes: changes)
     end

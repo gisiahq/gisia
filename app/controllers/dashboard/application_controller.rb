@@ -26,7 +26,7 @@ class Dashboard::ApplicationController < ApplicationController
 
   def filtered_projects(relation)
     search = relation.ransack(project_filter_params)
-    search.sorts = 'updated_at desc' if search.sorts.empty?
+    search.sorts = 'last_activity_at desc' if search.sorts.empty?
 
     projects = search.result.preload(namespace: { parent: :route })
 

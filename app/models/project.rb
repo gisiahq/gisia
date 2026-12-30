@@ -137,10 +137,18 @@ class Project < ApplicationRecord
   end
 
   def self.ransortable_attributes(_auth_object = nil)
-    %w[lower_name updated_at]
+    %w[lower_name updated_at last_activity_at]
   end
 
   scope :search, ->(query) { where("projects.name ILIKE ?", "%#{query}%") }
+
+  LAST_ACTIVITY_INTERVAL = 1.hour
+
+  def track_last_activity
+    self.class.where(id: id)
+      .where('last_activity_at < ?', LAST_ACTIVITY_INTERVAL.ago)
+      .update_all(last_activity_at: Time.current)
+  end
 
   def group
     @group ||= begin

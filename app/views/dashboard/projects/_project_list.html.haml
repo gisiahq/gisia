@@ -7,8 +7,8 @@
     - projects.each do |project|
       - parent_name = project.namespace.parent&.full_name
       - parent_title = [parent_name, groups_by_namespace[project.namespace.parent_id]&.description.presence].compact.join("\n")
-      - updated_text = _('Updated %{time} ago') % { time: time_ago_in_words(project.updated_at) }
-      - updated_title = format_datetime(project.updated_at, current_user)
+      - updated_text = _('Updated %{time} ago') % { time: time_ago_in_words(project.last_activity_at) }
+      - updated_title = format_datetime(project.last_activity_at, current_user)
       %div{id: "project-#{project.id}", class: 'group flex items-center gap-3 px-1 py-3 border-b border-gray-100 hover:bg-slate-50/50 transition-all duration-200'}
         %span{class: "flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg ring-1 ring-inset text-sm font-semibold #{tile_colors[project.id % tile_colors.size]}", 'aria-hidden': true}= project.name[0].upcase
 
@@ -34,11 +34,11 @@
           %p{class: '@4xl:hidden text-gray-500 text-xs truncate mt-0.5'}
             = parent_name
             ·
-            %time{datetime: project.updated_at.iso8601, title: updated_title}= updated_text
+            %time{datetime: project.last_activity_at.iso8601, title: updated_title}= updated_text
 
         %span{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 truncate', title: parent_title}= parent_name
 
-        %time{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: project.updated_at.iso8601, title: updated_title}= updated_text
+        %time{class: 'hidden @4xl:block w-44 flex-shrink-0 text-xs text-gray-500 tabular-nums whitespace-nowrap truncate', datetime: project.last_activity_at.iso8601, title: updated_title}= updated_text
 
         - if can_admin_project?(project) || can_destroy_project?(project)
           %div{id: "project-actions-#{project.path}", class: 'relative flex-shrink-0', data: { controller: "dashboard" }}
