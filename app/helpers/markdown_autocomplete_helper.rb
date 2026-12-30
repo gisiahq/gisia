@@ -13,6 +13,10 @@ module MarkdownAutocompleteHelper
     )
   end
 
+  def markdown_autocomplete_project_members_url(project)
+    namespace_project_autocomplete_sources_members_path(project.namespace.parent.full_path, project.path)
+  end
+
   def markdown_autocomplete_commands_url(noteable)
     project = noteable.try(:project)
     return if project.blank?

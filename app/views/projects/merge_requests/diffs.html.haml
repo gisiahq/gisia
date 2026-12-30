@@ -9,3 +9,6 @@
 
 - if current_user&.can?(:create_note, @merge_request)
   = render 'projects/merge_requests/review_bar', merge_request: @merge_request, draft_count: @draft_notes.size
+  %template#diff-comment-editor-template
+    = fields :draft_note do |f|
+      = render 'shared/markdown_editor', f: f, field: :note, placeholder: _('Add a comment...'), min_height: 'min-h-24', initial_content: '', textarea_id: nil, upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}", members_url: markdown_autocomplete_project_members_url(@project)

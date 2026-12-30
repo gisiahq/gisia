@@ -21,7 +21,7 @@
       = f.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5', for: 'issue-description-editor' do
         = icon 'note', class: 'w-4 h-4 text-purple-500'
         = _('Description')
-      = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Write your description here...'), min_height: 'min-h-64', initial_content: @issue.description || '', textarea_id: 'issue-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}"
+      = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Write your description here...'), min_height: 'min-h-64', initial_content: @issue.description || '', textarea_id: 'issue-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}", members_url: markdown_autocomplete_project_members_url(@project)
 
   = render layout: 'shared/forms/section', locals: { title: _('Access'), description: _('Who can see this issue.') } do
     %div{ class: 'flex items-center gap-2' }

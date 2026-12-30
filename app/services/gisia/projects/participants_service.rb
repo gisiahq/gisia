@@ -28,9 +28,6 @@ module Gisia
         @noteable = noteable
 
         participants =
-          noteable_owner +
-          participants_in_noteable +
-          all_members +
           project_members
 
         render_participants_as_hash(filter_by_search(participants.uniq))

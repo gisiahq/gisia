@@ -52,7 +52,7 @@
       = f.label :description, class: 'flex items-center gap-1.5 text-sm font-[450] text-gray-900 mb-1.5', for: 'merge-request-description-editor' do
         = icon 'note', class: 'w-4 h-4 text-purple-500'
         = _('Description')
-      = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Describe the changes in this merge request'), min_height: 'min-h-48', initial_content: @merge_request.description || '', textarea_id: 'merge-request-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}"
+      = render 'shared/markdown_editor', f: f, field: :description, placeholder: _('Describe the changes in this merge request'), min_height: 'min-h-48', initial_content: @merge_request.description || '', textarea_id: 'merge-request-description-editor', upload_url: namespace_project_uploads_path(@project.namespace.parent.full_path, @project.path), upload_prefix: "/-/project/#{@project.id}", members_url: markdown_autocomplete_project_members_url(@project)
 
   %div{ class: 'flex items-center gap-2 pt-6' }
     = f.submit (@merge_request.new_record? ? _('Create Merge Request') : _('Update Merge Request')), class: 'inline-flex items-center h-7 px-2.5 rounded-md bg-white text-blue-600 text-sm font-medium ring-1 ring-inset ring-blue-200 border-0 cursor-pointer hover:bg-blue-50 hover:text-blue-700 active:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors duration-150'

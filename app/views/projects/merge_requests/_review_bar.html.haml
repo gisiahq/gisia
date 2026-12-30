@@ -4,7 +4,7 @@
   %div{ class: 'max-w-6xl mx-auto px-6 py-3', data: { controller: 'reply-form' } }
     = form_with url: publish_draft_notes_path(merge_request), method: :post, local: true, id: 'review-publish-form' do |f|
       %div{ class: 'hidden mb-3', data: { "reply-form-target": "editor" } }
-        = render 'shared/markdown_editor', f: f, field: :note, placeholder: _('Summary comment (optional)'), min_height: 'min-h-24', initial_content: '', textarea_id: 'editor-review-summary', upload_url: namespace_project_uploads_path(target_project.namespace.parent.full_path, target_project.path), upload_prefix: "/-/project/#{target_project.id}"
+        = render 'shared/markdown_editor', f: f, field: :note, placeholder: _('Summary comment (optional)'), min_height: 'min-h-24', initial_content: '', textarea_id: 'editor-review-summary', upload_url: namespace_project_uploads_path(target_project.namespace.parent.full_path, target_project.path), upload_prefix: "/-/project/#{target_project.id}", members_url: markdown_autocomplete_project_members_url(target_project)
 
     %div{ class: 'flex items-center justify-between gap-4' }
       %span{ id: 'review-bar-count', class: 'text-sm font-medium text-slate-700 whitespace-nowrap' }

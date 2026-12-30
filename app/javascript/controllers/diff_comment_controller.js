@@ -85,11 +85,7 @@ export default class extends Controller {
             <span>+ click select multiple lines</span>
           </span>
         </div>
-        <div class="mb-4">
-          <textarea placeholder="Add a comment..."
-                   class="w-full p-3 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                   rows="4"></textarea>
-        </div>
+        <div class="mb-4 comment-editor-slot"></div>
         <div class="flex items-center justify-between">
           <div class="text-xs text-gray-500">
             Markdown is supported
@@ -108,8 +104,7 @@ export default class extends Controller {
 
     lineRow.insertAdjacentElement('afterend', formContainer)
 
-    const textarea = formContainer.querySelector('textarea')
-    textarea.focus()
+    this.mountEditor(formContainer, '')
 
     formContainer.querySelector('.cancel-comment').addEventListener('click', () => {
       this.cancelComment()
@@ -134,11 +129,31 @@ export default class extends Controller {
     form.dataset.endLineType = this.rowLineType(endRow)
     form.id = `comment-form-${endRow.dataset.lineCode}`
 
+    const content = this.editorContent(form)
     endRow.insertAdjacentElement('afterend', wrapper)
     this.highlightRange(startRow, endRow)
     this.updateRangeLabel(form, startRow, endRow)
 
-    wrapper.querySelector('textarea').focus()
+    this.mountEditor(wrapper, content)
+  }
+
+  mountEditor(wrapper, content) {
+    const template = document.getElementById('diff-comment-editor-template')
+    const slot = wrapper.querySelector('.comment-editor-slot')
+    if (!template || !slot) return
+
+    const editor = template.content.firstElementChild.cloneNode(true)
+    editor.dataset.markdownEditorInitialContentValue = content
+    slot.replaceChildren(editor)
+    this.focusEditor(wrapper)
+  }
+
+  focusEditor(wrapper) {
+    requestAnimationFrame(() => wrapper.querySelector('.TinyMDE')?.focus())
+  }
+
+  editorContent(form) {
+    return form.querySelector('input[name="draft_note[note]"]')?.value.trim() || ''
   }
 
   orderRows(a, b) {
@@ -217,11 +232,10 @@ export default class extends Controller {
     if (!wrapper) return
 
     const form = wrapper.firstElementChild
-    const textarea = form.querySelector('textarea')
-    const content = textarea.value.trim()
+    const content = this.editorContent(form)
 
     if (!content) {
-      textarea.focus()
+      this.focusEditor(wrapper)
       return
     }
 
