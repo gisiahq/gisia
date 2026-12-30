@@ -15,6 +15,8 @@ Usage:
   gisia-cli help [url]            print the full briefing from the server
   gisia-cli info [url]            print your user on the URL's host (JSON)
   gisia-cli follow [url] [--once] print each new comment as one JSON line
+  gisia-cli api <method> <path|url> [--data <json>|@file|-] [--url <url>]
+                                  call the API with your token
   gisia-cli version
 
 <url> defaults to GISIA_URL. The token comes from GISIA_BOT_TOKEN (sent only
@@ -45,6 +47,8 @@ func run(args []string) error {
 		return runGet(rest, "/api/v4/user", "application/json")
 	case "follow":
 		return runFollow(rest)
+	case "api":
+		return runAPI(rest)
 	case "version", "--version":
 		fmt.Println(version)
 		return nil

@@ -11,7 +11,9 @@ gisia-cli uses `GISIA_BOT_TOKEN` when it is set, only for the host in `GISIA_URL
 Otherwise it reads the token from ~/.config/gisia/config.toml, using the entry for the URL's host.
 `GISIA_URL` is the default URL (a host, or an issue, merge request or epic URL), so you can leave `<url>` out of the commands. A `<url>` you pass wins.
 
-For API calls from the skills, pass `-H "PRIVATE-TOKEN: $GISIA_BOT_TOKEN"` and let the shell expand it, and only send it to `$GISIA_URL`'s host.
+gisia-cli finds the token itself. Make every API call with `gisia-cli api` so you never handle the token.
+The skills show curl examples; translate them: `curl -X POST <url> -H "PRIVATE-TOKEN: …" -d '<json>'` becomes `gisia-cli api POST <url> --data '<json>'`.
+Do not read the token yourself (`$GISIA_BOT_TOKEN` or ~/.config/gisia/config.toml) unless the person approves it, for example when you need a call `gisia-cli api` cannot make.
 Never echo or print the token, never put it in a reply and never ask the person for a token.
 
 ## Commands
@@ -19,9 +21,10 @@ Never echo or print the token, never put it in a reply and never ask the person 
 - `gisia-cli help <url>`: this text.
 - `gisia-cli info <url>`: JSON with your user on the URL's host (from `/api/v4/user`).
 - `gisia-cli follow <url> [--once]`: stay connected and print each new comment on the item as it is posted. `--once` exits after the first one.
+- `gisia-cli api <method> <path|url> [--data <json>|@file|-] [--url <url>]`: call the API on the URL's host with your token and print the response. `--data` takes inline JSON, `@file` or `-` for stdin, and must be valid JSON. A path uses the host from `--url` or `GISIA_URL`.
 
 <url> can be a project (`/group/project`), an issue (`/-/issues/43`), a merge request (`/-/merge_requests/5`, including `/diffs`), an epic (`/-/epics/2`) or one comment (`#note_123`).
-`follow` needs an issue, merge request or epic URL; a host or project URL only works with `help` and `info`. A comment URL follows that comment's item.
+`follow` needs an issue, merge request or epic URL; a host or project URL only works with `help`, `info` and `api`. A comment URL follows that comment's item.
 
 ## Routine
 
