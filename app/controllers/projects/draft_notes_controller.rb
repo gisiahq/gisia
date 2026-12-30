@@ -48,16 +48,16 @@ class Projects::DraftNotesController < Projects::ApplicationController
     result = DraftNotes::PublishService.new(merge_request, current_user, publish_params).execute
 
     if result[:status] == :success
-      redirect_to mr_diffs_path, notice: _('Review submitted.')
+      redirect_back_or_to mr_diffs_path, allow_other_host: false, notice: _('Review submitted.')
     else
-      redirect_to mr_diffs_path, alert: result[:message]
+      redirect_back_or_to mr_diffs_path, allow_other_host: false, alert: result[:message]
     end
   end
 
   def discard
     DraftNotes::DestroyService.new(merge_request, current_user).execute
 
-    redirect_to mr_diffs_path, notice: _('Pending comments discarded.')
+    redirect_back_or_to mr_diffs_path, allow_other_host: false, notice: _('Pending comments discarded.')
   end
 
   private
