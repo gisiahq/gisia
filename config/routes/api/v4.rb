@@ -9,5 +9,6 @@ namespace :api do
     draw 'api/v4/users'
     draw 'api/v4/groups'
     draw 'api/v4/personal_access_tokens'
+    draw 'api/v4/cli'
   end
 end
