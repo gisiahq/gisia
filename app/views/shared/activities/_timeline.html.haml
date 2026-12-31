@@ -1,4 +1,5 @@
 %div{ id: "notes-section", class: "mt-8" }
+  = turbo_stream_from noteable, :notes, channel: Notes::LiveChannel, hidden: true
   %div{ class: 'pb-2 mb-4 border-b border-gray-100' }
     %h2{ class: 'text-sm font-semibold text-gray-900' }= _('Activities')
   %div{ id: "notes-list", class: "space-y-4 mb-6" }

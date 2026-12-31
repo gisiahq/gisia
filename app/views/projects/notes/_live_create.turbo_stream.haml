@@ -1,0 +1,15 @@
+- if note.root_note?
+  - if note.review_id.blank?
+    = turbo_stream.append 'notes-list' do
+      = render 'shared/notes/note', note: note, show_diff_link: true
+  - if note.diff_note?
+    = turbo_stream.remove "note_#{note.id}_thread"
+    = turbo_stream.after note.line_code do
+      %ul.notes-list{ id: "note_#{note.id}_thread" }
+        = render 'shared/notes/note', note: note, draft_reply: true
+- else
+  = turbo_stream.remove "no-replies-#{note.discussion_id}"
+  = turbo_stream.remove "note_#{note.id}_reply"
+  = turbo_stream.before "note-#{note.discussion_id}-reply-form" do
+    %div{ id: "note_#{note.id}_reply", class: 'ml-8 mb-4' }
+      = render 'shared/notes/note', note: note

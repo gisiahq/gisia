@@ -1,0 +1,3 @@
+= turbo_stream.update "note_#{note.id}_body" do
+  = note.note_html.to_s.html_safe
+= turbo_stream.update "note_#{note.id}_edited", '(edited)'

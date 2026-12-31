@@ -2,6 +2,7 @@
   = turbo_stream.append 'notes-list' do
     = render 'shared/notes/note', note: @note
 - else
+  = turbo_stream.remove "note_#{@note.id}_reply"
   = turbo_stream.before "note-#{@note.discussion_id}-reply-form" do
-    .ml-8.mb-4
+    %div{ id: "note_#{@note.id}_reply", class: 'ml-8 mb-4' }
       = render 'shared/notes/note', note: @note

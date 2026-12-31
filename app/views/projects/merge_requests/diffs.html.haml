@@ -4,6 +4,7 @@
   = render 'shared/breadcrumb', nodes: nodes
 
 - content_for :mr_content do
+  = turbo_stream_from @merge_request, :notes, channel: Notes::LiveChannel, hidden: true
   = render 'projects/files/diff'
 = render 'detail'
 

@@ -14,6 +14,7 @@ class Note < ApplicationRecord
   include EachBatch
   include Notes::Discussable
   include Notes::CliBroadcastable
+  include Notes::LiveBroadcastable
   include Mentionable
 
   self.primary_key = :id

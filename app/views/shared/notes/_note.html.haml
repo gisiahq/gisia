@@ -20,8 +20,9 @@
               = link_to "commented on this diff", note_original_diff_url(note), class: 'text-slate-600 hover:underline'
               ·
             = "#{time_ago_in_words(note.created_at)} ago"
-            - if note.last_edited_at.present?
-              %span{ class: "text-xs text-slate-400 ml-1" } (edited)
+            %span{ id: "note_#{note.id}_edited", class: "text-xs text-slate-400 ml-1 empty:hidden" }
+              - if note.last_edited_at.present?
+                (edited)
 
         - unless collapsed
           %div{ class: "flex items-center gap-1 text-xs text-slate-500" }
@@ -64,12 +65,13 @@
               &middot;
               = time_ago_in_words(note.resolved_at)
               ago
-        %div{ class: "prose prose-sm max-w-none markdown break-words" }= note.note_html.html_safe
+        %div{ id: "note_#{note.id}_body", class: "prose prose-sm max-w-none markdown break-words" }= note.note_html.html_safe
         - if note.root_note?
           - if note.replies.any?
             .ml-8.mt-4.space-y-4
               - note.replies.each do |reply|
-                = render 'shared/notes/note', note: reply
+                %div{ id: "note_#{reply.id}_reply" }
+                  = render 'shared/notes/note', note: reply
           - draft_replies = local_assigns.fetch(:draft_replies, nil)
           - if draft_replies.present?
             .ml-8.mt-4.space-y-4
