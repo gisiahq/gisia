@@ -12,7 +12,7 @@
   <%= turbo_stream.remove "no-replies-#{@diff_note.discussion_id}" %>
   <%= turbo_stream.remove "note_#{@diff_note.id}_reply" %>
   <%= turbo_stream.before "note-#{@diff_note.discussion_id}-reply-form" do %>
-    <div id="note_<%= @diff_note.id %>_reply" class="ml-8 mb-4">
+    <div id="note_<%= @diff_note.id %>_reply" class="ml-8 mt-4">
       <%= render 'shared/notes/note', note: @diff_note %>
     </div>
   <% end %>

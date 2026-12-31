@@ -106,6 +106,10 @@
       @apply p-3! bg-white;
     }
 
+    [id^="note_"][id$="_reply"] > div {
+      @apply p-0!;
+    }
+
     .markdown p {
       @apply my-1!;
     }
@@ -116,10 +120,6 @@
 
     .markdown > :last-child {
       @apply mb-0!;
-    }
-
-    [data-controller="reply-form"] > .mt-4 {
-      @apply mt-2!;
     }
   }
 
