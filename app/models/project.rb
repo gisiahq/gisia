@@ -79,6 +79,7 @@ class Project < ApplicationRecord
 
   attribute :namespace_parent_id
   attribute :repository_storage, default: -> { Repository.pick_storage_shard }
+  attribute :last_activity_at, default: -> { Time.current }
   attr_accessor :creator_id
   alias parent namespace
   alias_attribute :title, :name
