@@ -15,7 +15,7 @@ module Notes
 
     included do
       belongs_to :parent_note, class_name: 'Note', foreign_key: 'discussion_id', optional: true
-      has_many :replies, class_name: 'Note', foreign_key: 'discussion_id'
+      has_many :replies, -> { fresh }, class_name: 'Note', foreign_key: 'discussion_id'
 
       scope :root_notes, -> { where(discussion_id: nil) }
       scope :reply_notes, -> { where.not(discussion_id: nil) }
