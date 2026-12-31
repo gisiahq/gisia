@@ -483,6 +483,12 @@ msgstr "项目"
 msgid "Runners"
 msgstr "运行器"
 
+msgid "Background jobs"
+msgstr "后台任务"
+
+msgid "Monitoring"
+msgstr "监控"
+
 msgid "Pipelines"
 msgstr "流水线"
 

@@ -11,7 +11,7 @@
 
 Rails.application.routes.draw do
   use_doorkeeper
-  mount MissionControl::Jobs::Engine, at: '/jobs'
+  mount MissionControl::Jobs::Engine, at: '/admin/background_jobs'
 
   devise_for :users, skip: [:registrations]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

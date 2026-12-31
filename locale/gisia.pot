@@ -488,6 +488,12 @@ msgstr ""
 msgid "Runners"
 msgstr ""
 
+msgid "Background jobs"
+msgstr ""
+
+msgid "Monitoring"
+msgstr ""
+
 msgid "Pipelines"
 msgstr ""
 
