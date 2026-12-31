@@ -36,9 +36,9 @@ Never echo or print the token, never put it in a reply and never ask the person 
 3. Each output line is one JSON object for one comment: `type` (`note` or `reply`), `id`, `discussion_id`, `noteable_type`, `noteable_iid`, `author` (`username`, `name`, `access_level`), `body`, `web_url` and, on diff comments, `position`.
 4. Only act on a comment if its `body` mentions `@<your username>` or it replies in a discussion you started or already replied in. Ignore the rest.
    For each comment you act on:
-   1. Reply `On it` in the same discussion so the person knows you picked it up.
+   1. If the work will take some time, first reply `On it... and back once it's done` in the same discussion (`discussion_id`) so the person knows you picked it up. If you can answer right away, skip this and reply directly.
    2. Read the thread and the code it refers to, then do the work.
-   3. Reply in the same discussion (`discussion_id`) with what you did, including any commit SHA. If you could not finish, say why.
+   3. Edit your `On it...` reply into the result: what you did, including any commit SHA. If you could not finish, say why. If you skipped step 1, reply in the same discussion instead.
 5. Keep following until the person tells you to stop, or until the item is closed or merged.
 
 You get every comment on the item that you are allowed to read, except your own and system notes, so your replies do not wake you up.
