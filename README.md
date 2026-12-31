@@ -20,11 +20,19 @@ Gisia is an open-source DevOps platform designed for individuals and small teams
 
 ## 🤖 Built for AI Agents
 
-Every Gisia project includes a skill introduction. Paste the instruction into any agent that can fetch a URL — OpenClaw, Claude Code, or your own bot — and it learns how to clone, push, and manage issues, epics, and labels through the REST API. No plugin, no integration to install.
+- **Skills:** paste a project's skill instruction into any agent and it works through the API. See the [AI Bot Skills guide](https://gisia.dev/docs/ai-bot-skills.html).
+- **gisia-cli:** let Claude Code, Codex or OpenCode follow an issue or merge request and reply to comments that mention its bot. See the [tutorial](https://gisia.dev/tutorials/agent-follow.html).
 
-<video src="https://github.com/user-attachments/assets/d8270349-f084-4cea-a9f2-7c0c09030c44"></video>
-
-See the [AI Bot Skills guide](https://gisia.dev/docs/ai-bot-skills.html) for a full walkthrough.
+<table>
+<tr>
+<td width="50%"><img src="docs/images/agent-issue-reply.png" alt="Answers an issue comment"></td>
+<td width="50%"><img src="docs/images/agent-mr-reply.png" alt="Fixes a merge request comment"></td>
+</tr>
+<tr>
+<td align="center">Answers an issue comment</td>
+<td align="center">Fixes a merge request comment</td>
+</tr>
+</table>
 
 
 

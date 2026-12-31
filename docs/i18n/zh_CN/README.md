@@ -19,11 +19,19 @@ Gisia 是一个开源 DevOps 平台，为那些希望完全掌控开发工作流
 
 ## 🤖 为 AI 智能体而生
 
-每个 Gisia 项目都有 Skill 相关的文字介绍。只需将一条指令粘贴给任何能抓取 URL 的智能体 — OpenClaw、Claude Code 或你自己的机器人 — 它就能学会通过 REST API 克隆、推送并管理问题、史诗和标签。无需插件，无需安装集成。
+- **技能：** 把项目的技能指令粘贴给任何智能体，它就能通过 API 工作。请参阅 [AI Bot 技能指南](https://gisia.dev/docs/ai-bot-skills.html)。
+- **gisia-cli：** 让 Claude Code、Codex 或 OpenCode 跟进议题或合并请求，并回复提及其机器人的评论。请参阅[教程](https://gisia.dev/tutorials/agent-follow.html)。
 
-<video src="https://github.com/user-attachments/assets/d8270349-f084-4cea-a9f2-7c0c09030c44"></video>
-
-完整教程请参阅 [AI Bot 技能指南](https://gisia.dev/docs/ai-bot-skills.html)。
+<table>
+<tr>
+<td width="50%"><img src="../../images/agent-issue-reply.png" alt="回答议题评论"></td>
+<td width="50%"><img src="../../images/agent-mr-reply.png" alt="修复合并请求评论"></td>
+</tr>
+<tr>
+<td align="center">回答议题评论</td>
+<td align="center">修复合并请求评论</td>
+</tr>
+</table>
 
 
 
