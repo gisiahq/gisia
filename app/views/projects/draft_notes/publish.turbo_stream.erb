@@ -1,0 +1,8 @@
+<%= turbo_stream.remove_all ":has(> [data-draft-author-id='#{current_user.id}'])" %>
+<% @published_notes.each do |note| %>
+  <%= render 'projects/notes/live_create', note: note %>
+<% end %>
+<%= turbo_stream.replace "review-bar" do %>
+  <%= render 'projects/merge_requests/review_bar', merge_request: @merge_request, draft_count: 0 %>
+<% end %>
+<%= turbo_stream.replace "flash", partial: 'shared/flash' %>

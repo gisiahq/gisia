@@ -1,3 +1,5 @@
+- if note.review_id.present?
+  = turbo_stream.remove_all ":has(> [data-draft-author-id='#{note.author_id}'])"
 - if note.root_note?
   - if note.review_id.blank?
     = turbo_stream.append 'notes-list' do

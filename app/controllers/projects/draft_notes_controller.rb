@@ -48,7 +48,12 @@ class Projects::DraftNotesController < Projects::ApplicationController
     result = DraftNotes::PublishService.new(merge_request, current_user, publish_params).execute
 
     if result[:status] == :success
-      redirect_back_or_to mr_diffs_path, allow_other_host: false, notice: _('Review submitted.')
+      @published_notes = result[:notes]
+
+      respond_to do |format|
+        format.turbo_stream { flash.now[:notice] = _('Review submitted.') }
+        format.html { redirect_back_or_to mr_diffs_path, allow_other_host: false, notice: _('Review submitted.') }
+      end
     else
       redirect_back_or_to mr_diffs_path, allow_other_host: false, alert: result[:message]
     end

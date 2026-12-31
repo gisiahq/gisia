@@ -42,7 +42,7 @@ module DraftNotes
 
       NotificationService.new.new_review(review)
 
-      success(review: review)
+      success(review: review, notes: created_notes)
     rescue ActiveRecord::RecordInvalid => e
       error("Unable to save #{e.record.class.name}: #{e.record.errors.full_messages.join(', ')}")
     end

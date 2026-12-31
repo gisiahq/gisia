@@ -1,4 +1,4 @@
-%div{ id: "draft_note_#{draft_note.id}" }
+%div{ id: "draft_note_#{draft_note.id}", data: { draft_author_id: draft_note.author_id } }
   %div{ class: "flex gap-3 p-4 border border-amber-200 bg-amber-50 rounded-lg", data: { controller: "toggle", "toggle-target": "swap", "toggle-class": "border-amber-200 bg-amber-50 border-slate-200" } }
     = render 'shared/user_avatar', user: draft_note.author, size: 32, css_class: 'w-8 h-8 rounded-full flex-shrink-0'
 
