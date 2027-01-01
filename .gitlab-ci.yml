@@ -1,0 +1,6 @@
+trigger-docker:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
+  trigger:
+    project: gisia/docker
+    branch: main
