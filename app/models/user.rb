@@ -148,6 +148,10 @@ class User < ApplicationRecord
     false
   end
 
+  def composite_identity_enforced?
+    false
+  end
+
   def ci_job_token_scope_cache_key
     "users:#{id}:ci:job_token_scope"
   end

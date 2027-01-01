@@ -17,6 +17,9 @@ module API
         include WorkhorseHelper
         include API::V4::Paginatable
 
+        allow_job_token only: %i[download browse raw download_by_ref raw_by_ref]
+
+        before_action :require_job_token_same_project!
         before_action :authorize_read_artifacts!
         before_action :authorize_destroy_artifacts!, only: %i[destroy expire_all]
         before_action :authorize_update_artifacts!, only: [:keep]
@@ -121,6 +124,12 @@ module API
             status: build.status,
             artifacts_expire_at: build.artifacts_expire_at
           }
+        end
+
+        def require_job_token_same_project!
+          return unless current_user && @current_authenticated_job
+
+          not_found! unless @current_authenticated_job.project == @project
         end
 
         def authorize_read_artifacts!
