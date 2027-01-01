@@ -55,6 +55,24 @@ module Ci
         job_artifacts.update_all(expire_at: nil)
       end
 
+      def artifacts_public?
+        return true if job_artifacts_archive.nil?
+
+        job_artifacts_archive.public_access?
+      end
+
+      def artifacts_no_access?
+        return false if job_artifacts_archive.nil?
+
+        job_artifacts_archive.none_access?
+      end
+
+      def needs_maintainer_role_for_artifact_access?
+        return false if job_artifacts_archive.nil?
+
+        job_artifacts_archive.maintainer_access?
+      end
+
       def artifact_access_setting_in_config
         artifacts_public = options.dig(:artifacts, :public)
         artifacts_access = options.dig(:artifacts, :access)&.to_s

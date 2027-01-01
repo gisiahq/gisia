@@ -29,6 +29,7 @@ module API
         before_action :require_artifacts_metadata!, only: [:browse]
         before_action :require_artifacts_for_keep!, only: [:keep]
         before_action :find_build_by_ref!, only: %i[download_by_ref raw_by_ref]
+        before_action :authorize_read_job_artifacts!, only: %i[download browse raw download_by_ref raw_by_ref]
         before_action :require_build_artifacts!, only: %i[download_by_ref raw_by_ref]
 
         def download
@@ -134,6 +135,10 @@ module API
 
         def authorize_read_artifacts!
           forbidden! unless can?(current_user, :read_build, @project)
+        end
+
+        def authorize_read_job_artifacts!
+          forbidden! unless can?(current_user, :read_job_artifacts, @build || job)
         end
 
         def authorize_destroy_artifacts!
